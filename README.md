@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://holgerimbery.github.io/PigeonPost/">🌐 Website</a> ·
   <a href="https://holgerimbery.github.io/PigeonPost/privacy.html">🔒 Privacy Policy</a> ·
-  <a href="https://github.com/holgerimbery/PigeonPost/releases/latest">⬇️ Download</a> ·
+  <a href="https://apps.microsoft.com/detail/9N8PQB3FXMZH?hl=en-us&gl=DE&ocid=pdpshare">⬇️ Microsoft Store</a> ·
+  <a href="https://github.com/holgerimbery/PigeonPost/releases/latest">⬇️ GitHub Releases</a> ·
   <a href="https://github.com/holgerimbery/PigeonPost/issues">🐛 Support</a>
 </p>
 
@@ -23,14 +24,7 @@ The [HTTP API is fully documented in the wiki](https://github.com/holgerimbery/P
 making it straightforward to build a native companion app for Android, Linux, macOS,
 or any other platform.
 
-**iPhone and iPad users** can get started right away using Apple Shortcuts —
-step-by-step setup instructions are in the [iOS Shortcuts wiki page](https://github.com/holgerimbery/PigeonPost/wiki/iOS-Shortcuts).
-
-> **Native iOS companion app — PigeonPostCompanion:**  
-> A dedicated iOS companion app is available. It provides a full GUI for
-> all PigeonPost functions and includes a **Share Sheet extension**, so you can send
-> files and text directly from any app on your iPhone or iPad.  
-> The app discovers your PC automatically via **Bonjour/mDNS** — no manual IP entry needed.
+**iPhone and iPad users** can get the [PigeonPostCompanion app on the App Store](https://apps.apple.com/us/app/pigeonpost-companion/id6765725869).
 
 <p align="center">
   <img src="Assets/PigeonPostGUI.jpg" alt="PigeonPostGui" width="600"/>
@@ -88,7 +82,17 @@ Full details (setup, client usage, curl examples, status codes) are in the
 
 ## Install
 
-Download the installer for your architecture from the [latest GitHub Release](https://github.com/holgerimbery/PigeonPost/releases/latest) and run it, or install via **Windows Package Manager**:
+### Option 1 — Microsoft Store (recommended)
+
+The preferred installation method. Get PigeonPost from the Microsoft Store for automatic system-managed updates and a fully verified installation:
+
+[![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9N8PQB3FXMZH?hl=en-us&gl=DE&ocid=pdpshare)
+
+[https://apps.microsoft.com/detail/9N8PQB3FXMZH?hl=en-us&gl=DE&ocid=pdpshare](https://apps.microsoft.com/detail/9N8PQB3FXMZH?hl=en-us&gl=DE&ocid=pdpshare)
+
+### Option 2 — winget
+
+Install via **Windows Package Manager** from the command line:
 
 ```
 winget install HolgerImbery.PigeonPost
@@ -100,10 +104,16 @@ To upgrade later:
 winget upgrade HolgerImbery.PigeonPost
 ```
 
+### Option 3 — GitHub Releases (direct installer)
+
+Download the installer for your architecture from the [latest GitHub Release](https://github.com/holgerimbery/PigeonPost/releases/latest) and run it.
+
 | Architecture | Installer |
 |---|---|
 | **Intel / AMD 64-bit** (most PCs) | `PigeonPost-win-x64-Setup.exe` |
 | **ARM 64-bit** (Snapdragon X, Surface Pro X, …) | `PigeonPost-win-arm64-Setup.exe` |
+
+> ⚠️ **Note:** The installer downloaded from GitHub is not code-signed. Your browser may show a security warning when downloading, and Windows SmartScreen may prompt you before running it. This is expected behaviour for unsigned executables — the file is safe. To avoid these warnings, prefer the Microsoft Store or winget options above.
 
 The installer is built by Velopack and handles installation, Start Menu shortcuts, and future auto-updates.
 Each architecture has its own update feed (`releases.win-x64.json` / `releases.win-arm64.json`).
