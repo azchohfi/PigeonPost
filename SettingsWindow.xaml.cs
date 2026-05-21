@@ -82,6 +82,7 @@ public sealed partial class SettingsWindow : Window
         MaxFileSizeBox.Value                 = SettingsService.Current.MaxFileSizeMb;
         IpAllowlistBox.Text                  = string.Join("\n", SettingsService.Current.IpAllowlist);
         TokenRotationIntervalBox.Value       = SettingsService.Current.TokenRotationIntervalDays;
+        UpdateTokenRotationStatus();
 
         // Select the matching theme radio without triggering the live-preview handler.
         ThemeRadios.SelectionChanged -= ThemeRadios_SelectionChanged;
@@ -158,6 +159,7 @@ public sealed partial class SettingsWindow : Window
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Where(s => s.Length > 0)];
         SettingsService.Current.TokenRotationIntervalDays  = (int)TokenRotationIntervalBox.Value;
+        // AuthTokenRotatedAt is written directly in RegenerateTokenButton_Click; persist it here too.
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
 #endif
@@ -294,8 +296,32 @@ public sealed partial class SettingsWindow : Window
     private void RegenerateTokenButton_Click(object sender, RoutedEventArgs e)
     {
         var newToken = SettingsService.GenerateToken();
-        AuthTokenBox.Password             = newToken;
-        SettingsService.Current.AuthToken = newToken;
+        AuthTokenBox.Password                          = newToken;
+        SettingsService.Current.AuthToken              = newToken;
+        SettingsService.Current.AuthTokenRotatedAt     = DateTimeOffset.UtcNow;
+        UpdateTokenRotationStatus();
+    }
+
+    /// <summary>
+    /// Updates the "last rotated" label and the overdue warning icon below the token box.
+    /// </summary>
+    private void UpdateTokenRotationStatus()
+    {
+        var rotatedAt    = SettingsService.Current.AuthTokenRotatedAt;
+        var intervalDays = SettingsService.Current.TokenRotationIntervalDays;
+
+        if (rotatedAt.HasValue)
+        {
+            TokenRotatedAtText.Text = $"Last rotated: {rotatedAt.Value.ToLocalTime():yyyy-MM-dd}";
+            var overdue = intervalDays > 0 &&
+                          (DateTimeOffset.UtcNow - rotatedAt.Value).TotalDays >= intervalDays;
+            TokenOverdueIcon.Visibility = overdue ? Visibility.Visible : Visibility.Collapsed;
+        }
+        else
+        {
+            TokenRotatedAtText.Text = "Never explicitly rotated — click Regenerate to stamp a date.";
+            TokenOverdueIcon.Visibility = intervalDays > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
     }
 
     private void RevealTokenButton_Checked(object sender, RoutedEventArgs e)

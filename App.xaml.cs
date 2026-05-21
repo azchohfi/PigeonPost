@@ -202,22 +202,20 @@ public partial class App : Application
 #endif
 
     /// <summary>
-    /// Emits a log warning for every saved peer whose bearer token is overdue for rotation,
+    /// Emits a log warning when this machine's own server bearer token is overdue for rotation,
     /// based on <see cref="AppSettings.TokenRotationIntervalDays"/>.
-    /// Does nothing when rotation is disabled (interval ≤ 0).
+    /// Does nothing when rotation reminders are disabled (interval ≤ 0).
     /// </summary>
     private static void CheckOverdueTokens()
     {
         var intervalDays = SettingsService.Current.TokenRotationIntervalDays;
         if (intervalDays <= 0) return;
 
-        foreach (var peer in SettingsService.Current.Peers)
-        {
-            if (peer.IsTokenOverdue)
-                State.Emit(LogLevel.Warn,
-                    $"Peer '{peer.Name}': bearer token overdue for rotation " +
-                    $"(last rotated: {peer.TokenRotatedAt?.ToString("yyyy-MM-dd") ?? "never"})");
-        }
+        var rotatedAt = SettingsService.Current.AuthTokenRotatedAt ?? DateTimeOffset.MinValue;
+        if ((DateTimeOffset.UtcNow - rotatedAt).TotalDays >= intervalDays)
+            State.Emit(LogLevel.Warn,
+                $"Server bearer token is overdue for rotation " +
+                $"(last rotated: {(rotatedAt == DateTimeOffset.MinValue ? "never" : rotatedAt.ToString("yyyy-MM-dd"))})");
     }
 
     /// <summary>

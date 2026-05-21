@@ -75,7 +75,6 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold"/>
@@ -121,23 +120,6 @@
                                             ToolTipService.ToolTip="Remove peer">
                                         <FontIcon Glyph="&#xE74D;" FontSize="14"/>
                                     </Button>
-                                    <!-- Token rotation: warning icon when overdue + rotate button -->
-                                    <StackPanel Grid.Column="6"
-                                                Orientation="Horizontal"
-                                                Spacing="2"
-                                                VerticalAlignment="Center">
-                                        <FontIcon Glyph="&#xE7BA;"
-                                                  FontSize="14"
-                                                  Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                                  ToolTipService.ToolTip="Bearer token rotation overdue"
-                                                  Visibility="{Binding IsTokenOverdue, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"/>
-                                        <Button Tag="{x:Bind}"
-                                                Click="RotateTokenButton_Click"
-                                                VerticalAlignment="Center"
-                                                ToolTipService.ToolTip="Rotate bearer token now">
-                                            <FontIcon Glyph="&#xE72C;" FontSize="14"/>
-                                        </Button>
-                                    </StackPanel>
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>

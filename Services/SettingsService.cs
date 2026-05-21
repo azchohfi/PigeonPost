@@ -89,10 +89,16 @@ public class AppSettings
     public List<string> IpAllowlist { get; set; } = [];
 
     /// <summary>
-    /// Number of days between automatic bearer token rotations per peer.
-    /// <c>0</c> disables automatic rotation. Defaults to <c>0</c>.
+    /// Number of days between server token rotation reminders.
+    /// <c>0</c> disables reminders. Defaults to <c>0</c>.
     /// </summary>
     public int TokenRotationIntervalDays { get; set; } = 0;
+
+    /// <summary>
+    /// UTC timestamp of the most recent <see cref="AuthToken"/> rotation.
+    /// <c>null</c> = never explicitly rotated (token was auto-generated on first run).
+    /// </summary>
+    public DateTimeOffset? AuthTokenRotatedAt { get; set; }
 
     /// <summary>
     /// Remote PigeonPost peers this PC can push clipboard content and files to.

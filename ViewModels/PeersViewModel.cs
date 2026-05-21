@@ -215,19 +215,6 @@ public sealed partial class PeersViewModel : ObservableObject
     /// <summary>Persists the current peer list (including KeepAlive flags) to disk.</summary>
     public void SavePeers() => SettingsService.Save();
 
-    /// <summary>
-    /// Generates a fresh bearer token for <paramref name="peer"/>, stamps
-    /// <see cref="PeerEntry.TokenRotatedAt"/>, persists settings, and logs the rotation.
-    /// </summary>
-    public void RotatePeerToken(PeerEntry peer)
-    {
-        peer.BearerToken    = SettingsService.GenerateToken();
-        peer.TokenRotatedAt = DateTimeOffset.UtcNow;
-        SettingsService.Save();
-        _state.Emit(LogLevel.Info, $"Bearer token rotated for peer {peer.Name}");
-        StatusMessage = $"✅ Token rotated for {peer.Name}";
-    }
-
     // ---------------------------------------------------------------- cleanup
 
     /// <summary>Stops browsing and unsubscribes from mDNS events. Call when the window is closed.</summary>
