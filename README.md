@@ -39,11 +39,20 @@ or any other platform.
 - **Mica window** with automatic dark / light theming (Windows 11 Fluent colour palette)
 - **Live status indicator** mirrored on the tray icon (green = running, amber = paused)
 - **Stat cards**: Files received · Clipboard sends · Clipboard reads · Uptime
-- **Collapsible activity log** with colour-coded entries that adapt to the current theme
+- **Collapsible activity log** with colour-coded entries that adapt to the current theme; every entry shows the **sender's IP address**
 - **Pause / Resume** — keeps the port open but returns `503` to all incoming requests
 - **Open Downloads** button
-- **Settings dialog** (⚙️ gear button) — configure the downloads folder, choose Light / Dark / System theme, toggle Start with Windows, enable bearer-token authentication, configure Network (virtual adapter filtering), Keep-awake whitelist, and beta update channel
+- **Settings dialog** (⚙️ gear button) — configure the downloads folder, choose Light / Dark / System theme, toggle Start with Windows, enable bearer-token authentication, configure Network (port, virtual adapter filtering), Security (IP allowlist, token rotation reminder), Keep-awake (scheduled windows), Webhook, and beta update channel
 - **Bearer token authentication** — optional; generate a random token once, copy it to any client, toggle enforcement on/off without restarting the server
+- **Configurable HTTP port** (Settings → Network) — choose any port from 1024 to 65535 (default 2560); the listener restarts automatically on save
+- **Maximum file size limit** (Settings → Files) — reject oversized uploads with HTTP 413 before buffering; set to 0 for unlimited
+- **Subfolder routing** — received files can be saved into subdirectories automatically; path traversal is sanitised
+- **IP allowlist** (Settings → Security) — block requests from unlisted IPs using exact addresses or CIDR ranges; empty list accepts all
+- **Server token rotation reminder** (Settings → Security) — configure a reminder interval in days; an amber ⚠ warning appears when the token is overdue for rotation
+- **Toast notification on receive** (Settings → General) — Windows toast fires whenever a clipboard item or file is received
+- **Clipboard history panel** — collapsible panel in the main window; keeps the last 50 received clipboard texts with timestamp, source IP, and preview; Clear button
+- **Image clipboard support** — receive images via `clipboard: send` with an image `Content-Type`; supports JPEG, PNG, GIF, BMP, TIFF, HEIF
+- **File transfer history panel** — collapsible panel in the main window; keeps the last 100 received files with time, filename, size, and source IP; **Open** and **📁 Show in Folder** buttons per entry; Clear button
 - **Help button** (❓) — opens the GitHub repository documentation in your default browser
 - **Minimize to tray** — the close button hides the window; left-click the icon to restore
 - **Tray context menu**: Show window · Pause / Resume · Quit
@@ -51,8 +60,9 @@ or any other platform.
 - **Smart network monitoring** — detects WiFi ↔ LAN switches, IP changes, and offline events; restarts the listener automatically on relevant changes; shows interface type `(Wi-Fi)` / `(Ethernet)` / `(Offline)` next to the listen address
 - **Virtual adapter filtering** — automatically excludes Hyper-V, VMware, and VirtualBox virtual adapters from IP selection; configurable in **Settings → Network**
 - **mDNS / Bonjour auto-discovery** — advertises the server as `_pigeonpost._tcp` on the local network so the iOS companion app can find your PC automatically without typing an IP address
-- **PC-to-PC Peers** — push clipboard text or files directly to other PigeonPost instances on the same network; peers are auto-discovered via mDNS, optionally secured with a bearer token, and saved for quick reuse
-- **Keep Awake** — allow trusted peer PCs to prevent sleep / screensaver via `keepawake: ping`; configurable whitelist in **Settings → Keep-awake**
+- **PC-to-PC Peers** — push clipboard text or files directly to other PigeonPost instances on the same network; peers are auto-discovered via mDNS, optionally secured with a bearer token, and saved for quick reuse; supports **broadcast to all peers**, **send text directly to a peer**, and **peer groups**
+- **Keep Awake** — allow trusted peer PCs to prevent sleep / screensaver via `keepawake: ping`; configurable whitelist in **Settings → Keep-awake**; supports **scheduled keep-awake windows** so the PC stays awake automatically during configured time windows (e.g. `Mon-Fri 09:00-18:00`)
+- **Webhook on receive** (Settings → Webhook) — fire a JSON POST to a configured URL on every file or clipboard receive; fire-and-forget so webhook failures never delay the operation; includes a **Test webhook** button
 - **Auto-update** — checks GitHub Releases on startup and every 24 hours; shows an in-app banner when a new version is available; one click installs and restarts
 
 ---
@@ -64,9 +74,10 @@ PigeonPost can push clipboard content and files **directly to other PigeonPost i
 Open the **Peers** window (🖥️ button in the main window) to:
 
 1. **Discover** — nearby PigeonPost PCs appear automatically via mDNS/Bonjour while the window is open
-2. **Save** — click **Add to Peers** on a discovered machine (or fill in the form manually) and optionally add a bearer token for authenticated endpoints
-3. **Edit** — update the name, host, port, or token of any saved peer at any time with the ✏️ button
-4. **Send** — click **Send Clipboard** or **Send File** on any saved peer to push content instantly
+2. **Save** — click **Add to Peers** on a discovered machine (or fill in the form manually) and optionally add a bearer token for authenticated endpoints; assign an optional **group tag** (e.g. `Home`, `Work`) for filtering
+3. **Edit** — update the name, host, port, token, or group of any saved peer at any time with the ✏️ button
+4. **Send** — click **Send Clipboard** or **Send File** on any saved peer to push content instantly; use the **✉** button to send text directly to a peer without touching the local clipboard
+5. **Broadcast** — click **Send Clipboard to All** to push the current clipboard to every saved peer at once; use the group filter and **Send to Group** to target a specific group
 
 Full setup and usage details are in the [PC-to-PC Peers wiki page](https://github.com/holgerimbery/PigeonPost/wiki/PC-to-PC-Peers).
 
@@ -129,12 +140,12 @@ Full documentation is in the [project wiki](https://github.com/holgerimbery/Pige
 
 | Page | Description |
 |---|---|
-| [HTTP API Reference](https://github.com/holgerimbery/PigeonPost/wiki/HTTP-API-Reference) | Clipboard operations, file transfer, bearer authentication, status codes, and curl examples |
+| [HTTP API Reference](https://github.com/holgerimbery/PigeonPost/wiki/HTTP-API-Reference) | Clipboard operations (including images), file transfer with subfolder routing, IP allowlist, bearer authentication, status codes, and curl examples |
 | [iOS Shortcuts](https://github.com/holgerimbery/PigeonPost/wiki/iOS-Shortcuts) | Step-by-step Shortcuts setup for iPhone / iPad (English + German) |
 | [Remote Access](https://github.com/holgerimbery/PigeonPost/wiki/Remote-Access) | Tailscale setup (Windows 11 + iOS), creating a tailnet, enabling HTTPS |
 | [Build from Source](https://github.com/holgerimbery/PigeonPost/wiki/Build-from-Source) | Prerequisites, build & run, Velopack publish, project layout |
-| [How It Works](https://github.com/holgerimbery/PigeonPost/wiki/How-It-Works) | HTTP listener binding, bearer auth, mDNS, network change handling, dark / light mode |
-| [PC-to-PC Peers](https://github.com/holgerimbery/PigeonPost/wiki/PC-to-PC-Peers) | Discover, save, and push clipboard / files to other PigeonPost PCs on the same network |
+| [How It Works](https://github.com/holgerimbery/PigeonPost/wiki/How-It-Works) | HTTP listener binding, bearer auth, IP allowlist, clipboard/file history, webhook, mDNS, network change handling, scheduled keep-awake, dark / light mode |
+| [PC-to-PC Peers](https://github.com/holgerimbery/PigeonPost/wiki/PC-to-PC-Peers) | Discover, save, and push clipboard / files to other PigeonPost PCs; broadcast to all peers; peer groups; scheduled keep-awake |
 | [Troubleshooting](https://github.com/holgerimbery/PigeonPost/wiki/Troubleshooting) | Common issues, fixes, security notes, and 401 errors |
 
 ---
