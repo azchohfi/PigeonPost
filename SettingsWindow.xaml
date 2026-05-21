@@ -56,6 +56,17 @@
                                     Content="Browse" VerticalAlignment="Bottom"
                                     Click="BrowseButton_Click"/>
                         </Grid>
+                        <StackPanel Spacing="6" Margin="0,8,0,0">
+                            <TextBlock Text="Maximum file size (MB, 0 = unlimited)" Opacity="0.7" FontSize="12"/>
+                            <NumberBox x:Name="MaxFileSizeBox"
+                                       Width="120" HorizontalAlignment="Left"
+                                       Minimum="0" Maximum="10240"
+                                       SmallChange="1" LargeChange="100"
+                                       SpinButtonPlacementMode="Compact"
+                                       ValidationMode="InvalidInputOverwritten"/>
+                            <TextBlock Text="Files larger than this limit are rejected with HTTP 413. Set to 0 to accept files of any size."
+                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        </StackPanel>
                     </StackPanel>
                 </Expander>
 
@@ -175,6 +186,28 @@
                                       MinWidth="0"/>
                         <TextBlock Text="When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Listening port (1024 – 65535)" Opacity="0.7" FontSize="12"/>
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <NumberBox x:Name="PortBox"
+                                           Grid.Column="0"
+                                           Minimum="1024" Maximum="65535"
+                                           SmallChange="1" LargeChange="100"
+                                           SpinButtonPlacementMode="Compact"
+                                           ValidationMode="InvalidInputOverwritten"/>
+                                <TextBlock x:Name="PortErrorText" Grid.Column="1"
+                                           FontSize="11" Opacity="0.8"
+                                           Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap" Visibility="Collapsed"/>
+                            </Grid>
+                            <TextBlock Text="Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save)."
+                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        </StackPanel>
                     </StackPanel>
                 </Expander>
 

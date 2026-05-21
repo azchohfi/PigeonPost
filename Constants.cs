@@ -10,8 +10,12 @@ namespace PigeonPost;
 /// </summary>
 public static class Constants
 {
-    /// <summary>TCP port the embedded HTTP listener binds to.</summary>
-    public const int Port = 2560;
+    /// <summary>
+    /// TCP port the embedded HTTP listener binds to.
+    /// Delegates to <see cref="SettingsService.Current"/> so the value reflects the
+    /// user's configured port immediately after settings are loaded or changed.
+    /// </summary>
+    public static int Port => SettingsService.Current.Port;
 
     /// <summary>
     /// Absolute path to the folder where received files are saved.

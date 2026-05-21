@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -53,7 +54,8 @@ public sealed class ListenerService : IDisposable
 
     // Wildcard prefix that covers every network interface and IP address on the machine.
     // HTTP.sys requires a URL ACL reservation for this prefix unless the process is elevated.
-    private static readonly string WildcardPrefix = $"http://+:{Constants.Port}/";
+    // Computed as a property so it always reflects the current port from Settings.
+    private static string WildcardPrefix => $"http://+:{Constants.Port}/";
 
     /// <summary>
     /// Registers HTTP prefixes and starts the accept loop on a background thread.
@@ -277,10 +279,13 @@ public sealed class ListenerService : IDisposable
                 return;
             }
 
+            // Capture the remote IP once; passed to per-request handlers so it appears in the log.
+            var sourceIp = ctx.Request.RemoteEndPoint?.Address?.ToString();
+
             // Honour the pause flag; return 503 so the client can detect the paused state.
             if (_state.Paused)
             {
-                _state.Emit(LogLevel.Warn, "Request rejected — server is paused");
+                _state.Emit(LogLevel.Warn, "Request rejected — server is paused", sourceIp);
                 await WriteAsync(ctx, 503, "Server is paused");
                 return;
             }
@@ -293,7 +298,7 @@ public sealed class ListenerService : IDisposable
                 if (!string.Equals(authHeader, expected, StringComparison.Ordinal))
                 {
                     ctx.Response.Headers["WWW-Authenticate"] = "Bearer";
-                    _state.Emit(LogLevel.Warn, "Request rejected — invalid or missing bearer token");
+                    _state.Emit(LogLevel.Warn, "Request rejected — invalid or missing bearer token", sourceIp);
                     await WriteAsync(ctx, 401, "Unauthorized");
                     return;
                 }
@@ -301,12 +306,13 @@ public sealed class ListenerService : IDisposable
 
             // Log every incoming request for easier debugging (remove once stable).
             _state.Emit(LogLevel.Info,
-                $"→ {ctx.Request.HttpMethod} headers=[{string.Join(", ", ctx.Request.Headers.AllKeys ?? [])}] qs=[{ctx.Request.QueryString}]");
+                $"→ {ctx.Request.HttpMethod} headers=[{string.Join(", ", ctx.Request.Headers.AllKeys ?? [])}] qs=[{ctx.Request.QueryString}]",
+                sourceIp);
 
             var clipboardAction = ctx.Request.Headers["clipboard"];
             if (!string.IsNullOrEmpty(clipboardAction))
             {
-                await HandleClipboardAsync(ctx, clipboardAction);
+                await HandleClipboardAsync(ctx, clipboardAction, sourceIp);
                 return;
             }
 
@@ -325,12 +331,12 @@ public sealed class ListenerService : IDisposable
                         ?? ctx.Request.QueryString["filename"];
             if (!string.IsNullOrEmpty(filename))
             {
-                await HandleFileAsync(ctx, filename);
+                await HandleFileAsync(ctx, filename, sourceIp);
                 return;
             }
 
             // Neither expected header/query param was present.
-            _state.Emit(LogLevel.Error, "Bad request — missing filename or clipboard header");
+            _state.Emit(LogLevel.Error, "Bad request — missing filename or clipboard header", sourceIp);
             await WriteAsync(ctx, 400, "Bad request");
         }
         catch (Exception ex)
@@ -347,7 +353,7 @@ public sealed class ListenerService : IDisposable
     /// Clipboard reads and writes must happen on the UI thread, so both helpers marshal
     /// via <see cref="DispatcherQueue.TryEnqueue"/>.
     /// </summary>
-    private async Task HandleClipboardAsync(HttpListenerContext ctx, string action)
+    private async Task HandleClipboardAsync(HttpListenerContext ctx, string action, string? sourceIp = null)
     {
         switch (action.ToLowerInvariant())
         {
@@ -364,7 +370,7 @@ public sealed class ListenerService : IDisposable
                 await SetClipboardOnUiAsync(text);
                 _state.IncrementClipboardSends();
                 _state.Emit(LogLevel.Clipboard,
-                    $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"");
+                    $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
                 await WriteAsync(ctx, 200, "Data copied to clipboard");
                 break;
             }
@@ -373,7 +379,7 @@ public sealed class ListenerService : IDisposable
             {
                 await SetClipboardOnUiAsync(string.Empty);
                 _state.IncrementClipboardClears();
-                _state.Emit(LogLevel.Clipboard, "Clipboard cleared");
+                _state.Emit(LogLevel.Clipboard, "Clipboard cleared", sourceIp);
                 await WriteAsync(ctx, 200, "Clipboard cleared");
                 break;
             }
@@ -384,13 +390,13 @@ public sealed class ListenerService : IDisposable
                 var data = await GetClipboardOnUiAsync();
                 _state.IncrementClipboardReceives();
                 _state.Emit(LogLevel.Clipboard,
-                    $"Sent clipboard \u2192 device: \"{Truncate(data, 60)}\"");
+                    $"Sent clipboard \u2192 device: \"{Truncate(data, 60)}\"", sourceIp);
                 await WriteAsync(ctx, 200, data);
                 break;
             }
 
             default:
-                _state.Emit(LogLevel.Error, $"Invalid clipboard action: {action}");
+                _state.Emit(LogLevel.Error, $"Invalid clipboard action: {action}", sourceIp);
                 await WriteAsync(ctx, 400, "Invalid clipboard action");
                 break;
         }
@@ -531,7 +537,7 @@ public sealed class ListenerService : IDisposable
     /// Saves the request body as a file in <see cref="Constants.DownloadsFolder"/>.
     /// Path-traversal is prevented by stripping all directory components from the filename.
     /// </summary>
-    private async Task HandleFileAsync(HttpListenerContext ctx, string filename)
+    private async Task HandleFileAsync(HttpListenerContext ctx, string filename, string? sourceIp = null)
     {
         var contentLength = ctx.Request.ContentLength64;
 
@@ -539,7 +545,18 @@ public sealed class ListenerService : IDisposable
         // what HTTP.sys delivers are visible in the activity log for debugging.
         _state.Emit(LogLevel.Info,
             $"File request — raw URL: {ctx.Request.Url?.PathAndQuery ?? "(null)"}  " +
-            $"filename param: \"{filename}\"");
+            $"filename param: \"{filename}\"", sourceIp);
+
+        // Enforce the maximum file size limit when configured (0 = unlimited).
+        var maxMb = SettingsService.Current.MaxFileSizeMb;
+        if (maxMb > 0 && contentLength > 0 && contentLength > (long)maxMb * 1024 * 1024)
+        {
+            _state.Emit(LogLevel.Warn,
+                $"File rejected — size {contentLength / 1024.0 / 1024.0:N1} MB exceeds {maxMb} MB limit",
+                sourceIp);
+            await WriteAsync(ctx, 413, $"File exceeds the {maxMb} MB size limit");
+            return;
+        }
 
         // Buffer the entire body into memory before writing to disk.
         using var ms = new MemoryStream();
@@ -550,37 +567,74 @@ public sealed class ListenerService : IDisposable
         // declared an explicit length that we can validate.
         if (contentLength >= 0 && data.Length != contentLength)
         {
-            _state.Emit(LogLevel.Error, $"Length mismatch on \"{filename}\"");
+            _state.Emit(LogLevel.Error, $"Length mismatch on \"{filename}\"", sourceIp);
             await WriteAsync(ctx, 400, "Content length does not match the actual data length");
             return;
         }
 
-        Directory.CreateDirectory(Constants.DownloadsFolder);
+        // ── Safe path resolution (supports subfolder routing) ─────────────────────
+        // The filename parameter may contain path separators sent by the client to
+        // route the file into a subdirectory (e.g. "photos/vacation/img.jpg").
+        // We sanitise each segment individually: reject traversal components ("..",
+        // "."), strip illegal characters, and then verify the final canonical path
+        // stays under the downloads root.
+        var rawSegments  = filename.Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries);
+        var safeSegments = new List<string>(rawSegments.Length);
 
-        // Strip any directory components to prevent path-traversal attacks
-        // (e.g. a filename of "../../evil.exe" becomes "evil.exe").
-        var safeName = Path.GetFileName(filename);
-        if (string.IsNullOrWhiteSpace(safeName))
+        foreach (var seg in rawSegments)
         {
-            _state.Emit(LogLevel.Error, "Invalid filename");
+            // Reject traversal and hidden/device names.
+            if (seg == "." || seg == "..")
+            {
+                _state.Emit(LogLevel.Error, $"Invalid filename — traversal component in \"{filename}\"", sourceIp);
+                await WriteAsync(ctx, 400, "Invalid filename");
+                return;
+            }
+
+            // Strip characters Windows forbids in path components.
+            var clean = string.Concat(seg.Split(Path.GetInvalidFileNameChars()));
+            if (!string.IsNullOrWhiteSpace(clean))
+                safeSegments.Add(clean);
+        }
+
+        if (safeSegments.Count == 0)
+        {
+            _state.Emit(LogLevel.Error, "Invalid filename", sourceIp);
             await WriteAsync(ctx, 400, "Invalid filename");
             return;
         }
 
         // If the client sent only an extension with no stem (e.g. ".jpg") — which
         // can happen when iOS Shortcuts drops the variable from the URL — fall back
-        // to a server-generated timestamp name so the file is still usable.
-        if (string.IsNullOrWhiteSpace(Path.GetFileNameWithoutExtension(safeName)))
+        // to a server-generated timestamp name for the leaf segment.
+        var leafName = safeSegments[^1];
+        if (string.IsNullOrWhiteSpace(Path.GetFileNameWithoutExtension(leafName)))
         {
-            var ext = Path.GetExtension(safeName); // e.g. ".jpg"
-            safeName = DateTimeOffset.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ext;
+            var ext = Path.GetExtension(leafName);
+            safeSegments[^1] = DateTimeOffset.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ext;
         }
 
-        var savePath = Path.Combine(Constants.DownloadsFolder, safeName);
+        // Build the candidate save path and confirm it resolves inside the root.
+        var relativePath = Path.Combine([.. safeSegments]);
+        var saveDir      = safeSegments.Count > 1
+            ? Path.Combine(Constants.DownloadsFolder, Path.Combine([.. safeSegments[..^1]]))
+            : Constants.DownloadsFolder;
+        var savePath     = Path.Combine(Constants.DownloadsFolder, relativePath);
+
+        // Canonical check: GetFullPath resolves any remaining symlinks / double dots.
+        var root = Path.GetFullPath(Constants.DownloadsFolder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        if (!Path.GetFullPath(savePath).StartsWith(root, StringComparison.OrdinalIgnoreCase))
+        {
+            _state.Emit(LogLevel.Error, $"Path traversal blocked for \"{filename}\"", sourceIp);
+            await WriteAsync(ctx, 400, "Invalid filename");
+            return;
+        }
+
+        Directory.CreateDirectory(saveDir);
         await File.WriteAllBytesAsync(savePath, data);
 
         _state.IncrementFilesReceived();
-        _state.Emit(LogLevel.File, $"Saved \"{safeName}\" ({data.Length / 1024.0:N1} KB)");
+        _state.Emit(LogLevel.File, $"Saved \"{relativePath}\" ({data.Length / 1024.0:N1} KB)", sourceIp);
         await WriteAsync(ctx, 200, "File uploaded successfully");
     }
 

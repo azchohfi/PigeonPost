@@ -67,6 +67,6 @@ public sealed class AppState
     /// Creates a <see cref="LogEntry"/> and fires <see cref="LogEntryAdded"/>.
     /// Safe to call from any thread.
     /// </summary>
-    public void Emit(LogLevel level, string message)
-        => LogEntryAdded?.Invoke(new LogEntry(level, message));
+    public void Emit(LogLevel level, string message, string? sourceIp = null)
+        => LogEntryAdded?.Invoke(new LogEntry(level, message, sourceIp));
 }

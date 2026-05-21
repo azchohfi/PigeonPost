@@ -21,6 +21,19 @@ public class AppSettings
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
 
     /// <summary>
+    /// TCP port the embedded HTTP listener binds to. Valid range: 1024–65535.
+    /// Defaults to 2560. Changes take effect after a listener restart (Settings → Save).
+    /// </summary>
+    public int Port { get; set; } = 2560;
+
+    /// <summary>
+    /// Maximum accepted file size in megabytes. <c>0</c> means unlimited.
+    /// Requests exceeding this limit are rejected with HTTP 413 before buffering.
+    /// Defaults to <c>0</c> (unlimited) so existing behaviour is unchanged.
+    /// </summary>
+    public int MaxFileSizeMb { get; set; } = 0;
+
+    /// <summary>
     /// UI theme preference: <c>"Light"</c>, <c>"Dark"</c>, or <c>"System"</c> (follow Windows).
     /// Defaults to <c>"System"</c> so first-run users see no behaviour change.
     /// </summary>

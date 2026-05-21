@@ -3,6 +3,8 @@
 
 using System;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -76,6 +78,8 @@ public sealed partial class SettingsWindow : Window
         AllowKeepAwakeSwitch.IsOn            = SettingsService.Current.AllowKeepAwake;
         SenderNamesBox.Text                  = string.Join("\n", SettingsService.Current.KeepAwakeSenders);
         ExcludeVirtualAdaptersSwitch.IsOn    = SettingsService.Current.ExcludeVirtualAdapters;
+        PortBox.Value                        = SettingsService.Current.Port;
+        MaxFileSizeBox.Value                 = SettingsService.Current.MaxFileSizeMb;
 
         // Select the matching theme radio without triggering the live-preview handler.
         ThemeRadios.SelectionChanged -= ThemeRadios_SelectionChanged;
@@ -107,6 +111,28 @@ public sealed partial class SettingsWindow : Window
 
     private async void SaveButton_Click(object sender, RoutedEventArgs e)
     {
+        // ── Port validation ───────────────────────────────────────────────────
+        var newPort = (int)PortBox.Value;
+        if (newPort < 1024 || newPort > 65535)
+        {
+            PortErrorText.Text       = "Port must be between 1024 and 65535.";
+            PortErrorText.Visibility = Visibility.Visible;
+            return;
+        }
+
+        if (newPort != SettingsService.Current.Port)
+        {
+            // Test-bind to catch port conflicts before committing the new value.
+            if (!IsPortAvailable(newPort))
+            {
+                PortErrorText.Text       = $"Port {newPort} is already in use. Choose a different port.";
+                PortErrorText.Visibility = Visibility.Visible;
+                return;
+            }
+        }
+
+        PortErrorText.Visibility = Visibility.Collapsed;
+
 #if STORE_BUILD
         await AutostartService.SetEnabledAsync(AutostartSwitch.IsOn);
 #else
@@ -123,6 +149,8 @@ public sealed partial class SettingsWindow : Window
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Where(s => s.Length > 0)];
         SettingsService.Current.ExcludeVirtualAdapters     = ExcludeVirtualAdaptersSwitch.IsOn;
+        SettingsService.Current.Port                       = newPort;
+        SettingsService.Current.MaxFileSizeMb              = (int)MaxFileSizeBox.Value;
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
 #endif
@@ -131,6 +159,23 @@ public sealed partial class SettingsWindow : Window
         _saved = true;
         SettingsSaved?.Invoke(this, EventArgs.Empty);
         Close();
+    }
+
+    /// <summary>
+    /// Returns <c>true</c> if <paramref name="port"/> can be bound right now
+    /// (i.e. no other process is listening on it).
+    /// Uses a quick TCP test-bind on localhost; the listener is released immediately.
+    /// </summary>
+    private static bool IsPortAvailable(int port)
+    {
+        try
+        {
+            var tl = new TcpListener(IPAddress.Loopback, port);
+            tl.Start();
+            tl.Stop();
+            return true;
+        }
+        catch { return false; }
     }
 
     // ── Cancel ───────────────────────────────────────────────────────────────

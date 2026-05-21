@@ -22,12 +22,19 @@ public sealed class LogEntry
     /// <summary>Human-readable description of what happened.</summary>
     public string Message { get; }
 
-    public LogEntry(LogLevel level, string message)
+    /// <summary>IPv4 or IPv6 address of the remote peer, or <see langword="null"/> for local events.</summary>
+    public string? SourceIp { get; }
+
+    public LogEntry(LogLevel level, string message, string? sourceIp = null)
     {
-        At      = DateTimeOffset.Now;
-        Level   = level;
-        Message = message;
+        At       = DateTimeOffset.Now;
+        Level    = level;
+        Message  = message;
+        SourceIp = sourceIp;
     }
+
+    /// <summary>Non-null display string for use in data-bindings; returns empty string when no IP is captured.</summary>
+    public string SourceIpText => SourceIp ?? string.Empty;
 
     // ---- Computed binding helpers (evaluated on the UI thread by the ListView) ----
 

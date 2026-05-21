@@ -99,6 +99,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="64"/>
                             <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="110"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="{x:Bind TimeText}" Opacity="0.5"
@@ -106,7 +107,11 @@
                         <TextBlock Grid.Column="1" Text="{x:Bind LevelLabel}"
                                    Foreground="{Binding LevelColor, Converter={StaticResource HexColorConverter}}"
                                    FontFamily="Consolas" FontSize="12" FontWeight="SemiBold"/>
-                        <TextBlock Grid.Column="2" Text="{x:Bind Message}"
+                        <TextBlock Grid.Column="2" Text="{x:Bind SourceIpText}"
+                                   Opacity="0.55" FontFamily="Consolas" FontSize="11"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   ToolTipService.ToolTip="{x:Bind SourceIpText}"/>
+                        <TextBlock Grid.Column="3" Text="{x:Bind Message}"
                                    TextWrapping="Wrap" FontSize="12"/>
                     </Grid>
                 </DataTemplate>

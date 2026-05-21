@@ -544,16 +544,19 @@ public sealed partial class MainWindow : Window
 
         _settingsWindow = new SettingsWindow(theme => ApplyTheme(theme));
 
-        // Capture the filter state before the dialog opens so we can detect a change on save.
+        // Capture the settings that trigger a listener restart when changed.
         var prevExcludeVirtual = SettingsService.Current.ExcludeVirtualAdapters;
+        var prevPort           = SettingsService.Current.Port;
 
         _settingsWindow.SettingsSaved += (_, _) =>
         {
             ViewModel.RefreshDownloadsLine();
 
-            // If the virtual-adapter exclusion toggled, re-evaluate the network state and
-            // restart the listener so it binds to the correct address.
-            if (SettingsService.Current.ExcludeVirtualAdapters != prevExcludeVirtual)
+            // Restart the listener when either the port or the virtual-adapter exclusion changed.
+            bool portChanged    = SettingsService.Current.Port != prevPort;
+            bool adapterChanged = SettingsService.Current.ExcludeVirtualAdapters != prevExcludeVirtual;
+
+            if (portChanged || adapterChanged)
             {
                 var (newIp, newKind) = NetworkHelper.GetNetworkState();
                 App.Listener?.Restart();
