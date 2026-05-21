@@ -80,6 +80,8 @@ public sealed partial class SettingsWindow : Window
         ExcludeVirtualAdaptersSwitch.IsOn    = SettingsService.Current.ExcludeVirtualAdapters;
         PortBox.Value                        = SettingsService.Current.Port;
         MaxFileSizeBox.Value                 = SettingsService.Current.MaxFileSizeMb;
+        IpAllowlistBox.Text                  = string.Join("\n", SettingsService.Current.IpAllowlist);
+        TokenRotationIntervalBox.Value       = SettingsService.Current.TokenRotationIntervalDays;
 
         // Select the matching theme radio without triggering the live-preview handler.
         ThemeRadios.SelectionChanged -= ThemeRadios_SelectionChanged;
@@ -151,6 +153,11 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Current.ExcludeVirtualAdapters     = ExcludeVirtualAdaptersSwitch.IsOn;
         SettingsService.Current.Port                       = newPort;
         SettingsService.Current.MaxFileSizeMb              = (int)MaxFileSizeBox.Value;
+        SettingsService.Current.IpAllowlist                =
+            [.. IpAllowlistBox.Text
+                .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(s => s.Length > 0)];
+        SettingsService.Current.TokenRotationIntervalDays  = (int)TokenRotationIntervalBox.Value;
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
 #endif

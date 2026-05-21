@@ -58,6 +58,28 @@ public sealed partial class PeerEntry : ObservableObject
     [ObservableProperty]
     private bool _keepAlive;
 
+    /// <summary>UTC timestamp of the most recent bearer token rotation. <c>null</c> = never rotated.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTokenOverdue))]
+    private DateTimeOffset? _tokenRotatedAt;
+
+    /// <summary>
+    /// <c>true</c> when the bearer token has not been rotated within the interval configured
+    /// in <see cref="Services.AppSettings.TokenRotationIntervalDays"/>.
+    /// Always <c>false</c> when rotation is disabled (interval ≤ 0) or no token is set.
+    /// </summary>
+    [JsonIgnore]
+    public bool IsTokenOverdue
+    {
+        get
+        {
+            var days = Services.SettingsService.Current.TokenRotationIntervalDays;
+            if (days <= 0 || string.IsNullOrEmpty(BearerToken)) return false;
+            var rotatedAt = TokenRotatedAt ?? DateTimeOffset.MinValue;
+            return (DateTimeOffset.UtcNow - rotatedAt).TotalDays >= days;
+        }
+    }
+
     /// <summary>
     /// <c>true</c> when this entry was auto-discovered via mDNS rather than added manually.
     /// Not persisted — entries are rebuilt from live mDNS traffic each session.

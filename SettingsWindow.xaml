@@ -140,6 +140,36 @@
                                         Click="RegenerateTokenButton_Click"/>
                             </Grid>
                         </StackPanel>
+
+                        <!-- IP allowlist -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="IP allowlist (exact IPs or CIDR ranges, one per line; empty = allow all)"
+                                       Opacity="0.7" FontSize="12"/>
+                            <TextBox x:Name="IpAllowlistBox"
+                                     AcceptsReturn="True"
+                                     Height="80"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     PlaceholderText="192.168.1.0/24&#x0a;10.0.0.42"
+                                     FontFamily="Consolas"
+                                     FontSize="12"/>
+                            <TextBlock Text="Leave empty to accept requests from any source IP."
+                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <!-- Token rotation interval -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Peer token rotation interval (days; 0 = disabled)"
+                                       Opacity="0.7" FontSize="12"/>
+                            <NumberBox x:Name="TokenRotationIntervalBox"
+                                       Minimum="0" Maximum="365"
+                                       SmallChange="1" LargeChange="30"
+                                       SpinButtonPlacementMode="Compact"
+                                       ValidationMode="InvalidInputOverwritten"
+                                       Width="120"
+                                       HorizontalAlignment="Left"/>
+                            <TextBlock Text="Peers with tokens not rotated within this interval are flagged in the Peers window. Set 0 to disable."
+                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        </StackPanel>
                     </StackPanel>
                 </Expander>
 

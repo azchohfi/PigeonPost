@@ -83,6 +83,18 @@ public class AppSettings
     public List<string> KeepAwakeSenders { get; set; } = [];
 
     /// <summary>
+    /// IP allowlist — exact addresses or CIDR ranges (e.g. <c>192.168.1.0/24</c>).
+    /// When the list is empty all source IPs are accepted.
+    /// </summary>
+    public List<string> IpAllowlist { get; set; } = [];
+
+    /// <summary>
+    /// Number of days between automatic bearer token rotations per peer.
+    /// <c>0</c> disables automatic rotation. Defaults to <c>0</c>.
+    /// </summary>
+    public int TokenRotationIntervalDays { get; set; } = 0;
+
+    /// <summary>
     /// Remote PigeonPost peers this PC can push clipboard content and files to.
     /// Bearer tokens are encrypted with Windows DPAPI at rest; the plaintext
     /// <see cref="PeerEntry.BearerToken"/> is populated at runtime after loading.

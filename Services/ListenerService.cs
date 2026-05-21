@@ -282,6 +282,15 @@ public sealed class ListenerService : IDisposable
             // Capture the remote IP once; passed to per-request handlers so it appears in the log.
             var sourceIp = ctx.Request.RemoteEndPoint?.Address?.ToString();
 
+            // IP allowlist check — empty list means allow all.
+            var allowlist = SettingsService.Current.IpAllowlist;
+            if (!NetworkHelper.IsIpAllowed(sourceIp, allowlist))
+            {
+                _state.Emit(LogLevel.Warn, "Request rejected — IP not in allowlist", sourceIp);
+                await WriteAsync(ctx, 403, "Forbidden");
+                return;
+            }
+
             // Honour the pause flag; return 503 so the client can detect the paused state.
             if (_state.Paused)
             {

@@ -165,6 +165,9 @@ public partial class App : Application
         _ = CheckForUpdatesAsync();
         StartPeriodicUpdateCheck();
 #endif
+
+        // Check for overdue peer token rotations at startup and every 24 hours.
+        StartPeriodicTokenRotationCheck();
     }
 
     /// <summary>
@@ -197,6 +200,42 @@ public partial class App : Application
         timer.Start();
     }
 #endif
+
+    /// <summary>
+    /// Emits a log warning for every saved peer whose bearer token is overdue for rotation,
+    /// based on <see cref="AppSettings.TokenRotationIntervalDays"/>.
+    /// Does nothing when rotation is disabled (interval ≤ 0).
+    /// </summary>
+    private static void CheckOverdueTokens()
+    {
+        var intervalDays = SettingsService.Current.TokenRotationIntervalDays;
+        if (intervalDays <= 0) return;
+
+        foreach (var peer in SettingsService.Current.Peers)
+        {
+            if (peer.IsTokenOverdue)
+                State.Emit(LogLevel.Warn,
+                    $"Peer '{peer.Name}': bearer token overdue for rotation " +
+                    $"(last rotated: {peer.TokenRotatedAt?.ToString("yyyy-MM-dd") ?? "never"})");
+        }
+    }
+
+    /// <summary>
+    /// Checks for overdue peer token rotations immediately at startup, then repeats
+    /// every 24 hours using the main window's <see cref="DispatcherQueue"/>.
+    /// </summary>
+    private void StartPeriodicTokenRotationCheck()
+    {
+        if (_window is null) return;
+
+        CheckOverdueTokens();
+
+        var timer = _window.DispatcherQueue.CreateTimer();
+        timer.Interval    = TimeSpan.FromHours(24);
+        timer.IsRepeating = true;
+        timer.Tick += (_, _) => CheckOverdueTokens();
+        timer.Start();
+    }
 
     /// <summary>
     /// Called on a thread-pool thread when the network state changes.

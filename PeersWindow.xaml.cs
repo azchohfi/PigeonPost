@@ -81,6 +81,12 @@ public sealed partial class PeersWindow : Window
             ViewModel.RemoveSavedPeer(peer);
     }
 
+    private void RotateTokenButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Button)?.Tag is PeerEntry peer)
+            ViewModel.RotatePeerToken(peer);
+    }
+
     private void KeepAliveToggle_Changed(object sender, RoutedEventArgs e)
     {
         if ((sender as ToggleButton)?.Tag is PeerEntry)

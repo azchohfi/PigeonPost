@@ -137,6 +137,76 @@ public static class NetworkHelper
     }
 
     /// <summary>
+    /// Returns <c>true</c> when <paramref name="remoteIp"/> is permitted by <paramref name="allowlist"/>.
+    /// An empty list means all IPs are allowed.
+    /// Supports exact addresses (e.g. <c>192.168.1.42</c>) and CIDR notation (e.g. <c>192.168.1.0/24</c>).
+    /// IPv4-mapped IPv6 addresses (::ffff:x.x.x.x) are unwrapped to their IPv4 form before comparison.
+    /// </summary>
+    public static bool IsIpAllowed(string? remoteIp, IReadOnlyList<string> allowlist)
+    {
+        if (allowlist.Count == 0) return true;
+        if (string.IsNullOrEmpty(remoteIp)) return false;
+
+        if (!IPAddress.TryParse(remoteIp, out var remote)) return false;
+
+        // Unwrap IPv4-mapped IPv6 addresses (e.g. ::ffff:192.168.1.42 → 192.168.1.42).
+        if (remote.IsIPv4MappedToIPv6) remote = remote.MapToIPv4();
+
+        foreach (var entry in allowlist)
+        {
+            var trimmed = entry.Trim();
+            if (string.IsNullOrEmpty(trimmed)) continue;
+
+            if (trimmed.Contains('/'))
+            {
+                var slash  = trimmed.LastIndexOf('/');
+                var netStr = trimmed[..slash];
+                var pfxStr = trimmed[(slash + 1)..];
+                if (!IPAddress.TryParse(netStr, out var network)) continue;
+                if (!int.TryParse(pfxStr, out var prefix))        continue;
+
+                if (network.IsIPv4MappedToIPv6) network = network.MapToIPv4();
+
+                var maxBits = network.AddressFamily == AddressFamily.InterNetworkV6 ? 128 : 32;
+                if (prefix < 0 || prefix > maxBits) continue;
+
+                if (remote.AddressFamily == network.AddressFamily && IsInCidr(remote, network, prefix))
+                    return true;
+            }
+            else
+            {
+                if (!IPAddress.TryParse(trimmed, out var exact)) continue;
+                if (exact.IsIPv4MappedToIPv6) exact = exact.MapToIPv4();
+                if (exact.Equals(remote)) return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsInCidr(IPAddress address, IPAddress network, int prefix)
+    {
+        var addrBytes = address.GetAddressBytes();
+        var netBytes  = network.GetAddressBytes();
+
+        if (addrBytes.Length != netBytes.Length) return false;
+
+        var fullBytes = prefix / 8;
+        var partBits  = prefix % 8;
+
+        for (var i = 0; i < fullBytes; i++)
+            if (addrBytes[i] != netBytes[i]) return false;
+
+        if (partBits > 0)
+        {
+            var mask = (byte)(0xFF << (8 - partBits));
+            if ((addrBytes[fullBytes] & mask) != (netBytes[fullBytes] & mask)) return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
     /// Returns <c>true</c> if <paramref name="ip"/> falls within the Tailscale CGNAT range
     /// <c>100.64.0.0/10</c> (100.64.x.x – 100.127.x.x).
     /// </summary>
