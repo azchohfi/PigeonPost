@@ -56,6 +56,13 @@ public sealed class AppState
     /// <summary>Raised (from any thread) whenever a counter changes.</summary>
     public event Action? CountersChanged;
 
+    /// <summary>Raised (from any thread) when a clipboard text item is received from a remote peer.</summary>
+    public event Action<string, string?>? ClipboardTextReceived;
+
+    /// <summary>Fires <see cref="ClipboardTextReceived"/> with the received text and source IP.</summary>
+    public void EmitClipboardReceived(string text, string? sourceIp)
+        => ClipboardTextReceived?.Invoke(text, sourceIp);
+
     // ---- Counter increment helpers ----
 
     public void IncrementFilesReceived()    { Interlocked.Increment(ref _filesReceived);    CountersChanged?.Invoke(); }

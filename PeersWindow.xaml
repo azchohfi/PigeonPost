@@ -75,6 +75,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold"/>
@@ -119,6 +120,27 @@
                                             VerticalAlignment="Center"
                                             ToolTipService.ToolTip="Remove peer">
                                         <FontIcon Glyph="&#xE74D;" FontSize="14"/>
+                                    </Button>
+                                    <Button Grid.Column="6"
+                                            Tag="{x:Bind}"
+                                            VerticalAlignment="Center"
+                                            ToolTipService.ToolTip="Send text directly to this peer">
+                                        <FontIcon Glyph="&#xE8BD;" FontSize="14"/>
+                                        <Button.Flyout>
+                                            <Flyout Placement="Bottom">
+                                                <StackPanel Spacing="8" Width="280">
+                                                    <TextBlock Text="Send text to peer" FontWeight="SemiBold" FontSize="13"/>
+                                                    <TextBox PlaceholderText="Type text to send…"
+                                                             AcceptsReturn="False"
+                                                             MaxLength="4096"
+                                                             Tag="{x:Bind}"/>
+                                                    <Button Content="Send"
+                                                            HorizontalAlignment="Right"
+                                                            Tag="{x:Bind}"
+                                                            Click="SendTextConfirm_Click"/>
+                                                </StackPanel>
+                                            </Flyout>
+                                        </Button.Flyout>
                                     </Button>
                                 </Grid>
                             </DataTemplate>

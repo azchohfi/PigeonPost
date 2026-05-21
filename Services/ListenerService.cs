@@ -368,6 +368,13 @@ public sealed class ListenerService : IDisposable
         {
             case "send":
             {
+                var contentType = ctx.Request.ContentType ?? "";
+                if (contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                {
+                    await HandleImageClipboardAsync(ctx, contentType, sourceIp);
+                    return;
+                }
+
                 // Read the request body as UTF-8 text.
                 // Accepts three formats so plain curl AND iOS Shortcuts (JSON mode) both work:
                 //   1. Plain text:           hello world
@@ -378,6 +385,7 @@ public sealed class ListenerService : IDisposable
                 var text = ExtractText(raw);
                 await SetClipboardOnUiAsync(text);
                 _state.IncrementClipboardSends();
+                _state.EmitClipboardReceived(text, sourceIp);
                 _state.Emit(LogLevel.Clipboard,
                     $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
                 await WriteAsync(ctx, 200, "Data copied to clipboard");
@@ -409,6 +417,49 @@ public sealed class ListenerService : IDisposable
                 await WriteAsync(ctx, 400, "Invalid clipboard action");
                 break;
         }
+    }
+
+    // --------------------------------------------------------------- image clipboard handler
+
+    /// <summary>
+    /// Reads a binary image body and places it on the clipboard as a bitmap.
+    /// Supports any format decodable by <see cref="Windows.Graphics.Imaging.BitmapDecoder"/> (JPEG, PNG, GIF, BMP, TIFF, HEIF).
+    /// </summary>
+    private async Task HandleImageClipboardAsync(HttpListenerContext ctx, string contentType, string? sourceIp)
+    {
+        using var ms = new MemoryStream();
+        await ctx.Request.InputStream.CopyToAsync(ms);
+        ms.Position = 0;
+
+        var tcs = new TaskCompletionSource();
+        if (!_ui.TryEnqueue(async () =>
+            {
+                try
+                {
+                    var stream = new Windows.Storage.Streams.InMemoryRandomAccessStream();
+                    var writer = new Windows.Storage.Streams.DataWriter(stream);
+                    writer.WriteBytes(ms.ToArray());
+                    await writer.StoreAsync();
+                    await writer.FlushAsync();
+                    stream.Seek(0);
+
+                    var dp = new DataPackage();
+                    dp.SetBitmap(Windows.Storage.Streams.RandomAccessStreamReference.CreateFromStream(stream));
+                    Clipboard.SetContent(dp);
+                    Clipboard.Flush();
+                    tcs.TrySetResult();
+                }
+                catch (Exception ex) { tcs.TrySetException(ex); }
+            }))
+        {
+            tcs.TrySetException(new InvalidOperationException("UI dispatcher is unavailable."));
+        }
+
+        await tcs.Task;
+        _state.IncrementClipboardSends();
+        _state.Emit(LogLevel.Clipboard,
+            $"Received → clipboard: image ({contentType})", sourceIp);
+        await WriteAsync(ctx, 200, "Image copied to clipboard");
     }
 
     // --------------------------------------------------------------- keep-awake handler

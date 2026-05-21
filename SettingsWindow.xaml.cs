@@ -76,6 +76,7 @@ public sealed partial class SettingsWindow : Window
         RequireAuthSwitch.IsOn    = SettingsService.Current.AuthEnabled;
         AuthTokenBox.Password     = SettingsService.Current.AuthToken;
         AllowKeepAwakeSwitch.IsOn            = SettingsService.Current.AllowKeepAwake;
+        NotifyOnReceiveSwitch.IsOn           = SettingsService.Current.NotifyOnReceive;
         SenderNamesBox.Text                  = string.Join("\n", SettingsService.Current.KeepAwakeSenders);
         ExcludeVirtualAdaptersSwitch.IsOn    = SettingsService.Current.ExcludeVirtualAdapters;
         PortBox.Value                        = SettingsService.Current.Port;
@@ -147,6 +148,7 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Current.AuthEnabled        = RequireAuthSwitch.IsOn;
         SettingsService.Current.AuthToken          = AuthTokenBox.Password;
         SettingsService.Current.AllowKeepAwake            = AllowKeepAwakeSwitch.IsOn;
+        SettingsService.Current.NotifyOnReceive            = NotifyOnReceiveSwitch.IsOn;
         SettingsService.Current.KeepAwakeSenders           =
             [.. SenderNamesBox.Text
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)

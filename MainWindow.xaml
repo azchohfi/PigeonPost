@@ -260,6 +260,54 @@
             </StackPanel>
         </Grid>
 
+        <!-- ============ Clipboard History ============ -->
+        <!--
+            Collapsible panel showing the last 50 clipboard text items received from remote peers.
+            Newest entries appear first. Bound directly to the ViewModel collection.
+            Note: DataTemplate uses {Binding} (not {x:Bind}) to satisfy WinUI 3's Window constraint.
+        -->
+        <Expander Grid.Row="5"
+                  IsExpanded="False"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Stretch"
+                  Margin="0,4,0,0">
+            <Expander.Header>
+                <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"/>
+            </Expander.Header>
+            <ListView ItemsSource="{x:Bind ViewModel.ClipboardHistory}"
+                      SelectionMode="None"
+                      MaxHeight="220"
+                      Margin="0,4,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnSpacing="8" Padding="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding TimeText}"
+                                       FontFamily="Consolas" FontSize="12"
+                                       Opacity="0.6"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding SourceIp}"
+                                       FontSize="12"
+                                       Opacity="0.55"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Preview}"
+                                       FontSize="12"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Expander>
+
         <!-- ============ Footer ============ -->
         <StackPanel Grid.Row="6" HorizontalAlignment="Center" Margin="0,6,0,6" Spacing="2">
             <TextBlock Text="© 2026 Holger Imbery · MIT License"

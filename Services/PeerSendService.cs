@@ -106,6 +106,35 @@ public sealed class PeerSendService : IDisposable
     }
 
     /// <summary>
+    /// Sends <paramref name="text"/> directly to the peer's clipboard via
+    /// <c>POST / {clipboard: send}</c> without reading or modifying the local clipboard.
+    /// </summary>
+    public async Task<(bool Ok, string Error)> SendTextAsync(PeerEntry peer, string text)
+    {
+        try
+        {
+            using var req = BuildRequest(peer);
+            req.Method  = HttpMethod.Post;
+            req.Headers.Add("clipboard", "send");
+            req.Content = new StringContent(text, System.Text.Encoding.UTF8, "text/plain");
+
+            using var resp = await _http.SendAsync(req).ConfigureAwait(false);
+            var ok = resp.IsSuccessStatusCode;
+
+            _state.Emit(ok ? LogLevel.Clipboard : LogLevel.Error,
+                ok ? $"→ {peer.Name}: text sent ({(int)resp.StatusCode})"
+                   : $"→ {peer.Name}: text send failed ({(int)resp.StatusCode})");
+
+            return ok ? (true, "") : (false, $"HTTP {(int)resp.StatusCode}");
+        }
+        catch (Exception ex)
+        {
+            _state.Emit(LogLevel.Error, $"→ {peer.Name}: text send error — {ex.Message}");
+            return (false, ex.Message);
+        }
+    }
+
+    /// <summary>
     /// Sends a keep-awake ping to <paramref name="peer"/> via
     /// <c>POST / {keepawake: ping}</c>.
     /// Includes a <c>keepawake-sender</c> header with this machine's name so the

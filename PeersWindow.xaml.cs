@@ -3,6 +3,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -73,6 +74,17 @@ public sealed partial class PeersWindow : Window
         if (path is null) return;
 
         await ViewModel.SendFileToPeerAsync(peer, path);
+    }
+
+    private async void SendTextConfirm_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not PeerEntry peer) return;
+        var panel = btn.Parent as StackPanel;
+        var textBox = panel?.Children.OfType<TextBox>().FirstOrDefault();
+        var text = textBox?.Text ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(text)) return;
+        if (textBox != null) textBox.Text = string.Empty;
+        await ViewModel.SendTextToPeerAsync(peer, text);
     }
 
     private void RemovePeerButton_Click(object sender, RoutedEventArgs e)

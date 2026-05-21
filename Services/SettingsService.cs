@@ -67,6 +67,12 @@ public class AppSettings
     public bool IncludeBetaUpdates { get; set; } = false;
 
     /// <summary>
+    /// When <c>true</c> a Windows toast notification is shown whenever a clipboard text or
+    /// file is received from a remote peer. Defaults to <c>false</c>.
+    /// </summary>
+    public bool NotifyOnReceive { get; set; } = false;
+
+    /// <summary>
     /// When <c>true</c> this PC accepts <c>keepawake: ping</c> requests from remote
     /// PigeonPost peers and calls <c>SetThreadExecutionState</c> to prevent the
     /// screensaver and display-off while pings keep arriving.

@@ -160,6 +160,20 @@ public sealed partial class PeersViewModel : ObservableObject
             : $"❌ {peer.Name}: {err}");
     }
 
+    /// <summary>
+    /// Sends <paramref name="text"/> to <paramref name="peer"/> without touching the local clipboard.
+    /// Must be called on the UI thread.
+    /// </summary>
+    public async Task SendTextToPeerAsync(PeerEntry peer, string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return;
+        StatusMessage = $"Sending text to {peer.Name}…";
+        var (ok, err) = await _sender.SendTextAsync(peer, text).ConfigureAwait(false);
+        _ui.TryEnqueue(() => StatusMessage = ok
+            ? $"✅ Text sent to {peer.Name}"
+            : $"❌ {peer.Name}: {err}");
+    }
+
     // ---------------------------------------------------------------- peer management
 
     /// <summary>

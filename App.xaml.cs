@@ -168,6 +168,9 @@ public partial class App : Application
 
         // Check for overdue peer token rotations at startup and every 24 hours.
         StartPeriodicTokenRotationCheck();
+
+        // Notify user when clipboard or file items are received (if enabled in Settings).
+        State.LogEntryAdded += OnLogEntryForNotification;
     }
 
     /// <summary>
@@ -338,6 +341,17 @@ public partial class App : Application
                     $"Tailscale IP changed: {e.PreviousIp} → {e.NewIp}");
                 break;
         }
+    }
+
+    /// <summary>
+    /// Shows a toast notification for clipboard and file receive events when
+    /// <see cref="AppSettings.NotifyOnReceive"/> is enabled.
+    /// </summary>
+    private static void OnLogEntryForNotification(LogEntry entry)
+    {
+        if (!SettingsService.Current.NotifyOnReceive) return;
+        if (entry.Level is not (LogLevel.Clipboard or LogLevel.File)) return;
+        ShowToast("PigeonPost — item received", entry.Message, entry.SourceIp ?? "");
     }
 
     /// <summary>Returns a human-readable label for a <see cref="NetworkInterfaceKind"/>.</summary>

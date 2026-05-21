@@ -33,6 +33,12 @@
                                       Header="Start with Windows"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
+                        <ToggleSwitch x:Name="NotifyOnReceiveSwitch"
+                                      Header="Show notification on receive"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="Shows a Windows toast notification whenever a clipboard item or file is received from a peer."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Expander>
 
