@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -37,10 +38,25 @@ public sealed partial class PeersViewModel : ObservableObject
     /// <summary>Manually added or permanently saved peers.</summary>
     public ObservableCollection<PeerEntry> SavedPeers { get; } = [];
 
+    /// <summary>All distinct group names across saved peers, plus an "(All)" entry.</summary>
+    public ObservableCollection<string> PeerGroups { get; } = ["(All)"];
+
 #pragma warning disable MVVMTK0045
     [ObservableProperty]
     private string _statusMessage = string.Empty;
+
+    [ObservableProperty]
+    private string _selectedGroup = "(All)";
 #pragma warning restore MVVMTK0045
+
+    partial void OnSelectedGroupChanged(string value)
+        => OnPropertyChanged(nameof(FilteredSavedPeers));
+
+    /// <summary>Saved peers filtered by <see cref="SelectedGroup"/>.</summary>
+    public IEnumerable<PeerEntry> FilteredSavedPeers =>
+        _selectedGroup == "(All)"
+            ? SavedPeers
+            : SavedPeers.Where(p => p.Group == _selectedGroup);
 
     // ---------------------------------------------------------------- construction
 
@@ -174,12 +190,97 @@ public sealed partial class PeersViewModel : ObservableObject
             : $"❌ {peer.Name}: {err}");
     }
 
+    /// <summary>
+    /// Reads the current clipboard text and pushes it to all saved peers concurrently.
+    /// One failed peer does not block the others. Shows a summary in <see cref="StatusMessage"/>.
+    /// Must be called on the UI thread.
+    /// </summary>
+    public async Task BroadcastClipboardAsync()
+    {
+        var peers = SavedPeers.ToList();
+        if (peers.Count == 0)
+        {
+            StatusMessage = "No saved peers to broadcast to.";
+            return;
+        }
+
+        StatusMessage = $"Broadcasting clipboard to {peers.Count} peer(s)…";
+
+        string text;
+        try
+        {
+            var view = Windows.ApplicationModel.DataTransfer.Clipboard.GetContent();
+            if (!view.Contains(Windows.ApplicationModel.DataTransfer.StandardDataFormats.Text))
+            {
+                StatusMessage = "Clipboard does not contain text.";
+                return;
+            }
+            text = await view.GetTextAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Cannot read clipboard: {ex.Message}";
+            return;
+        }
+
+        var tasks   = peers.Select(p => _sender.SendClipboardAsync(p, text)).ToArray();
+        var results = await Task.WhenAll(tasks).ConfigureAwait(false);
+
+        var okCount  = results.Count(r => r.Ok);
+        var failed   = results.Count(r => !r.Ok);
+        var summary  = failed == 0
+            ? $"✅ Broadcast complete — {okCount}/{peers.Count} peers updated"
+            : $"⚠ Broadcast done — {okCount}/{peers.Count} ok, {failed} failed";
+        _ui.TryEnqueue(() => StatusMessage = summary);
+    }
+
+    /// <summary>
+    /// Broadcasts the current clipboard to all peers in <see cref="SelectedGroup"/>.
+    /// Falls back to all peers when the selected group is "(All)".
+    /// Must be called on the UI thread.
+    /// </summary>
+    public async Task SendToGroupAsync()
+    {
+        var peers = FilteredSavedPeers.ToList();
+        if (peers.Count == 0)
+        {
+            StatusMessage = "No peers in the selected group.";
+            return;
+        }
+        StatusMessage = $"Sending to group \"{SelectedGroup}\" ({peers.Count} peer(s))…";
+
+        string text;
+        try
+        {
+            var view = Windows.ApplicationModel.DataTransfer.Clipboard.GetContent();
+            if (!view.Contains(Windows.ApplicationModel.DataTransfer.StandardDataFormats.Text))
+            {
+                StatusMessage = "Clipboard does not contain text.";
+                return;
+            }
+            text = await view.GetTextAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Cannot read clipboard: {ex.Message}";
+            return;
+        }
+
+        var tasks   = peers.Select(p => _sender.SendClipboardAsync(p, text)).ToArray();
+        var results = await Task.WhenAll(tasks).ConfigureAwait(false);
+        var okCount = results.Count(r => r.Ok);
+        var failed  = results.Count(r => !r.Ok);
+        _ui.TryEnqueue(() => StatusMessage = failed == 0
+            ? $"✅ Group send done — {okCount}/{peers.Count} updated"
+            : $"⚠ Group send done — {okCount}/{peers.Count} ok, {failed} failed");
+    }
+
     // ---------------------------------------------------------------- peer management
 
     /// <summary>
     /// Adds a new peer to <see cref="SavedPeers"/> and persists settings immediately.
     /// </summary>
-    public void AddPeer(string name, string host, int port, string bearerToken)
+    public void AddPeer(string name, string host, int port, string bearerToken, string group = "")
     {
         if (string.IsNullOrWhiteSpace(host)) return;
 
@@ -189,11 +290,13 @@ public sealed partial class PeersViewModel : ObservableObject
             Host        = host.Trim(),
             Port        = port > 0 ? port : Constants.Port,
             BearerToken = bearerToken.Trim(),
+            Group       = group.Trim(),
         };
 
         SavedPeers.Add(peer);
         SettingsService.Current.Peers.Add(peer);
         SettingsService.Save();
+        RebuildPeerGroups();
 
         StatusMessage = $"Added peer {peer.Name}";
     }
@@ -206,6 +309,7 @@ public sealed partial class PeersViewModel : ObservableObject
         SavedPeers.Remove(peer);
         SettingsService.Current.Peers.Remove(peer);
         SettingsService.Save();
+        RebuildPeerGroups();
 
         StatusMessage = $"Removed peer {peer.Name}";
     }
@@ -213,7 +317,7 @@ public sealed partial class PeersViewModel : ObservableObject
     /// <summary>
     /// Updates an existing saved peer in-place and persists settings immediately.
     /// </summary>
-    public void UpdatePeer(PeerEntry peer, string name, string host, int port, string bearerToken)
+    public void UpdatePeer(PeerEntry peer, string name, string host, int port, string bearerToken, string group = "")
     {
         if (string.IsNullOrWhiteSpace(host)) return;
 
@@ -221,13 +325,32 @@ public sealed partial class PeersViewModel : ObservableObject
         peer.Host        = host.Trim();
         peer.Port        = port > 0 ? port : Constants.Port;
         peer.BearerToken = bearerToken.Trim();
+        peer.Group       = group.Trim();
 
         SettingsService.Save();
+        RebuildPeerGroups();
         StatusMessage = $"Updated peer {peer.Name}";
     }
 
     /// <summary>Persists the current peer list (including KeepAlive flags) to disk.</summary>
-    public void SavePeers() => SettingsService.Save();
+    public void SavePeers()
+    {
+        SettingsService.Save();
+        RebuildPeerGroups();
+    }
+
+    private void RebuildPeerGroups()
+    {
+        var groups = SavedPeers
+            .Select(p => p.Group)
+            .Where(g => !string.IsNullOrWhiteSpace(g))
+            .Distinct()
+            .OrderBy(g => g)
+            .ToList();
+        PeerGroups.Clear();
+        PeerGroups.Add("(All)");
+        foreach (var g in groups) PeerGroups.Add(g);
+    }
 
     // ---------------------------------------------------------------- cleanup
 

@@ -260,53 +260,116 @@
             </StackPanel>
         </Grid>
 
-        <!-- ============ Clipboard History ============ -->
+        <!-- ============ Clipboard History + File Transfer History ============ -->
         <!--
-            Collapsible panel showing the last 50 clipboard text items received from remote peers.
-            Newest entries appear first. Bound directly to the ViewModel collection.
-            Note: DataTemplate uses {Binding} (not {x:Bind}) to satisfy WinUI 3's Window constraint.
+            Collapsible panels showing clipboard history and file transfer history.
+            DataTemplate uses {Binding} (not {x:Bind}) due to WinUI 3 Window constraint.
         -->
-        <Expander Grid.Row="5"
-                  IsExpanded="False"
-                  HorizontalAlignment="Stretch"
-                  HorizontalContentAlignment="Stretch"
-                  Margin="0,4,0,0">
-            <Expander.Header>
-                <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"/>
-            </Expander.Header>
-            <ListView ItemsSource="{x:Bind ViewModel.ClipboardHistory}"
-                      SelectionMode="None"
-                      MaxHeight="220"
-                      Margin="0,4,0,0">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid ColumnSpacing="8" Padding="0,2">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="60"/>
-                                <ColumnDefinition Width="90"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0"
-                                       Text="{Binding TimeText}"
-                                       FontFamily="Consolas" FontSize="12"
-                                       Opacity="0.6"
+        <ScrollViewer Grid.Row="5" Margin="0,4,0,0">
+            <StackPanel Spacing="8">
+                <Expander IsExpanded="False"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
+                    <ListView ItemsSource="{x:Bind ViewModel.ClipboardHistory}"
+                              SelectionMode="None"
+                              MaxHeight="220"
+                              Margin="0,4,0,0">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="8" Padding="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding TimeText}"
+                                               FontFamily="Consolas" FontSize="12"
+                                               Opacity="0.6"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding SourceIp}"
+                                               FontSize="12"
+                                               Opacity="0.55"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Preview}"
+                                               FontSize="12"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Expander>
+
+                <Expander IsExpanded="False"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="File transfer history" FontWeight="SemiBold" FontSize="13"
                                        VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1"
-                                       Text="{Binding SourceIp}"
-                                       FontSize="12"
-                                       Opacity="0.55"
-                                       TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="2"
-                                       Text="{Binding Preview}"
-                                       FontSize="12"
-                                       TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center"/>
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </Expander>
+                            <Button x:Name="ClearFileHistoryButton"
+                                    Content="Clear"
+                                    FontSize="11"
+                                    Padding="8,2"
+                                    Click="ClearFileHistoryButton_Click"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Expander.Header>
+                    <ListView ItemsSource="{x:Bind ViewModel.FileTransferHistory}"
+                              SelectionMode="None"
+                              MaxHeight="220"
+                              Margin="0,4,0,0">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="8" Padding="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding TimeText}"
+                                               FontFamily="Consolas" FontSize="12"
+                                               Opacity="0.6"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding SizeText}"
+                                               FontSize="12"
+                                               Opacity="0.55"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding FileName}"
+                                               FontSize="12"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                    <Button Grid.Column="3"
+                                            Content="Open"
+                                            Tag="{Binding}"
+                                            Click="OpenFileButton_Click"
+                                            FontSize="11" Padding="8,2"
+                                            VerticalAlignment="Center"/>
+                                    <Button Grid.Column="4"
+                                            Content="Folder"
+                                            Tag="{Binding}"
+                                            Click="OpenFolderButton_Click"
+                                            FontSize="11" Padding="8,2"
+                                            VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
 
         <!-- ============ Footer ============ -->
         <StackPanel Grid.Row="6" HorizontalAlignment="Center" Margin="0,6,0,6" Spacing="2">

@@ -60,92 +60,114 @@
                           IsExpanded="False"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
-                    <ListView x:Name="SavedList"
-                              ItemsSource="{x:Bind ViewModel.SavedPeers}"
-                              SelectionMode="None"
-                              MaxHeight="300"
-                              Margin="0,4,0,0">
-                        <ListView.ItemTemplate>
-                            <DataTemplate x:DataType="models:PeerEntry">
-                                <Grid ColumnSpacing="8" Padding="0,4">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                        <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold"/>
-                                        <TextBlock Text="{x:Bind HostPort, Mode=OneWay}" FontSize="12"
-                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-                                    </StackPanel>
-                                    <Button Grid.Column="1"
-                                            Content="Send Clipboard"
-                                            Tag="{x:Bind}"
-                                            Click="SendClipboardButton_Click"
-                                            VerticalAlignment="Center"/>
-                                    <Button Grid.Column="2"
-                                            Content="Send File"
-                                            Tag="{x:Bind}"
-                                            Click="SendFileButton_Click"
-                                            VerticalAlignment="Center"/>
-                                    <!--
-                                        Keep-awake toggle: when ON this PC will periodically ping the peer
-                                        so the remote PigeonPost server can prevent its screensaver.
-                                        The remote peer must have "Allow peers to keep this PC awake" enabled
-                                        in its Settings, otherwise pings are rejected with HTTP 403.
-                                    -->
-                                    <ToggleButton Grid.Column="3"
-                                                  IsChecked="{x:Bind KeepAlive, Mode=TwoWay}"
-                                                  Tag="{x:Bind}"
-                                                  VerticalAlignment="Center"
-                                                  Checked="KeepAliveToggle_Changed"
-                                                  Unchecked="KeepAliveToggle_Changed"
-                                                  ToolTipService.ToolTip="Keep this peer's screen awake (peer must opt in via Settings)">
-                                        <FontIcon Glyph="&#xE706;" FontSize="14"/>
-                                    </ToggleButton>
-                                    <Button Grid.Column="4"
-                                            Tag="{x:Bind}"
-                                            Click="EditPeerButton_Click"
-                                            VerticalAlignment="Center"
-                                            ToolTipService.ToolTip="Edit peer">
-                                        <FontIcon Glyph="&#xE70F;" FontSize="14"/>
-                                    </Button>
-                                    <Button Grid.Column="5"
-                                            Tag="{x:Bind}"
-                                            Click="RemovePeerButton_Click"
-                                            VerticalAlignment="Center"
-                                            ToolTipService.ToolTip="Remove peer">
-                                        <FontIcon Glyph="&#xE74D;" FontSize="14"/>
-                                    </Button>
-                                    <Button Grid.Column="6"
-                                            Tag="{x:Bind}"
-                                            VerticalAlignment="Center"
-                                            ToolTipService.ToolTip="Send text directly to this peer">
-                                        <FontIcon Glyph="&#xE8BD;" FontSize="14"/>
-                                        <Button.Flyout>
-                                            <Flyout Placement="Bottom">
-                                                <StackPanel Spacing="8" Width="280">
-                                                    <TextBlock Text="Send text to peer" FontWeight="SemiBold" FontSize="13"/>
-                                                    <TextBox PlaceholderText="Type text to send…"
-                                                             AcceptsReturn="False"
-                                                             MaxLength="4096"
-                                                             Tag="{x:Bind}"/>
-                                                    <Button Content="Send"
-                                                            HorizontalAlignment="Right"
-                                                            Tag="{x:Bind}"
-                                                            Click="SendTextConfirm_Click"/>
-                                                </StackPanel>
-                                            </Flyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                </Grid>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
+                    <StackPanel>
+                        <!-- Toolbar: broadcast + group filter + send to group -->
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,4">
+                            <Button x:Name="BroadcastButton"
+                                    Content="Send Clipboard to All"
+                                    Click="BroadcastButton_Click"
+                                    Margin="0,0,8,0"/>
+                            <ComboBox x:Name="GroupFilterCombo"
+                                      ItemsSource="{x:Bind ViewModel.PeerGroups}"
+                                      SelectedItem="{x:Bind ViewModel.SelectedGroup, Mode=TwoWay}"
+                                      MinWidth="100"
+                                      Margin="0,0,8,0"/>
+                            <Button Content="Send to Group"
+                                    Click="SendToGroupButton_Click"
+                                    Margin="0,0,8,0"/>
+                        </StackPanel>
+                        <ListView x:Name="SavedList"
+                                  ItemsSource="{x:Bind ViewModel.FilteredSavedPeers, Mode=OneWay}"
+                                  SelectionMode="None"
+                                  MaxHeight="300"
+                                  Margin="0,4,0,0">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:PeerEntry">
+                                    <Grid ColumnSpacing="8" Padding="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{x:Bind HostPort, Mode=OneWay}" FontSize="12"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Group, Mode=OneWay}"
+                                                   FontSize="11" Opacity="0.6"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <Button Grid.Column="2"
+                                                Content="Send Clipboard"
+                                                Tag="{x:Bind}"
+                                                Click="SendClipboardButton_Click"
+                                                VerticalAlignment="Center"/>
+                                        <Button Grid.Column="3"
+                                                Content="Send File"
+                                                Tag="{x:Bind}"
+                                                Click="SendFileButton_Click"
+                                                VerticalAlignment="Center"/>
+                                        <!--
+                                            Keep-awake toggle: when ON this PC will periodically ping the peer
+                                            so the remote PigeonPost server can prevent its screensaver.
+                                            The remote peer must have "Allow peers to keep this PC awake" enabled
+                                            in its Settings, otherwise pings are rejected with HTTP 403.
+                                        -->
+                                        <ToggleButton Grid.Column="4"
+                                                      IsChecked="{x:Bind KeepAlive, Mode=TwoWay}"
+                                                      Tag="{x:Bind}"
+                                                      VerticalAlignment="Center"
+                                                      Checked="KeepAliveToggle_Changed"
+                                                      Unchecked="KeepAliveToggle_Changed"
+                                                      ToolTipService.ToolTip="Keep this peer's screen awake (peer must opt in via Settings)">
+                                            <FontIcon Glyph="&#xE706;" FontSize="14"/>
+                                        </ToggleButton>
+                                        <Button Grid.Column="5"
+                                                Tag="{x:Bind}"
+                                                Click="EditPeerButton_Click"
+                                                VerticalAlignment="Center"
+                                                ToolTipService.ToolTip="Edit peer">
+                                            <FontIcon Glyph="&#xE70F;" FontSize="14"/>
+                                        </Button>
+                                        <Button Grid.Column="6"
+                                                Tag="{x:Bind}"
+                                                Click="RemovePeerButton_Click"
+                                                VerticalAlignment="Center"
+                                                ToolTipService.ToolTip="Remove peer">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="14"/>
+                                        </Button>
+                                        <Button Grid.Column="7"
+                                                Tag="{x:Bind}"
+                                                VerticalAlignment="Center"
+                                                ToolTipService.ToolTip="Send text directly to this peer">
+                                            <FontIcon Glyph="&#xE8BD;" FontSize="14"/>
+                                            <Button.Flyout>
+                                                <Flyout Placement="Bottom">
+                                                    <StackPanel Spacing="8" Width="280">
+                                                        <TextBlock Text="Send text to peer" FontWeight="SemiBold" FontSize="13"/>
+                                                        <TextBox PlaceholderText="Type text to send…"
+                                                                 AcceptsReturn="False"
+                                                                 MaxLength="4096"
+                                                                 Tag="{x:Bind}"/>
+                                                        <Button Content="Send"
+                                                                HorizontalAlignment="Right"
+                                                                Tag="{x:Bind}"
+                                                                Click="SendTextConfirm_Click"/>
+                                                    </StackPanel>
+                                                </Flyout>
+                                            </Button.Flyout>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
                 </Expander>
 
                 <!-- Add / Edit peer -->
@@ -184,11 +206,14 @@
                         <Grid Grid.Row="1" ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <PasswordBox Grid.Column="0" x:Name="AddTokenBox"
                                          PlaceholderText="Bearer token (optional)"/>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                            <TextBox Grid.Column="1" x:Name="GroupBox"
+                                     PlaceholderText="Group (optional)"/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
                                 <Button x:Name="AddPeerButton"
                                         Content="Add"
                                         Click="AddPeerButton_Click"/>

@@ -113,6 +113,7 @@ public sealed partial class PeersWindow : Window
         var host  = AddHostBox.Text;
         var port  = (int)(AddPortBox.Value is double d && !double.IsNaN(d) ? d : Constants.Port);
         var token = AddTokenBox.Password;
+        var group = GroupBox.Text;
 
         if (string.IsNullOrWhiteSpace(host))
         {
@@ -120,7 +121,7 @@ public sealed partial class PeersWindow : Window
             return;
         }
 
-        ViewModel.UpdatePeer(_editingPeer, name, host, port, token);
+        ViewModel.UpdatePeer(_editingPeer, name, host, port, token, group);
         ExitEditMode();
     }
 
@@ -138,6 +139,7 @@ public sealed partial class PeersWindow : Window
         AddHostBox.Text      = peer.Host;
         AddPortBox.Value     = peer.Port;
         AddTokenBox.Password = peer.BearerToken;
+        GroupBox.Text        = peer.Group;
 
         FormHeaderText.Text          = $"Edit peer: {peer.Name}";
         AddPeerButton.Visibility     = Visibility.Collapsed;
@@ -157,6 +159,7 @@ public sealed partial class PeersWindow : Window
         AddHostBox.Text      = "";
         AddPortBox.Value     = Constants.Port;
         AddTokenBox.Password = "";
+        GroupBox.Text        = "";
 
         FormHeaderText.Text          = "Add peer";
         AddPeerButton.Visibility     = Visibility.Visible;
@@ -176,6 +179,7 @@ public sealed partial class PeersWindow : Window
         AddHostBox.Text      = peer.Host;
         AddPortBox.Value     = peer.Port;
         AddTokenBox.Password = "";
+        GroupBox.Text        = "";
 
         // Expand the form and give focus to the token field so the user can immediately
         // type a token, or just press Enter / click Add to save without one.
@@ -198,14 +202,21 @@ public sealed partial class PeersWindow : Window
             return;
         }
 
-        ViewModel.AddPeer(name, host, port, token);
+        ViewModel.AddPeer(name, host, port, token, GroupBox.Text);
 
         // Clear form.
         AddNameBox.Text      = "";
         AddHostBox.Text      = "";
         AddPortBox.Value     = Constants.Port;
         AddTokenBox.Password = "";
+        GroupBox.Text        = "";
     }
+
+    private async void BroadcastButton_Click(object sender, RoutedEventArgs e)
+        => await ViewModel.BroadcastClipboardAsync();
+
+    private async void SendToGroupButton_Click(object sender, RoutedEventArgs e)
+        => await ViewModel.SendToGroupAsync();
 
     // ---------------------------------------------------------------- file picker
 

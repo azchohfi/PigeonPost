@@ -63,6 +63,13 @@ public sealed class AppState
     public void EmitClipboardReceived(string text, string? sourceIp)
         => ClipboardTextReceived?.Invoke(text, sourceIp);
 
+    /// <summary>Raised (from any thread) when a file is received from a remote peer.</summary>
+    public event Action<FileTransferEntry>? FileReceived;
+
+    /// <summary>Fires <see cref="FileReceived"/> with the completed transfer entry.</summary>
+    public void EmitFileReceived(FileTransferEntry entry)
+        => FileReceived?.Invoke(entry);
+
     // ---- Counter increment helpers ----
 
     public void IncrementFilesReceived()    { Interlocked.Increment(ref _filesReceived);    CountersChanged?.Invoke(); }

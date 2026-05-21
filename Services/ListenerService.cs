@@ -388,6 +388,7 @@ public sealed class ListenerService : IDisposable
                 _state.EmitClipboardReceived(text, sourceIp);
                 _state.Emit(LogLevel.Clipboard,
                     $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
+                App.Webhook?.FireClipboardAsync(text, sourceIp);
                 await WriteAsync(ctx, 200, "Data copied to clipboard");
                 break;
             }
@@ -695,6 +696,9 @@ public sealed class ListenerService : IDisposable
 
         _state.IncrementFilesReceived();
         _state.Emit(LogLevel.File, $"Saved \"{relativePath}\" ({data.Length / 1024.0:N1} KB)", sourceIp);
+        var fileInfo = new System.IO.FileInfo(savePath);
+        _state.EmitFileReceived(new FileTransferEntry(safeSegments[^1], savePath, fileInfo.Length, sourceIp));
+        App.Webhook?.FireFileAsync(safeSegments[^1], fileInfo.Length, sourceIp);
         await WriteAsync(ctx, 200, "File uploaded successfully");
     }
 

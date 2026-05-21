@@ -52,6 +52,12 @@ public partial class App : Application
     /// <summary>Prevents the screensaver / display-off when remote peers send keep-awake pings.</summary>
     public static KeepAwakeService? KeepAwake { get; private set; }
 
+    /// <summary>Fires scheduled keep-awake Ping() calls within user-defined time windows.</summary>
+    public static ScheduledKeepAwakeService? ScheduledKeepAwake { get; private set; }
+
+    /// <summary>Sends HTTP webhooks when a file or clipboard item is received.</summary>
+    public static WebhookService? Webhook { get; private set; }
+
     /// <summary>Periodically pings remote peers that have <c>KeepAlive</c> enabled.</summary>
     public static PeerKeepAliveService? PeerKeepAlive { get; private set; }
 
@@ -142,9 +148,19 @@ public partial class App : Application
         // HTTP client for pushing clipboard / files to remote PigeonPost peers.
         Sender = new PeerSendService(State);
 
+        // Webhook service: fires HTTP POST on file/clipboard receive events.
+        Webhook = new WebhookService();
+
         // Periodically ping peers that have KeepAlive enabled so their screensaver stays off.
         PeerKeepAlive = new PeerKeepAliveService(State, Sender);
         PeerKeepAlive.Start();
+
+        // Scheduled keep-awake: auto-pings this machine within configured time windows.
+        if (KeepAwake is not null)
+        {
+            ScheduledKeepAwake = new ScheduledKeepAwakeService(KeepAwake);
+            ScheduledKeepAwake.Start();
+        }
 
         // Start the IP monitor; restart the listener and notify the user on change.
         try

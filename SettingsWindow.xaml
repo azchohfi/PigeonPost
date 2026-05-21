@@ -216,6 +216,19 @@
                                  FontSize="12"/>
                         <TextBlock Text="Leave empty to block all keep-awake requests even when the toggle above is on."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <TextBlock Text="Scheduled keep-awake windows (e.g. Mon-Fri 09:00-18:00, one per line)"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Margin="0,8,0,0"/>
+                        <TextBox x:Name="KeepAwakeScheduleBox"
+                                 AcceptsReturn="True"
+                                 Height="80"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 PlaceholderText="Mon-Fri 09:00-18:00&#x0A;Sat 10:00-16:00"
+                                 FontFamily="Consolas"
+                                 FontSize="12"/>
+                        <TextBlock Text="Format: [days] [start]-[end]. Days: Mon Tue Wed Thu Fri Sat Sun or ranges like Mon-Fri. Leave empty to disable automatic scheduled keep-awake."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Expander>
 
@@ -254,6 +267,43 @@
                             </Grid>
                             <TextBlock Text="Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save)."
                                        FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Expander>
+
+                <!-- ── Webhook ──────────────────────────────────────────── -->
+                <Expander IsExpanded="False"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock Text="Webhook" FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
+                    <StackPanel Spacing="12" Padding="4,8,4,8">
+                        <ToggleSwitch x:Name="WebhookEnabledSwitch"
+                                      Header="Enable webhook notifications"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Webhook URL" Opacity="0.7" FontSize="12"/>
+                            <TextBox x:Name="WebhookUrlBox"
+                                     PlaceholderText="https://hooks.example.com/pigeon"
+                                     FontFamily="Consolas"
+                                     FontSize="12"/>
+                        </StackPanel>
+                        <ToggleSwitch x:Name="WebhookClipboardPreviewSwitch"
+                                      Header="Include clipboard text preview in payload"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="When enabled, the first 200 characters of received clipboard text are included in the webhook JSON payload."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <StackPanel Spacing="8" Orientation="Horizontal">
+                            <Button x:Name="TestWebhookButton"
+                                    Content="Test"
+                                    Click="TestWebhookButton_Click"/>
+                            <TextBlock x:Name="WebhookTestStatusText"
+                                       FontSize="12" Opacity="0.8"
+                                       VerticalAlignment="Center"
+                                       Visibility="Collapsed"/>
                         </StackPanel>
                     </StackPanel>
                 </Expander>

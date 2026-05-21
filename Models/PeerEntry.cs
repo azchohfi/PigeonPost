@@ -66,6 +66,14 @@ public sealed partial class PeerEntry : ObservableObject
     public bool IsAutoDiscovered { get; set; }
 
     /// <summary>
+    /// Optional group tag for this peer (e.g. "Home", "Work").
+    /// Used to filter peers and for group clipboard broadcasts.
+    /// Persisted to settings.json.
+    /// </summary>
+    [ObservableProperty]
+    private string _group = "";
+
+    /// <summary>
     /// Formatted <c>host:port</c> string for display in the UI.
     /// Not persisted.
     /// </summary>

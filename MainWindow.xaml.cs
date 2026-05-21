@@ -570,4 +570,28 @@ public sealed partial class MainWindow : Window
 
         _settingsWindow.Activate();
     }
+
+    // ---------------------------------------------------------------- file transfer history
+
+    private void ClearFileHistoryButton_Click(object sender, RoutedEventArgs e)
+        => ViewModel.FileTransferHistory.Clear();
+
+    private void OpenFileButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Button)?.Tag is not Models.FileTransferEntry entry) return;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(entry.SavedPath) { UseShellExecute = true }); }
+        catch { }
+    }
+
+    private void OpenFolderButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Button)?.Tag is not Models.FileTransferEntry entry) return;
+        try
+        {
+            var dir = System.IO.Path.GetDirectoryName(entry.SavedPath);
+            if (dir != null)
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{entry.SavedPath}\"") { UseShellExecute = true });
+        }
+        catch { }
+    }
 }

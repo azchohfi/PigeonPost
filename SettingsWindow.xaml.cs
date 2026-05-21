@@ -78,11 +78,15 @@ public sealed partial class SettingsWindow : Window
         AllowKeepAwakeSwitch.IsOn            = SettingsService.Current.AllowKeepAwake;
         NotifyOnReceiveSwitch.IsOn           = SettingsService.Current.NotifyOnReceive;
         SenderNamesBox.Text                  = string.Join("\n", SettingsService.Current.KeepAwakeSenders);
+        KeepAwakeScheduleBox.Text            = FormatSchedule(SettingsService.Current.KeepAwakeSchedule);
         ExcludeVirtualAdaptersSwitch.IsOn    = SettingsService.Current.ExcludeVirtualAdapters;
         PortBox.Value                        = SettingsService.Current.Port;
         MaxFileSizeBox.Value                 = SettingsService.Current.MaxFileSizeMb;
         IpAllowlistBox.Text                  = string.Join("\n", SettingsService.Current.IpAllowlist);
         TokenRotationIntervalBox.Value       = SettingsService.Current.TokenRotationIntervalDays;
+        WebhookEnabledSwitch.IsOn            = SettingsService.Current.WebhookEnabled;
+        WebhookUrlBox.Text                   = SettingsService.Current.WebhookUrl ?? string.Empty;
+        WebhookClipboardPreviewSwitch.IsOn   = SettingsService.Current.WebhookIncludeClipboardPreview;
         UpdateTokenRotationStatus();
 
         // Select the matching theme radio without triggering the live-preview handler.
@@ -153,6 +157,8 @@ public sealed partial class SettingsWindow : Window
             [.. SenderNamesBox.Text
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Where(s => s.Length > 0)];
+        SettingsService.Current.KeepAwakeSchedule          = ParseSchedule(KeepAwakeScheduleBox.Text);
+        App.ScheduledKeepAwake?.UpdateSchedule(SettingsService.Current.KeepAwakeSchedule);
         SettingsService.Current.ExcludeVirtualAdapters     = ExcludeVirtualAdaptersSwitch.IsOn;
         SettingsService.Current.Port                       = newPort;
         SettingsService.Current.MaxFileSizeMb              = (int)MaxFileSizeBox.Value;
@@ -161,6 +167,9 @@ public sealed partial class SettingsWindow : Window
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Where(s => s.Length > 0)];
         SettingsService.Current.TokenRotationIntervalDays  = (int)TokenRotationIntervalBox.Value;
+        SettingsService.Current.WebhookEnabled             = WebhookEnabledSwitch.IsOn;
+        SettingsService.Current.WebhookUrl                 = WebhookUrlBox.Text.Trim();
+        SettingsService.Current.WebhookIncludeClipboardPreview = WebhookClipboardPreviewSwitch.IsOn;
         // AuthTokenRotatedAt is written directly in RegenerateTokenButton_Click; persist it here too.
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
@@ -383,4 +392,102 @@ public sealed partial class SettingsWindow : Window
 
     /// <summary>Applies the theme to this window's root grid (called from MainWindow).</summary>
     public void ApplyTheme(ElementTheme theme) => RootGrid.RequestedTheme = theme;
+
+    // ── Webhook ───────────────────────────────────────────────────────────────
+
+    private async void TestWebhookButton_Click(object sender, RoutedEventArgs e)
+    {
+        var url = WebhookUrlBox.Text.Trim();
+        if (string.IsNullOrEmpty(url))
+        {
+            WebhookTestStatusText.Text       = "⚠ Enter a URL first.";
+            WebhookTestStatusText.Visibility = Visibility.Visible;
+            return;
+        }
+
+        TestWebhookButton.IsEnabled      = false;
+        WebhookTestStatusText.Text       = "Sending test…";
+        WebhookTestStatusText.Visibility = Visibility.Visible;
+
+        var svc = new Services.WebhookService();
+        var ok  = await svc.TestAsync(url).ConfigureAwait(false);
+
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            WebhookTestStatusText.Text  = ok ? "✅ Webhook accepted the test POST." : "❌ Test POST failed or was rejected.";
+            TestWebhookButton.IsEnabled = true;
+        });
+    }
+
+    // ── Schedule helpers ──────────────────────────────────────────────────────
+
+    private static string FormatSchedule(System.Collections.Generic.List<Models.KeepAwakeScheduleEntry>? entries)
+    {
+        if (entries is null || entries.Count == 0) return string.Empty;
+        return string.Join("\n", entries.Select(e =>
+            $"{string.Join(" ", e.Days.Select(d => d.ToString()[..3]))} {e.Start:HH\\:mm}-{e.End:HH\\:mm}"));
+    }
+
+    private static System.Collections.Generic.List<Models.KeepAwakeScheduleEntry> ParseSchedule(string text)
+    {
+        var result = new System.Collections.Generic.List<Models.KeepAwakeScheduleEntry>();
+        if (string.IsNullOrWhiteSpace(text)) return result;
+
+        static DayOfWeek? ParseDay(string s) => s.ToUpperInvariant() switch
+        {
+            "MON" or "MONDAY"    => DayOfWeek.Monday,
+            "TUE" or "TUESDAY"   => DayOfWeek.Tuesday,
+            "WED" or "WEDNESDAY" => DayOfWeek.Wednesday,
+            "THU" or "THURSDAY"  => DayOfWeek.Thursday,
+            "FRI" or "FRIDAY"    => DayOfWeek.Friday,
+            "SAT" or "SATURDAY"  => DayOfWeek.Saturday,
+            "SUN" or "SUNDAY"    => DayOfWeek.Sunday,
+            _ => null,
+        };
+
+        foreach (var line in text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            try
+            {
+                var lastSpace = line.LastIndexOf(' ');
+                if (lastSpace < 0) continue;
+                var dayPart  = line[..lastSpace].Trim();
+                var timePart = line[(lastSpace + 1)..].Trim();
+                var dashIdx  = timePart.IndexOf('-');
+                if (dashIdx < 0) continue;
+                if (!TimeOnly.TryParse(timePart[..dashIdx], out var start)) continue;
+                if (!TimeOnly.TryParse(timePart[(dashIdx + 1)..], out var end)) continue;
+
+                var days = new System.Collections.Generic.List<DayOfWeek>();
+                foreach (var tok in dayPart.Split([' ', ','], StringSplitOptions.RemoveEmptyEntries))
+                {
+                    if (tok.Contains('-'))
+                    {
+                        var rangeParts = tok.Split('-');
+                        if (rangeParts.Length == 2)
+                        {
+                            var from = ParseDay(rangeParts[0]);
+                            var to   = ParseDay(rangeParts[1]);
+                            if (from.HasValue && to.HasValue)
+                            {
+                                int f = (int)from.Value, t = (int)to.Value;
+                                if (t < f) t += 7;
+                                for (int d = f; d <= t; d++)
+                                    days.Add((DayOfWeek)(d % 7));
+                            }
+                        }
+                    }
+                    else
+                    {
+                        var day = ParseDay(tok);
+                        if (day.HasValue) days.Add(day.Value);
+                    }
+                }
+                if (days.Count > 0)
+                    result.Add(new Models.KeepAwakeScheduleEntry { Days = days, Start = start, End = end });
+            }
+            catch { /* skip malformed lines */ }
+        }
+        return result;
+    }
 }

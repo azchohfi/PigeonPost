@@ -106,6 +106,21 @@ public class AppSettings
     /// </summary>
     public DateTimeOffset? AuthTokenRotatedAt { get; set; }
 
+    /// <summary>When <c>true</c> a webhook POST is sent for each received file or clipboard item.</summary>
+    public bool WebhookEnabled { get; set; } = false;
+
+    /// <summary>URL to POST webhook payloads to.</summary>
+    public string WebhookUrl { get; set; } = string.Empty;
+
+    /// <summary>When <c>true</c> the clipboard text preview (truncated to 200 chars) is included in the webhook payload.</summary>
+    public bool WebhookIncludeClipboardPreview { get; set; } = false;
+
+    /// <summary>
+    /// Recurring time windows during which PigeonPost automatically keeps the PC awake
+    /// regardless of peer pings. Empty list = feature disabled.
+    /// </summary>
+    public List<KeepAwakeScheduleEntry> KeepAwakeSchedule { get; set; } = [];
+
     /// <summary>
     /// Remote PigeonPost peers this PC can push clipboard content and files to.
     /// Bearer tokens are encrypted with Windows DPAPI at rest; the plaintext
