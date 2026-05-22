@@ -34,8 +34,10 @@ or any other platform.
 ---
 
 <p align="center">
-  <img src="Assets/1.png" alt="PigeonPostGui" width="600"/>
-  <img src="Assets/2.png" alt="PigeonPostGui" width="600"/>
+  <img src="Assets/1.png" alt="PigeonPostGui" width="600"/><br>
+  minimal layout</br>
+  <img src="Assets/2.png" alt="PigeonPostGui" width="600"/><br>
+  maximal layout</br>
 </p>
 
 ---
