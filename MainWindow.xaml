@@ -170,7 +170,7 @@
             The Grid always has 4 columns and 2 rows; VisualState Setters reposition the cards.
             Tighter padding (12,10) keeps all four cards inside the 1000 px max width.
         -->
-        <Grid x:Name="StatCardsGrid" Grid.Row="2" ColumnSpacing="8" RowSpacing="8">
+        <Grid x:Name="StatCardsGrid" Grid.Row="2" RowSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>

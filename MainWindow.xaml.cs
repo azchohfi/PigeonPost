@@ -595,6 +595,7 @@ public sealed partial class MainWindow : Window
         SetStatCard(StatCard1, 1, s.ShowClipboardSendsCard);
         SetStatCard(StatCard2, 2, s.ShowClipboardReadsCard);
         SetStatCard(StatCard3, 3, s.ShowUptimeCard);
+        UpdateStatCardSpacing();
 
         // Hide the entire cards row when all four are off.
         bool anyCard = s.ShowFilesReceivedCard || s.ShowClipboardSendsCard
@@ -613,6 +614,26 @@ public sealed partial class MainWindow : Window
         card.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         StatCardsGrid.ColumnDefinitions[columnIndex].Width =
             visible ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+    }
+
+    /// <summary>
+    /// Recomputes the margins on visible stat cards so they span exactly the same
+    /// outer width as the address card — no phantom gaps from collapsed columns.
+    /// The first visible card gets no left margin; the last gets no right margin;
+    /// interior cards get 4 px on each side, giving 8 px gaps between neighbours.
+    /// </summary>
+    private void UpdateStatCardSpacing()
+    {
+        var cards = new[] { StatCard0, StatCard1, StatCard2, StatCard3 };
+        var visible = cards.Where(c => c.Visibility == Visibility.Visible).ToList();
+        for (int i = 0; i < visible.Count; i++)
+        {
+            visible[i].Margin = new Thickness(
+                i == 0               ? 0 : 4,
+                0,
+                i == visible.Count-1 ? 0 : 4,
+                0);
+        }
     }
 
     /// <summary>
