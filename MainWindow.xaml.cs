@@ -589,6 +589,9 @@ public sealed partial class MainWindow : Window
         FileTransferHistoryExpander.Visibility = s.ShowFileTransferHistory   ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    private void ClearClipboardHistoryButton_Click(object sender, RoutedEventArgs e)
+        => ViewModel.ClipboardHistory.Clear();
+
     private void ClearFileHistoryButton_Click(object sender, RoutedEventArgs e)
         => ViewModel.FileTransferHistory.Clear();
 

@@ -272,7 +272,16 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="ClearClipboardHistoryButton"
+                                    Content="Clear"
+                                    FontSize="11"
+                                    Padding="8,2"
+                                    Click="ClearClipboardHistoryButton_Click"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
                     </Expander.Header>
                     <ListView ItemsSource="{x:Bind ViewModel.ClipboardHistory}"
                               SelectionMode="None"
