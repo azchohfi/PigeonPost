@@ -29,6 +29,11 @@ public sealed partial class SettingsWindow : Window
     /// <summary>Raised when the user clicks Save and all settings have been persisted.</summary>
     public event EventHandler? SettingsSaved;
 
+    /// <summary>Version string shown in the footer, read from the assembly at runtime.</summary>
+    public string AppVersion =>
+        "v" + (System.Reflection.Assembly.GetExecutingAssembly()
+                    .GetName().Version?.ToString(3) ?? "1.0.0");
+
     /// <summary>Callback that applies a theme string to the main window for live preview.</summary>
     private readonly Action<string> _applyMainTheme;
 

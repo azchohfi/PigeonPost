@@ -61,7 +61,7 @@ public sealed partial class MainWindow : Window
 
     // Maximum window height — updated dynamically by ApplyDynamicHeight() to match
     // whichever history panels are currently visible, so the resize clamp stays consistent.
-    private int _maxWindowHeight = 380;
+    private int _maxWindowHeight = 345;
 
     public MainWindow(AppState state)
     {
@@ -91,7 +91,7 @@ public sealed partial class MainWindow : Window
         {
             var scale = GetScaleFactor();
             AppWindow?.Resize(new Windows.Graphics.SizeInt32(
-                (int)(800 * scale), (int)(380 * scale)));
+                (int)(800 * scale), (int)(345 * scale)));
 
             // Disable the maximize button so the user cannot accidentally blast the window
             // beyond the intended compact size.
@@ -617,7 +617,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>
     /// Resizes the window height to fit the currently visible content:
-    ///   • Base (no stat cards, no history panels)  → 300 logical px
+    ///   • Base (no stat cards, no history panels)  → 265 logical px
     ///   • +stat cards row                          → +80 px
     ///   • +one history panel                       → +100 px
     ///   • +second history panel                    → +80 px
@@ -625,7 +625,7 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private void ApplyDynamicHeight(bool showClipboard, bool showFileTransfer, bool showStatCards)
     {
-        int logicalHeight = 300;
+        int logicalHeight = 265;
         if (showStatCards)    logicalHeight += 80;
         if (showClipboard)    logicalHeight += 100;
         if (showFileTransfer) logicalHeight += 80;

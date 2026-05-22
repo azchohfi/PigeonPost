@@ -72,7 +72,6 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- ============ Update banner ============ -->
@@ -376,12 +375,5 @@
             </StackPanel>
         </ScrollViewer>
 
-        <!-- ============ Footer ============ -->
-        <StackPanel Grid.Row="5" HorizontalAlignment="Center" Margin="0,6,0,6" Spacing="2">
-            <TextBlock Text="© 2026 Holger Imbery · MIT License"
-                       FontSize="11" Opacity="0.45" HorizontalAlignment="Center"/>
-            <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}"
-                       FontSize="11" Opacity="0.35" HorizontalAlignment="Center"/>
-        </StackPanel>
     </Grid>
 </Window>
