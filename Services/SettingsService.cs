@@ -129,13 +129,13 @@ public class AppSettings
     public List<PeerEntry> Peers { get; set; } = [];
 
     /// <summary>When <c>true</c> the Peers button is visible in the main window.</summary>
-    public bool ShowPeersMenu { get; set; } = true;
+    public bool ShowPeersMenu { get; set; } = false;
 
     /// <summary>When <c>true</c> the Clipboard History panel is visible in the main window.</summary>
-    public bool ShowClipboardHistory { get; set; } = true;
+    public bool ShowClipboardHistory { get; set; } = false;
 
     /// <summary>When <c>true</c> the File Transfer History panel is visible in the main window.</summary>
-    public bool ShowFileTransferHistory { get; set; } = true;
+    public bool ShowFileTransferHistory { get; set; } = false;
 }
 
 /// <summary>

@@ -131,6 +131,36 @@
                     </StackPanel>
                 </Expander>
 
+                <!-- ── Updates ──────────────────────────────────────────── -->
+                <!--
+                    UpdatesSection is hidden at runtime in the Store/MSIX build
+                    (SettingsWindow.xaml.cs constructor, #if STORE_BUILD guard).
+                    Updates are managed by the Microsoft Store in that channel.
+                -->
+                <Expander x:Name="UpdatesSection"
+                          IsExpanded="False"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock Text="Updates" FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
+                    <StackPanel Spacing="16" Padding="4,8,4,8">
+                        <ToggleSwitch x:Name="IncludeBetaSwitch"
+                                      Header="Include beta releases"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <StackPanel Spacing="8">
+                            <Button x:Name="CheckUpdateButton"
+                                    Content="Check for Updates"
+                                    Click="CheckUpdateButton_Click"/>
+                            <TextBlock x:Name="UpdateStatusText"
+                                       FontSize="12" Opacity="0.8"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Expander>
+
                 <!-- ── Advanced settings divider ─────────────────────────── -->
                 <Border BorderThickness="0,1,0,0"
                         BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
@@ -346,36 +376,6 @@
                             <TextBlock x:Name="WebhookTestStatusText"
                                        FontSize="12" Opacity="0.8"
                                        VerticalAlignment="Center"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Expander>
-
-                <!-- ── Updates ──────────────────────────────────────────── -->
-                <!--
-                    UpdatesSection is hidden at runtime in the Store/MSIX build
-                    (SettingsWindow.xaml.cs constructor, #if STORE_BUILD guard).
-                    Updates are managed by the Microsoft Store in that channel.
-                -->
-                <Expander x:Name="UpdatesSection"
-                          IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
-                    <Expander.Header>
-                        <TextBlock Text="Updates" FontWeight="SemiBold" FontSize="13"/>
-                    </Expander.Header>
-                    <StackPanel Spacing="16" Padding="4,8,4,8">
-                        <ToggleSwitch x:Name="IncludeBetaSwitch"
-                                      Header="Include beta releases"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <StackPanel Spacing="8">
-                            <Button x:Name="CheckUpdateButton"
-                                    Content="Check for Updates"
-                                    Click="CheckUpdateButton_Click"/>
-                            <TextBlock x:Name="UpdateStatusText"
-                                       FontSize="12" Opacity="0.8"
-                                       TextWrapping="Wrap"
                                        Visibility="Collapsed"/>
                         </StackPanel>
                     </StackPanel>

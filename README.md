@@ -42,7 +42,8 @@ or any other platform.
 - **Collapsible activity log** with colour-coded entries that adapt to the current theme; every entry shows the **sender's IP address**
 - **Pause / Resume** — keeps the port open but returns `503` to all incoming requests
 - **Open Downloads** button
-- **Settings dialog** (⚙️ gear button) — configure the downloads folder, choose Light / Dark / System theme, toggle Start with Windows, enable bearer-token authentication, configure Network (port, virtual adapter filtering), Security (IP allowlist, token rotation reminder), Keep-awake (scheduled windows), Webhook, and beta update channel
+- **Settings dialog** (⚙️ gear button) — split into **basic** and **advanced** sections. Basic covers: downloads folder, theme, autostart, notifications, features, and updates. Advanced (revealed by "Show advanced settings" toggle) covers: Security (bearer token, IP allowlist, token rotation), Keep Awake, Network (port, virtual adapter filtering), and Webhook. Advanced settings are hidden by default so standard users see only what they need
+- **Feature toggles** (Settings → Features) — individually show or hide the **Peers menu** button, the **Clipboard history** panel, and the **File transfer history** panel; all default to off so the main window stays clean until opted in
 - **Bearer token authentication** — optional; generate a random token once, copy it to any client, toggle enforcement on/off without restarting the server
 - **Configurable HTTP port** (Settings → Network) — choose any port from 1024 to 65535 (default 2560); the listener restarts automatically on save
 - **Maximum file size limit** (Settings → Files) — reject oversized uploads with HTTP 413 before buffering; set to 0 for unlimited
@@ -50,9 +51,9 @@ or any other platform.
 - **IP allowlist** (Settings → Security) — block requests from unlisted IPs using exact addresses or CIDR ranges; empty list accepts all
 - **Server token rotation reminder** (Settings → Security) — configure a reminder interval in days; an amber ⚠ warning appears when the token is overdue for rotation
 - **Toast notification on receive** (Settings → General) — Windows toast fires whenever a clipboard item or file is received
-- **Clipboard history panel** — collapsible panel in the main window; keeps the last 50 received clipboard texts with timestamp, source IP, and preview; Clear button
+- **Clipboard history panel** — collapsible panel in the main window; keeps the last 50 received clipboard texts with timestamp, source IP, and preview; enable in **Settings → Features → Show Clipboard history**
 - **Image clipboard support** — receive images via `clipboard: send` with an image `Content-Type`; supports JPEG, PNG, GIF, BMP, TIFF, HEIF
-- **File transfer history panel** — collapsible panel in the main window; keeps the last 100 received files with time, filename, size, and source IP; **Open** and **📁 Show in Folder** buttons per entry; Clear button
+- **File transfer history panel** — collapsible panel in the main window; keeps the last 100 received files with time, filename, size, and source IP; **Open** and **📁 Show in Folder** buttons per entry; Clear button; enable in **Settings → Features → Show File transfer history**
 - **Help button** (❓) — opens the GitHub repository documentation in your default browser
 - **Minimize to tray** — the close button hides the window; left-click the icon to restore
 - **Tray context menu**: Show window · Pause / Resume · Quit
@@ -71,7 +72,7 @@ or any other platform.
 
 PigeonPost can push clipboard content and files **directly to other PigeonPost instances** running on the same network — no cloud relay, no account.
 
-Open the **Peers** window (🖥️ button in the main window) to:
+Open the **Peers** window (🖥️ button in the main window — enable via **Settings → Features → Show Peers menu**) to:
 
 1. **Discover** — nearby PigeonPost PCs appear automatically via mDNS/Bonjour while the window is open
 2. **Save** — click **Add to Peers** on a discovered machine (or fill in the form manually) and optionally add a bearer token for authenticated endpoints; assign an optional **group tag** (e.g. `Home`, `Work`) for filtering
