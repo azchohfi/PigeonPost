@@ -31,13 +31,20 @@ public sealed partial class PeersWindow : Window
         InitializeComponent();
         Title = "Peers — PigeonPost";
 
+        // Auto-expand "Saved peers" when peers exist, once the visual tree is ready.
+        RootGrid.Loaded += (_, _) =>
+        {
+            if (ViewModel.SavedPeers.Count > 0)
+                SavedPeersExpander.IsExpanded = true;
+        };
+
         if (AppWindow != null)
         {
             try
             {
                 var scale = GetScaleFactor();
                 AppWindow.Resize(new Windows.Graphics.SizeInt32(
-                    (int)(680 * scale), (int)(480 * scale)));
+                    (int)(760 * scale), (int)(480 * scale)));
 
                 if (AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter op)
                     op.IsMaximizable = false;
