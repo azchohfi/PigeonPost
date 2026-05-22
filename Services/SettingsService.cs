@@ -136,6 +136,18 @@ public class AppSettings
 
     /// <summary>When <c>true</c> the File Transfer History panel is visible in the main window.</summary>
     public bool ShowFileTransferHistory { get; set; } = false;
+
+    /// <summary>When <c>true</c> the Files Received stat card is visible in the main window.</summary>
+    public bool ShowFilesReceivedCard { get; set; } = true;
+
+    /// <summary>When <c>true</c> the Clipboard Sends stat card is visible in the main window.</summary>
+    public bool ShowClipboardSendsCard { get; set; } = true;
+
+    /// <summary>When <c>true</c> the Clipboard Reads stat card is visible in the main window.</summary>
+    public bool ShowClipboardReadsCard { get; set; } = true;
+
+    /// <summary>When <c>true</c> the Uptime stat card is visible in the main window.</summary>
+    public bool ShowUptimeCard { get; set; } = true;
 }
 
 /// <summary>

@@ -21,6 +21,17 @@
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="6" Padding="0,4,0,4">
 
+                <!-- ── Advanced settings toggle ─────────────────────────── -->
+                <Border BorderThickness="0,0,0,1"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        Padding="0,0,0,10" Margin="0,0,0,2">
+                    <ToggleSwitch x:Name="ShowAdvancedSwitch"
+                                  Header="Show advanced settings"
+                                  OffContent="" OnContent=""
+                                  MinWidth="0"
+                                  Toggled="ShowAdvancedSwitch_Toggled"/>
+                </Border>
+
                 <!-- ── General ──────────────────────────────────────── -->
                 <Expander IsExpanded="False"
                           HorizontalAlignment="Stretch"
@@ -128,6 +139,28 @@
                                       MinWidth="0"/>
                         <TextBlock Text="Displays a history of received file transfers in the main window."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+
+                        <!-- ── Stat cards ── -->
+                        <TextBlock Text="Stat cards" FontSize="12" FontWeight="SemiBold"
+                                   Margin="0,8,0,0"/>
+                        <ToggleSwitch x:Name="ShowFilesReceivedCardSwitch"
+                                      Header="Show Files received card"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <ToggleSwitch x:Name="ShowClipboardSendsCardSwitch"
+                                      Header="Show Clipboard sends card"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <ToggleSwitch x:Name="ShowClipboardReadsCardSwitch"
+                                      Header="Show Clipboard reads card"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <ToggleSwitch x:Name="ShowUptimeCardSwitch"
+                                      Header="Show Uptime card"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="Hides individual stat cards from the main window. The entire cards row is removed when all four are off."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Expander>
 
@@ -160,17 +193,6 @@
                         </StackPanel>
                     </StackPanel>
                 </Expander>
-
-                <!-- ── Advanced settings divider ─────────────────────────── -->
-                <Border BorderThickness="0,1,0,0"
-                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                        Margin="0,8,0,0" Padding="0,10,0,0">
-                    <ToggleSwitch x:Name="ShowAdvancedSwitch"
-                                  Header="Show advanced settings"
-                                  OffContent="" OnContent=""
-                                  MinWidth="0"
-                                  Toggled="ShowAdvancedSwitch_Toggled"/>
-                </Border>
 
                 <!-- ── Advanced settings panel (collapsed by default) ─────── -->
                 <StackPanel x:Name="AdvancedSettingsPanel" Spacing="6" Visibility="Collapsed">

@@ -56,10 +56,12 @@ public sealed partial class MainWindow : Window
     private SettingsWindow?    _settingsWindow;
     private PeersWindow?       _peersWindow;
 
-    // Maximum window dimensions in logical device-independent pixels.
-    // Converted to physical pixels at runtime by multiplying with the DPI scale factor.
-    private const int MaxWindowWidth  = 1000;
-    private const int MaxWindowHeight = 600;
+    // Maximum window width in logical device-independent pixels (fixed).
+    private const int MaxWindowWidth = 1000;
+
+    // Maximum window height — updated dynamically by ApplyDynamicHeight() to match
+    // whichever history panels are currently visible, so the resize clamp stays consistent.
+    private int _maxWindowHeight = 380;
 
     public MainWindow(AppState state)
     {
@@ -81,16 +83,15 @@ public sealed partial class MainWindow : Window
         }
         catch { /* AppWindow unavailable in some hosts */ }
 
-        // Size the window to show all content comfortably and cap it at MaxWindowWidth × MaxWindowHeight.
-        // 800 logical px wide keeps the 4-column stat-card layout (AdaptiveTrigger fires at 520 DIP)
-        // and leaves room for the Tailscale row without crowding.
-        // AppWindow.Resize() uses physical pixels, so we multiply by the DPI scale factor so the
-        // window appears the same logical size regardless of the display scaling setting.
+        // Size the window to show all content comfortably.
+        // Height is set dynamically by ApplyFeatureVisibility(); the default here matches
+        // the "all stat cards visible, no history panels" height (420 logical px).
+        // AppWindow.Resize() uses physical pixels, so we multiply by the DPI scale factor.
         try
         {
             var scale = GetScaleFactor();
             AppWindow?.Resize(new Windows.Graphics.SizeInt32(
-                (int)(800 * scale), (int)(540 * scale)));
+                (int)(800 * scale), (int)(380 * scale)));
 
             // Disable the maximize button so the user cannot accidentally blast the window
             // beyond the intended compact size.
@@ -167,7 +168,7 @@ public sealed partial class MainWindow : Window
 
         var scale = GetScaleFactor();
         var maxW  = (int)(MaxWindowWidth  * scale);
-        var maxH  = (int)(MaxWindowHeight * scale);
+        var maxH  = (int)(_maxWindowHeight * scale);
 
         var s    = sender.Size;
         var newW = Math.Min(s.Width,  maxW);
@@ -578,15 +579,73 @@ public sealed partial class MainWindow : Window
     // ---------------------------------------------------------------- file transfer history
 
     /// <summary>
-    /// Shows or hides the Peers button and history panels based on the current settings.
+    /// Shows or hides the Peers button, history panels, and stat cards based on the current
+    /// settings, then resizes the window to match the visible content.
     /// Called on first load and after each settings save.
     /// </summary>
     private void ApplyFeatureVisibility()
     {
         var s = SettingsService.Current;
-        PeersButton.Visibility                 = s.ShowPeersMenu            ? Visibility.Visible : Visibility.Collapsed;
-        ClipboardHistoryExpander.Visibility    = s.ShowClipboardHistory      ? Visibility.Visible : Visibility.Collapsed;
-        FileTransferHistoryExpander.Visibility = s.ShowFileTransferHistory   ? Visibility.Visible : Visibility.Collapsed;
+        PeersButton.Visibility                 = s.ShowPeersMenu           ? Visibility.Visible : Visibility.Collapsed;
+        ClipboardHistoryExpander.Visibility    = s.ShowClipboardHistory     ? Visibility.Visible : Visibility.Collapsed;
+        FileTransferHistoryExpander.Visibility = s.ShowFileTransferHistory  ? Visibility.Visible : Visibility.Collapsed;
+
+        // Stat cards: set each card's visibility and collapse its grid column to avoid gaps.
+        SetStatCard(StatCard0, 0, s.ShowFilesReceivedCard);
+        SetStatCard(StatCard1, 1, s.ShowClipboardSendsCard);
+        SetStatCard(StatCard2, 2, s.ShowClipboardReadsCard);
+        SetStatCard(StatCard3, 3, s.ShowUptimeCard);
+
+        // Hide the entire cards row when all four are off.
+        bool anyCard = s.ShowFilesReceivedCard || s.ShowClipboardSendsCard
+                    || s.ShowClipboardReadsCard || s.ShowUptimeCard;
+        StatCardsGrid.Visibility = anyCard ? Visibility.Visible : Visibility.Collapsed;
+
+        ApplyDynamicHeight(s.ShowClipboardHistory, s.ShowFileTransferHistory, anyCard);
+    }
+
+    /// <summary>
+    /// Sets a stat card's visibility and collapses its grid column to zero when hidden,
+    /// so no empty gap is left behind.
+    /// </summary>
+    private void SetStatCard(Border card, int columnIndex, bool visible)
+    {
+        card.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        StatCardsGrid.ColumnDefinitions[columnIndex].Width =
+            visible ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+    }
+
+    /// <summary>
+    /// Resizes the window height to fit the currently visible content:
+    ///   • Base (no stat cards, no history panels)  → 300 logical px
+    ///   • +stat cards row                          → +80 px
+    ///   • +one history panel                       → +100 px
+    ///   • +second history panel                    → +80 px
+    /// Also updates <see cref="_maxWindowHeight"/> so the resize clamp stays in sync.
+    /// </summary>
+    private void ApplyDynamicHeight(bool showClipboard, bool showFileTransfer, bool showStatCards)
+    {
+        int logicalHeight = 300;
+        if (showStatCards)    logicalHeight += 80;
+        if (showClipboard)    logicalHeight += 100;
+        if (showFileTransfer) logicalHeight += 80;
+
+        _maxWindowHeight = logicalHeight;
+
+        try
+        {
+            var scale = GetScaleFactor();
+            var current = AppWindow?.Size ?? default;
+            var newW = current.Width;
+            var newH = (int)(logicalHeight * scale);
+
+            if (current.Height == newH) return;
+
+            _sizeClamping = true;
+            try   { AppWindow?.Resize(new Windows.Graphics.SizeInt32(newW, newH)); }
+            finally { _sizeClamping = false; }
+        }
+        catch { /* AppWindow may be unavailable during early startup */ }
     }
 
     private void ClearClipboardHistoryButton_Click(object sender, RoutedEventArgs e)

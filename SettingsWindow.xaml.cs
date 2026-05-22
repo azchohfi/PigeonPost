@@ -90,6 +90,10 @@ public sealed partial class SettingsWindow : Window
         ShowPeersMenuSwitch.IsOn             = SettingsService.Current.ShowPeersMenu;
         ShowClipboardHistorySwitch.IsOn      = SettingsService.Current.ShowClipboardHistory;
         ShowFileTransferHistorySwitch.IsOn   = SettingsService.Current.ShowFileTransferHistory;
+        ShowFilesReceivedCardSwitch.IsOn     = SettingsService.Current.ShowFilesReceivedCard;
+        ShowClipboardSendsCardSwitch.IsOn    = SettingsService.Current.ShowClipboardSendsCard;
+        ShowClipboardReadsCardSwitch.IsOn    = SettingsService.Current.ShowClipboardReadsCard;
+        ShowUptimeCardSwitch.IsOn            = SettingsService.Current.ShowUptimeCard;
         UpdateTokenRotationStatus();
 
         // Select the matching theme radio without triggering the live-preview handler.
@@ -176,6 +180,10 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Current.ShowPeersMenu              = ShowPeersMenuSwitch.IsOn;
         SettingsService.Current.ShowClipboardHistory       = ShowClipboardHistorySwitch.IsOn;
         SettingsService.Current.ShowFileTransferHistory    = ShowFileTransferHistorySwitch.IsOn;
+        SettingsService.Current.ShowFilesReceivedCard      = ShowFilesReceivedCardSwitch.IsOn;
+        SettingsService.Current.ShowClipboardSendsCard     = ShowClipboardSendsCardSwitch.IsOn;
+        SettingsService.Current.ShowClipboardReadsCard     = ShowClipboardReadsCardSwitch.IsOn;
+        SettingsService.Current.ShowUptimeCard             = ShowUptimeCardSwitch.IsOn;
         // AuthTokenRotatedAt is written directly in RegenerateTokenButton_Click; persist it here too.
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
