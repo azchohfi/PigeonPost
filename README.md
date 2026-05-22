@@ -25,12 +25,13 @@ making it straightforward to build a native companion app for Android, Linux, ma
 or any other platform.
 
 **iPhone and iPad users** can get the PigeonPost Companion app:
-
 <p>
   <a href="https://apps.apple.com/us/app/pigeonpost-companion/id6765725869">
     <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="40"/>
   </a>
 </p>
+
+---
 
 <p align="center">
   <img src="Assets/PigeonPostGUI.jpg" alt="PigeonPostGui" width="600"/>
