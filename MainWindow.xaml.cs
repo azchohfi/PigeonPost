@@ -124,6 +124,9 @@ public sealed partial class MainWindow : Window
 
         // Keep the tray icon and tooltip in sync when the ViewModel changes.
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+
+        // Apply feature visibility from settings (Peers button, history panels).
+        RootGrid.Loaded += (_, _) => ApplyFeatureVisibility();
     }
 
     // ---------------------------------------------------------------- close / hide
@@ -551,6 +554,7 @@ public sealed partial class MainWindow : Window
         _settingsWindow.SettingsSaved += (_, _) =>
         {
             ViewModel.RefreshDownloadsLine();
+            ApplyFeatureVisibility();
 
             // Restart the listener when either the port or the virtual-adapter exclusion changed.
             bool portChanged    = SettingsService.Current.Port != prevPort;
@@ -572,6 +576,18 @@ public sealed partial class MainWindow : Window
     }
 
     // ---------------------------------------------------------------- file transfer history
+
+    /// <summary>
+    /// Shows or hides the Peers button and history panels based on the current settings.
+    /// Called on first load and after each settings save.
+    /// </summary>
+    private void ApplyFeatureVisibility()
+    {
+        var s = SettingsService.Current;
+        PeersButton.Visibility                 = s.ShowPeersMenu            ? Visibility.Visible : Visibility.Collapsed;
+        ClipboardHistoryExpander.Visibility    = s.ShowClipboardHistory      ? Visibility.Visible : Visibility.Collapsed;
+        FileTransferHistoryExpander.Visibility = s.ShowFileTransferHistory   ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     private void ClearFileHistoryButton_Click(object sender, RoutedEventArgs e)
         => ViewModel.FileTransferHistory.Clear();

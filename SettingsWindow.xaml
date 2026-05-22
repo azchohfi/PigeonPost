@@ -102,6 +102,49 @@
                     </StackPanel>
                 </Expander>
 
+                <!-- ── Features ─────────────────────────────────────────── -->
+                <Expander IsExpanded="False"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock Text="Features" FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
+                    <StackPanel Spacing="12" Padding="4,8,4,8">
+                        <ToggleSwitch x:Name="ShowPeersMenuSwitch"
+                                      Header="Show Peers menu"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="Shows the Peers button in the main window for managing connected devices (clipboard and file sharing)."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <ToggleSwitch x:Name="ShowClipboardHistorySwitch"
+                                      Header="Show Clipboard history"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="Displays a history of received clipboard items in the main window."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <ToggleSwitch x:Name="ShowFileTransferHistorySwitch"
+                                      Header="Show File transfer history"
+                                      OffContent="" OnContent=""
+                                      MinWidth="0"/>
+                        <TextBlock Text="Displays a history of received file transfers in the main window."
+                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Expander>
+
+                <!-- ── Advanced settings divider ─────────────────────────── -->
+                <Border BorderThickness="0,1,0,0"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        Margin="0,8,0,0" Padding="0,10,0,0">
+                    <ToggleSwitch x:Name="ShowAdvancedSwitch"
+                                  Header="Show advanced settings"
+                                  OffContent="" OnContent=""
+                                  MinWidth="0"
+                                  Toggled="ShowAdvancedSwitch_Toggled"/>
+                </Border>
+
+                <!-- ── Advanced settings panel (collapsed by default) ─────── -->
+                <StackPanel x:Name="AdvancedSettingsPanel" Spacing="6" Visibility="Collapsed">
+
                 <!-- ── Security ──────────────────────────────────────── -->
                 <Expander IsExpanded="False"
                           HorizontalAlignment="Stretch"
@@ -337,6 +380,9 @@
                         </StackPanel>
                     </StackPanel>
                 </Expander>
+
+                </StackPanel>
+                <!-- ── End advanced settings panel ── -->
 
             </StackPanel>
         </ScrollViewer>

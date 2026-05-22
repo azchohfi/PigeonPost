@@ -87,6 +87,9 @@ public sealed partial class SettingsWindow : Window
         WebhookEnabledSwitch.IsOn            = SettingsService.Current.WebhookEnabled;
         WebhookUrlBox.Text                   = SettingsService.Current.WebhookUrl ?? string.Empty;
         WebhookClipboardPreviewSwitch.IsOn   = SettingsService.Current.WebhookIncludeClipboardPreview;
+        ShowPeersMenuSwitch.IsOn             = SettingsService.Current.ShowPeersMenu;
+        ShowClipboardHistorySwitch.IsOn      = SettingsService.Current.ShowClipboardHistory;
+        ShowFileTransferHistorySwitch.IsOn   = SettingsService.Current.ShowFileTransferHistory;
         UpdateTokenRotationStatus();
 
         // Select the matching theme radio without triggering the live-preview handler.
@@ -170,6 +173,9 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Current.WebhookEnabled             = WebhookEnabledSwitch.IsOn;
         SettingsService.Current.WebhookUrl                 = WebhookUrlBox.Text.Trim();
         SettingsService.Current.WebhookIncludeClipboardPreview = WebhookClipboardPreviewSwitch.IsOn;
+        SettingsService.Current.ShowPeersMenu              = ShowPeersMenuSwitch.IsOn;
+        SettingsService.Current.ShowClipboardHistory       = ShowClipboardHistorySwitch.IsOn;
+        SettingsService.Current.ShowFileTransferHistory    = ShowFileTransferHistorySwitch.IsOn;
         // AuthTokenRotatedAt is written directly in RegenerateTokenButton_Click; persist it here too.
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
@@ -201,6 +207,15 @@ public sealed partial class SettingsWindow : Window
     // ── Cancel ───────────────────────────────────────────────────────────────
 
     private void CancelButton_Click(object sender, RoutedEventArgs e) => Close();
+
+    // ── Advanced settings toggle ──────────────────────────────────────────────
+
+    private void ShowAdvancedSwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        AdvancedSettingsPanel.Visibility = ShowAdvancedSwitch.IsOn
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+    }
 
     // ── Theme live preview ────────────────────────────────────────────────────
 

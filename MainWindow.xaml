@@ -267,7 +267,8 @@
         -->
         <ScrollViewer Grid.Row="5" Margin="0,4,0,0">
             <StackPanel Spacing="8">
-                <Expander IsExpanded="False"
+                <Expander x:Name="ClipboardHistoryExpander"
+                          IsExpanded="False"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
@@ -307,7 +308,8 @@
                     </ListView>
                 </Expander>
 
-                <Expander IsExpanded="False"
+                <Expander x:Name="FileTransferHistoryExpander"
+                          IsExpanded="False"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>

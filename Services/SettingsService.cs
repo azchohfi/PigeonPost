@@ -127,6 +127,15 @@ public class AppSettings
     /// <see cref="PeerEntry.BearerToken"/> is populated at runtime after loading.
     /// </summary>
     public List<PeerEntry> Peers { get; set; } = [];
+
+    /// <summary>When <c>true</c> the Peers button is visible in the main window.</summary>
+    public bool ShowPeersMenu { get; set; } = true;
+
+    /// <summary>When <c>true</c> the Clipboard History panel is visible in the main window.</summary>
+    public bool ShowClipboardHistory { get; set; } = true;
+
+    /// <summary>When <c>true</c> the File Transfer History panel is visible in the main window.</summary>
+    public bool ShowFileTransferHistory { get; set; } = true;
 }
 
 /// <summary>
