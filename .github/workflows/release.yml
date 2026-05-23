@@ -104,8 +104,10 @@ jobs:
             -o publish-${{ matrix.rid }}
 
       # Install the Velopack CLI tool (vpk) globally.
+      # Pin to the same pre-release as the Velopack NuGet package so the
+      # packer and the runtime are always in sync.
       - name: Install vpk
-        run: dotnet tool install -g vpk
+        run: dotnet tool install -g vpk --version 0.0.1589-ga2c5a97
 
       # Pack the published output into a Velopack release for this channel.
       # Creates (in releases-{channel}/):

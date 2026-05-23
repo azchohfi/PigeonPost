@@ -1,0 +1,32 @@
+PackageIdentifier: HolgerImbery.PigeonPost
+PackageVersion: 1.6.6
+InstallerLocale: en-US
+InstallerType: exe
+Scope: user
+InstallModes:
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: --silent
+  SilentWithProgress: --silent
+UpgradeBehavior: install
+# Velopack registers the app under HKCU\...\Uninstall\PigeonPost.
+# Declaring AppsAndFeaturesEntries lets the winget validator match the
+# installed entry and avoids running Velopack-internal helpers
+# (Update.exe, RestartAgent.exe) as part of the executable check.
+AppsAndFeaturesEntries:
+  - DisplayName: PigeonPost
+    Publisher: Holger Imbery
+    DisplayVersion: 1.6.6
+# SHA256 hashes below are computed automatically by vedantmgoyal9/winget-releaser
+# during the GitHub Actions release workflow. The values here are placeholders
+# for local reference only and must not be submitted to winget-pkgs manually.
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/holgerimbery/PigeonPost/releases/download/v1.6.6/PigeonPost-win-x64-Setup.exe
+    InstallerSha256: PLACEHOLDER_COMPUTED_BY_RELEASE_ACTION
+  - Architecture: arm64
+    InstallerUrl: https://github.com/holgerimbery/PigeonPost/releases/download/v1.6.6/PigeonPost-win-arm64-Setup.exe
+    InstallerSha256: PLACEHOLDER_COMPUTED_BY_RELEASE_ACTION
+ManifestType: installer
+ManifestVersion: 1.6.0
