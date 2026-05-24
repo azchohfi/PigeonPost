@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026 Holger Imbery. All rights reserved. -->
 <!-- Licensed under the MIT License. See LICENSE in the project root for license information. -->
 <Window
@@ -38,7 +38,7 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="GeneralHeader" Text="General" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="GeneralHeaderText" Text="General" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="AutostartSwitch" x:Name="AutostartSwitch"
@@ -49,7 +49,7 @@
                                       Header="Show notification on receive"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="NotifyOnReceiveHint"
+                        <TextBlock x:Uid="NotifyOnReceiveDescription"
                                    Text="Shows a Windows toast notification whenever a clipboard item or file is received from a peer."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -60,7 +60,7 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="FilesHeader" Text="Files" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="FilesHeaderText" Text="Files" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="6" Padding="4,8,4,8">
                         <TextBlock x:Uid="SaveFilesLabel" Text="Save received files to" Opacity="0.7" FontSize="12"/>
@@ -84,7 +84,7 @@
                                        SmallChange="1" LargeChange="100"
                                        SpinButtonPlacementMode="Compact"
                                        ValidationMode="InvalidInputOverwritten"/>
-                            <TextBlock x:Uid="MaxFileSizeHint"
+                            <TextBlock x:Uid="MaxFileSizeDescription"
                                        Text="Files larger than this limit are rejected with HTTP 413. Set to 0 to accept files of any size."
                                        FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         </StackPanel>
@@ -101,18 +101,18 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="AppearanceHeader" Text="Appearance" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="AppearanceHeaderText" Text="Appearance" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
                         <RadioButtons x:Name="ThemeRadios"
                                       SelectionChanged="ThemeRadios_SelectionChanged">
                             <RadioButtons.Header>
-                                <TextBlock x:Uid="ThemeLabel" Text="Theme" FontSize="12"
+                                <TextBlock x:Uid="ThemeRadiosHeader" Text="Theme" FontSize="12"
                                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
                             </RadioButtons.Header>
-                            <RadioButton x:Uid="ThemeLight"  Content="Light"           Tag="Light"/>
-                            <RadioButton x:Uid="ThemeDark"   Content="Dark"            Tag="Dark"/>
-                            <RadioButton x:Uid="ThemeSystem" Content="Follow Windows"  Tag="System"/>
+                            <RadioButton x:Uid="ThemeLightRadio"  Content="Light"           Tag="Light"/>
+                            <RadioButton x:Uid="ThemeDarkRadio"   Content="Dark"            Tag="Dark"/>
+                            <RadioButton x:Uid="ThemeSystemRadio" Content="Follow Windows"  Tag="System"/>
                         </RadioButtons>
 
                         <!-- ── Language ── -->
@@ -123,7 +123,7 @@
                                   HorizontalAlignment="Left"
                                   SelectionChanged="LanguageCombo_SelectionChanged"
                                   ToolTipService.ToolTip="Choose the display language. Takes effect after restart."/>
-                        <TextBlock x:Uid="LanguageHint"
+                        <TextBlock x:Uid="LanguageDescription"
                                    Text="The language change takes effect after you restart PigeonPost."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -134,28 +134,28 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="FeaturesHeader" Text="Features" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="FeaturesHeaderText" Text="Features" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="12" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="ShowPeersMenuSwitch" x:Name="ShowPeersMenuSwitch"
                                       Header="Show Peers menu"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="ShowPeersMenuHint"
+                        <TextBlock x:Uid="ShowPeersMenuDescription"
                                    Text="Shows the Peers button in the main window for managing connected devices (clipboard and file sharing)."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         <ToggleSwitch x:Uid="ShowClipboardHistorySwitch" x:Name="ShowClipboardHistorySwitch"
                                       Header="Show Clipboard history"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="ShowClipboardHistoryHint"
+                        <TextBlock x:Uid="ShowClipboardHistoryDescription"
                                    Text="Displays a history of received clipboard items in the main window."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         <ToggleSwitch x:Uid="ShowFileTransferHistorySwitch" x:Name="ShowFileTransferHistorySwitch"
                                       Header="Show File transfer history"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="ShowFileTransferHistoryHint"
+                        <TextBlock x:Uid="ShowFileTransferHistoryDescription"
                                    Text="Displays a history of received file transfers in the main window."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
 
@@ -178,7 +178,7 @@
                                       Header="Show Uptime card"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="StatCardsHint"
+                        <TextBlock x:Uid="StatCardsDescription"
                                    Text="Hides individual stat cards from the main window. The entire cards row is removed when all four are off."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -195,7 +195,7 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="UpdatesHeader" Text="Updates" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="UpdatesHeaderText" Text="Updates" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="IncludeBetaSwitch" x:Name="IncludeBetaSwitch"
@@ -223,7 +223,7 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="SecurityHeader" Text="Security" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="SecurityHeaderText" Text="Security" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="RequireAuthSwitch" x:Name="RequireAuthSwitch"
@@ -289,7 +289,7 @@
                                      FontFamily="Consolas"
                                      FontSize="12"
                                      FlowDirection="LeftToRight"/>
-                            <TextBlock x:Uid="IpAllowlistHint"
+                            <TextBlock x:Uid="IpAllowlistDescription"
                                        Text="Leave empty to accept requests from any source IP."
                                        FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         </StackPanel>
@@ -306,7 +306,7 @@
                                        ValidationMode="InvalidInputOverwritten"
                                        Width="120"
                                        HorizontalAlignment="Left"/>
-                            <TextBlock x:Uid="TokenRotationHint"
+                            <TextBlock x:Uid="TokenRotationDescription"
                                        Text="A warning is logged when the server token has not been regenerated within this interval. Set 0 to disable."
                                        FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         </StackPanel>
@@ -318,17 +318,17 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="KeepAwakeHeader" Text="Keep Awake" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="KeepAwakeHeaderText" Text="Keep Awake" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="12" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="AllowKeepAwakeSwitch" x:Name="AllowKeepAwakeSwitch"
                                       Header="Allow peers to keep this PC awake"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="AllowKeepAwakeHint"
+                        <TextBlock x:Uid="KeepAwakeDescription"
                                    Text="When enabled, only the peers listed below can send periodic pings to prevent the screensaver and display-off on this PC. If no ping arrives within 90 seconds, normal sleep behaviour is automatically restored."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <TextBlock x:Uid="AllowedSendersLabel"
+                        <TextBlock x:Uid="KeepAwakeSendersLabel"
                                    Text="Allowed senders (one machine name per line)"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
@@ -340,7 +340,7 @@
                                  FontFamily="Consolas"
                                  FontSize="12"
                                  FlowDirection="LeftToRight"/>
-                        <TextBlock x:Uid="AllowedSendersHint"
+                        <TextBlock x:Uid="KeepAwakeSendersDescription"
                                    Text="Leave empty to block all keep-awake requests even when the toggle above is on."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         <TextBlock x:Uid="KeepAwakeScheduleLabel"
@@ -356,7 +356,7 @@
                                  FontFamily="Consolas"
                                  FontSize="12"
                                  FlowDirection="LeftToRight"/>
-                        <TextBlock x:Uid="KeepAwakeScheduleHint"
+                        <TextBlock x:Uid="KeepAwakeScheduleDescription"
                                    Text="Format: [days] [start]-[end]. Days: Mon Tue Wed Thu Fri Sat Sun or ranges like Mon-Fri. Leave empty to disable automatic scheduled keep-awake."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -367,14 +367,14 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="NetworkHeader" Text="Network" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="NetworkHeaderText" Text="Network" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="12" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="ExcludeVirtualAdaptersSwitch" x:Name="ExcludeVirtualAdaptersSwitch"
                                       Header="Exclude virtual network adapters"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="ExcludeVirtualAdaptersHint"
+                        <TextBlock x:Uid="ExcludeVirtualAdaptersDescription"
                                    Text="When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         <StackPanel Spacing="6">
@@ -396,7 +396,7 @@
                                            VerticalAlignment="Center"
                                            TextWrapping="Wrap" Visibility="Collapsed"/>
                             </Grid>
-                            <TextBlock x:Uid="PortHint"
+                            <TextBlock x:Uid="PortDescription"
                                        Text="Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save)."
                                        FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         </StackPanel>
@@ -408,7 +408,7 @@
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="WebhookHeader" Text="Webhook" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="WebhookHeaderText" Text="Webhook" FontWeight="SemiBold" FontSize="13"/>
                     </Expander.Header>
                     <StackPanel Spacing="12" Padding="4,8,4,8">
                         <ToggleSwitch x:Uid="WebhookEnabledSwitch" x:Name="WebhookEnabledSwitch"
@@ -427,7 +427,7 @@
                                       Header="Include clipboard text preview in payload"
                                       OffContent="" OnContent=""
                                       MinWidth="0"/>
-                        <TextBlock x:Uid="WebhookClipboardPreviewHint"
+                        <TextBlock x:Uid="WebhookClipboardPreviewDescription"
                                    Text="When enabled, the first 200 characters of received clipboard text are included in the webhook JSON payload."
                                    FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
                         <StackPanel Spacing="8" Orientation="Horizontal">
