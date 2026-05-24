@@ -7,7 +7,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:PigeonPost.Models"
     xmlns:conv="using:PigeonPost.Converters"
-    x:Uid="ActivityLogWindow"
     Title="Activity Log — PigeonPost">
 
     <Window.SystemBackdrop>
