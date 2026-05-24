@@ -44,10 +44,13 @@ public sealed partial class PeersWindow : Window
             {
                 var scale = GetScaleFactor();
                 AppWindow.Resize(new Windows.Graphics.SizeInt32(
-                    (int)(760 * scale), (int)(480 * scale)));
+                    (int)(860 * scale), (int)(480 * scale)));
 
                 if (AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter op)
+                {
                     op.IsMaximizable = false;
+                    op.IsResizable   = true;
+                }
             }
             catch { /* best-effort sizing */ }
 
