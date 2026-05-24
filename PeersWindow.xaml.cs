@@ -231,9 +231,10 @@ public sealed partial class PeersWindow : Window
 
     private void DemoToggle_Changed(object sender, RoutedEventArgs e)
     {
-        if ((sender as ToggleButton)?.Tag is not PeerEntry peer) return;
+        if (sender is not ToggleButton toggle) return;
+        if (toggle.Tag is not PeerEntry peer) return;
 
-        if (peer.IsInDemoMode)
+        if (toggle.IsChecked == true)
         {
             // Enforce single-peer: disable demo mode on any other currently-active peer.
             foreach (var other in ViewModel.SavedPeers)
@@ -241,10 +242,12 @@ public sealed partial class PeersWindow : Window
                 if (!ReferenceEquals(other, peer) && other.IsInDemoMode)
                     other.IsInDemoMode = false;
             }
+            peer.IsInDemoMode = true;
             App.ViewModel?.StartDemo(peer);
         }
         else
         {
+            peer.IsInDemoMode = false;
             App.ViewModel?.StopDemo();
         }
     }
