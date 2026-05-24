@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ── MainWindow ── -->
+  <data name="StopDemoModeButton.ToolTipService.ToolTip" xml:space="preserve"><value>Stop Demo Mode</value></data>
+  <data name="InstallUpdateButton.Content" xml:space="preserve"><value>Install &amp; Restart</value></data>
+  <data name="InstallUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Install the downloaded update and restart PigeonPost</value></data>
+  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>Listening on</value></data>
+  <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
+  <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Files received</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Clipboard sends</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Clipboard reads</value></data>
+  <data name="UptimeLabel.Text" xml:space="preserve"><value>Uptime</value></data>
+  <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>Open Downloads</value></data>
+  <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Open the downloads folder where received files are saved</value></data>
+  <data name="ActivityLogButton.ToolTipService.ToolTip" xml:space="preserve"><value>Activity Log</value></data>
+  <data name="PeersButton.ToolTipService.ToolTip" xml:space="preserve"><value>Peers (clipboard &amp; file sharing)</value></data>
+  <data name="HelpButton.ToolTipService.ToolTip" xml:space="preserve"><value>Help / Documentation</value></data>
+  <data name="SettingsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Settings</value></data>
+  <data name="HideToTrayButton.Content" xml:space="preserve"><value>Hide to tray</value></data>
+  <data name="HideToTrayButton.ToolTipService.ToolTip" xml:space="preserve"><value>Minimize PigeonPost to the system tray — it keeps running in the background</value></data>
+  <data name="ClipboardHistoryHeaderText.Text" xml:space="preserve"><value>Clipboard history</value></data>
+  <data name="ClearClipboardHistoryButton.Content" xml:space="preserve"><value>Clear</value></data>
+  <data name="FileTransferHistoryHeaderText.Text" xml:space="preserve"><value>File transfer history</value></data>
+  <data name="ClearFileHistoryButton.Content" xml:space="preserve"><value>Clear</value></data>
+
+  <!-- ── SettingsWindow ── -->
+  <data name="SettingsWindow.[Title]" xml:space="preserve"><value>Settings — PigeonPost</value></data>
+  <data name="ShowAdvancedSwitch.Header" xml:space="preserve"><value>Show advanced settings</value></data>
+  <data name="GeneralHeaderText.Text" xml:space="preserve"><value>General</value></data>
+  <data name="AutostartSwitch.Header" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="NotifyOnReceiveSwitch.Header" xml:space="preserve"><value>Show notification on receive</value></data>
+  <data name="NotifyOnReceiveDescription.Text" xml:space="preserve"><value>Shows a Windows toast notification whenever a clipboard item or file is received from a peer.</value></data>
+  <data name="FilesHeaderText.Text" xml:space="preserve"><value>Files</value></data>
+  <data name="SaveFilesLabel.Text" xml:space="preserve"><value>Save received files to</value></data>
+  <data name="BrowseButton.Content" xml:space="preserve"><value>Browse</value></data>
+  <data name="BrowseButton.ToolTipService.ToolTip" xml:space="preserve"><value>Browse for a downloads folder</value></data>
+  <data name="MaxFileSizeLabel.Text" xml:space="preserve"><value>Maximum file size (MB, 0 = unlimited)</value></data>
+  <data name="MaxFileSizeDescription.Text" xml:space="preserve"><value>Files larger than this limit are rejected with HTTP 413. Set to 0 to accept files of any size.</value></data>
+  <data name="AppearanceHeaderText.Text" xml:space="preserve"><value>Appearance</value></data>
+  <data name="ThemeRadiosHeader.Text" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeLightRadio.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDarkRadio.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageDescription.Text" xml:space="preserve"><value>Select your preferred language. A restart is required to apply the change.</value></data>
+  <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>Language change will take effect after restarting PigeonPost.</value></data>
+  <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>Features</value></data>
+  <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>Show Peers menu</value></data>
+  <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Shows the Peers button in the main window for managing connected devices (clipboard and file sharing).</value></data>
+  <data name="ShowClipboardHistorySwitch.Header" xml:space="preserve"><value>Show Clipboard history</value></data>
+  <data name="ShowClipboardHistoryDescription.Text" xml:space="preserve"><value>Displays a history of received clipboard items in the main window.</value></data>
+  <data name="ShowFileTransferHistorySwitch.Header" xml:space="preserve"><value>Show File transfer history</value></data>
+  <data name="ShowFileTransferHistoryDescription.Text" xml:space="preserve"><value>Displays a history of received file transfers in the main window.</value></data>
+  <data name="StatCardsLabel.Text" xml:space="preserve"><value>Stat cards</value></data>
+  <data name="ShowFilesReceivedCardSwitch.Header" xml:space="preserve"><value>Show Files received card</value></data>
+  <data name="ShowClipboardSendsCardSwitch.Header" xml:space="preserve"><value>Show Clipboard sends card</value></data>
+  <data name="ShowClipboardReadsCardSwitch.Header" xml:space="preserve"><value>Show Clipboard reads card</value></data>
+  <data name="ShowUptimeCardSwitch.Header" xml:space="preserve"><value>Show Uptime card</value></data>
+  <data name="StatCardsDescription.Text" xml:space="preserve"><value>Hides individual stat cards from the main window. The entire cards row is removed when all four are off.</value></data>
+  <data name="UpdatesHeaderText.Text" xml:space="preserve"><value>Updates</value></data>
+  <data name="IncludeBetaSwitch.Header" xml:space="preserve"><value>Include beta releases</value></data>
+  <data name="CheckUpdateButton.Content" xml:space="preserve"><value>Check for Updates</value></data>
+  <data name="CheckUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Check for a newer version of PigeonPost</value></data>
+  <data name="SecurityHeaderText.Text" xml:space="preserve"><value>Security</value></data>
+  <data name="RequireAuthSwitch.Header" xml:space="preserve"><value>Require bearer token authentication</value></data>
+  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>Bearer token (send in Authorization header)</value></data>
+  <data name="RevealTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Show / hide token</value></data>
+  <data name="CopyTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Copy token to clipboard</value></data>
+  <data name="RegenerateTokenButton.Content" xml:space="preserve"><value>Regenerate</value></data>
+  <data name="RegenerateTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Generate a new bearer token</value></data>
+  <data name="IpAllowlistLabel.Text" xml:space="preserve"><value>IP allowlist (exact IPs or CIDR ranges, one per line; empty = allow all)</value></data>
+  <data name="IpAllowlistDescription.Text" xml:space="preserve"><value>Leave empty to accept requests from any source IP.</value></data>
+  <data name="TokenRotationLabel.Text" xml:space="preserve"><value>Server token rotation reminder (days; 0 = disabled)</value></data>
+  <data name="TokenRotationDescription.Text" xml:space="preserve"><value>A warning is logged when the server token has not been regenerated within this interval. Set 0 to disable.</value></data>
+  <data name="KeepAwakeHeaderText.Text" xml:space="preserve"><value>Keep Awake</value></data>
+  <data name="AllowKeepAwakeSwitch.Header" xml:space="preserve"><value>Allow peers to keep this PC awake</value></data>
+  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>When enabled, only the peers listed below can send periodic pings to prevent the screensaver and display-off on this PC. If no ping arrives within 90 seconds, normal sleep behaviour is automatically restored.</value></data>
+  <data name="KeepAwakeSendersLabel.Text" xml:space="preserve"><value>Allowed senders (one machine name per line)</value></data>
+  <data name="KeepAwakeSendersDescription.Text" xml:space="preserve"><value>Leave empty to block all keep-awake requests even when the toggle above is on.</value></data>
+  <data name="KeepAwakeScheduleLabel.Text" xml:space="preserve"><value>Scheduled keep-awake windows (e.g. Mon-Fri 09:00-18:00, one per line)</value></data>
+  <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>Format: [days] [start]-[end]. Days: Mon Tue Wed Thu Fri Sat Sun or ranges like Mon-Fri. Leave empty to disable automatic scheduled keep-awake.</value></data>
+  <data name="NetworkHeaderText.Text" xml:space="preserve"><value>Network</value></data>
+  <data name="ExcludeVirtualAdaptersSwitch.Header" xml:space="preserve"><value>Exclude virtual network adapters</value></data>
+  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP.</value></data>
+  <data name="PortLabel.Text" xml:space="preserve"><value>Listening port (1024 – 65535)</value></data>
+  <data name="PortDescription.Text" xml:space="preserve"><value>Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save).</value></data>
+  <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
+  <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Enable webhook notifications</value></data>
+  <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>Webhook URL</value></data>
+  <data name="WebhookClipboardPreviewSwitch.Header" xml:space="preserve"><value>Include clipboard text preview in payload</value></data>
+  <data name="WebhookClipboardPreviewDescription.Text" xml:space="preserve"><value>When enabled, the first 200 characters of received clipboard text are included in the webhook JSON payload.</value></data>
+  <data name="TestWebhookButton.Content" xml:space="preserve"><value>Test</value></data>
+  <data name="TestWebhookButton.ToolTipService.ToolTip" xml:space="preserve"><value>Send a test webhook request</value></data>
+  <data name="CancelButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelButton.ToolTipService.ToolTip" xml:space="preserve"><value>Discard changes and close</value></data>
+  <data name="SaveButton.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Save all settings</value></data>
+
+  <!-- ── ActivityLogWindow ── -->
+  <data name="ActivityLogWindow.[Title]" xml:space="preserve"><value>Activity Log — PigeonPost</value></data>
+  <data name="ActivityLogTitle.Text" xml:space="preserve"><value>Activity Log</value></data>
+  <data name="ClearLogButton.Content" xml:space="preserve"><value>Clear</value></data>
+  <data name="ClearLogButton.ToolTipService.ToolTip" xml:space="preserve"><value>Clear the activity log</value></data>
+  <data name="FilterInfo.ToolTipService.ToolTip" xml:space="preserve"><value>Show informational entries</value></data>
+  <data name="FilterSuccess.ToolTipService.ToolTip" xml:space="preserve"><value>Show success entries</value></data>
+  <data name="FilterWarn.ToolTipService.ToolTip" xml:space="preserve"><value>Show warning entries</value></data>
+  <data name="FilterError.ToolTipService.ToolTip" xml:space="preserve"><value>Show error entries</value></data>
+  <data name="FilterFile.ToolTipService.ToolTip" xml:space="preserve"><value>Show file transfer entries</value></data>
+  <data name="FilterClipboard.ToolTipService.ToolTip" xml:space="preserve"><value>Show clipboard sync entries</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Search messages…</value></data>
+  <data name="ClearSearchButton.ToolTipService.ToolTip" xml:space="preserve"><value>Clear search</value></data>
+
+  <!-- ── PeersWindow ── -->
+  <data name="PeersWindow.[Title]" xml:space="preserve"><value>Peers — PigeonPost</value></data>
+  <data name="DiscoveredHeaderText.Text" xml:space="preserve"><value>Discovered on network</value></data>
+  <data name="SavedPeersHeaderText.Text" xml:space="preserve"><value>Saved peers</value></data>
+  <data name="BroadcastButton.Content" xml:space="preserve"><value>Send Clipboard to All</value></data>
+  <data name="BroadcastButton.ToolTipService.ToolTip" xml:space="preserve"><value>Send the current clipboard to every saved peer</value></data>
+  <data name="GroupFilterCombo.ToolTipService.ToolTip" xml:space="preserve"><value>Filter peers by group — groups are set when adding or editing a peer</value></data>
+  <data name="SendToGroupButton.Content" xml:space="preserve"><value>Send to Group</value></data>
+  <data name="SendToGroupButton.ToolTipService.ToolTip" xml:space="preserve"><value>Send the current clipboard to all peers in the selected group</value></data>
+  <data name="FormHeaderText.Text" xml:space="preserve"><value>Add peer</value></data>
+  <data name="AddNameBox.PlaceholderText" xml:space="preserve"><value>Display name (optional)</value></data>
+  <data name="AddHostBox.PlaceholderText" xml:space="preserve"><value>Host / IP address</value></data>
+  <data name="AddTokenBox.PlaceholderText" xml:space="preserve"><value>Bearer token (optional)</value></data>
+  <data name="GroupBox.PlaceholderText" xml:space="preserve"><value>Group (optional)</value></data>
+  <data name="AddPeerButton.Content" xml:space="preserve"><value>Add</value></data>
+  <data name="AddPeerButton.ToolTipService.ToolTip" xml:space="preserve"><value>Add this peer to your list</value></data>
+  <data name="SaveEditButton.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveEditButton.ToolTipService.ToolTip" xml:space="preserve"><value>Save changes to this peer</value></data>
+  <data name="CancelEditButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelEditButton.ToolTipService.ToolTip" xml:space="preserve"><value>Cancel editing</value></data>
+
+  <!-- ── DemoSenderWindow ── -->
+  <data name="DemoScriptSenderTitle.Text" xml:space="preserve"><value>Demo Script Sender</value></data>
+  <data name="LoadFileButton.ToolTipService.ToolTip" xml:space="preserve"><value>Load a .txt script file (one line per send)</value></data>
+  <data name="LoadFileButtonLabel.Text" xml:space="preserve"><value>Load script…</value></data>
+  <data name="ContextPrevLabel.Text" xml:space="preserve"><value>Prev</value></data>
+  <data name="ContextCurrentLabel.Text" xml:space="preserve"><value>Now</value></data>
+  <data name="ContextCurrentText.Text" xml:space="preserve"><value>(no script)</value></data>
+  <data name="ContextNextLabel.Text" xml:space="preserve"><value>Next</value></data>
+  <data name="PositionLabel.Text" xml:space="preserve"><value>No script loaded</value></data>
+  <data name="PrevButton.ToolTipService.ToolTip" xml:space="preserve"><value>Previous line (also: Ctrl+Shift+Left)</value></data>
+  <data name="PrevButtonLabel.Text" xml:space="preserve"><value>Prev</value></data>
+  <data name="ResendButton.ToolTipService.ToolTip" xml:space="preserve"><value>Resend current line (Ctrl+Shift+R)</value></data>
+  <data name="ResendButtonLabel.Text" xml:space="preserve"><value>Resend</value></data>
+  <data name="NextButton.ToolTipService.ToolTip" xml:space="preserve"><value>Next line (Ctrl+Shift+Right)</value></data>
+  <data name="NextButtonLabel.Text" xml:space="preserve"><value>Next</value></data>
+
+  <!-- ── DemoReceiverWindow ── -->
+  <data name="DemoHeaderLabel.Text" xml:space="preserve"><value>Demo — current clip</value></data>
+  <data name="CurrentLineText.Text" xml:space="preserve"><value>(waiting…)</value></data>
+  <data name="PreviewLabel.Text" xml:space="preserve"><value>Next →</value></data>
+  <data name="PreviewLineText.Text" xml:space="preserve"><value>(end of script)</value></data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>Previous line (Ctrl+Shift+←)</value></data>
+  <data name="BackButtonLabel.Text" xml:space="preserve"><value>Back</value></data>
+
+  <!-- ── Code-behind strings (accessed via LocalizationService.Get()) ── -->
+  <data name="StatusRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="PauseButton" xml:space="preserve"><value>Pause</value></data>
+  <data name="ResumeButton" xml:space="preserve"><value>Resume</value></data>
+  <data name="DownloadsLineFormat" xml:space="preserve"><value>Files saved to:  {0}</value></data>
+</root>

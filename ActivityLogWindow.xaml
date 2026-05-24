@@ -7,6 +7,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:PigeonPost.Models"
     xmlns:conv="using:PigeonPost.Converters"
+    x:Uid="ActivityLogWindow"
     Title="Activity Log — PigeonPost">
 
     <Window.SystemBackdrop>
@@ -30,7 +31,7 @@
         <!-- ── Header: title + badge + Clear ── -->
         <Grid Grid.Row="0">
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <TextBlock Text="Activity Log" FontSize="18" FontWeight="SemiBold"
+                <TextBlock x:Uid="ActivityLogTitle" Text="Activity Log" FontSize="18" FontWeight="SemiBold"
                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                            VerticalAlignment="Center"/>
                 <!-- Badge managed from code-behind; shows "filtered / total" when a filter is active -->
@@ -42,7 +43,7 @@
                                Foreground="White" VerticalAlignment="Center"/>
                 </Border>
             </StackPanel>
-            <Button Content="Clear" HorizontalAlignment="Right"
+            <Button x:Uid="ClearLogButton" Content="Clear" HorizontalAlignment="Right"
                     Command="{x:Bind ViewModel.ClearLogCommand}"
                     ToolTipService.ToolTip="Clear the activity log"/>
         </Grid>
@@ -55,38 +56,38 @@
             </Grid.ColumnDefinitions>
             <!-- Level toggle buttons on the left -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                <ToggleButton x:Name="FilterInfo"      Content="INFO"      IsChecked="True" Tag="Info"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterInfo" x:Name="FilterInfo"      Content="INFO"      IsChecked="True" Tag="Info"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show informational entries"/>
-                <ToggleButton x:Name="FilterSuccess"   Content="OK"        IsChecked="True" Tag="Success"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterSuccess" x:Name="FilterSuccess"   Content="OK"        IsChecked="True" Tag="Success"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show success entries"/>
-                <ToggleButton x:Name="FilterWarn"      Content="WARN"      IsChecked="True" Tag="Warn"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterWarn" x:Name="FilterWarn"      Content="WARN"      IsChecked="True" Tag="Warn"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show warning entries"/>
-                <ToggleButton x:Name="FilterError"     Content="ERROR"     IsChecked="True" Tag="Error"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterError" x:Name="FilterError"     Content="ERROR"     IsChecked="True" Tag="Error"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show error entries"/>
-                <ToggleButton x:Name="FilterFile"      Content="FILE"      IsChecked="True" Tag="File"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterFile" x:Name="FilterFile"      Content="FILE"      IsChecked="True" Tag="File"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show file transfer entries"/>
-                <ToggleButton x:Name="FilterClipboard" Content="CLIPBOARD" IsChecked="True" Tag="Clipboard"
-                              Padding="8,3" FontFamily="Consolas" FontSize="11"
+                <ToggleButton x:Uid="FilterClipboard" x:Name="FilterClipboard" Content="CLIPBOARD" IsChecked="True" Tag="Clipboard"
+                              Padding="8,3" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                               Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
                               ToolTipService.ToolTip="Show clipboard sync entries"/>
             </StackPanel>
             <!-- Text search on the right -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                <TextBox x:Name="SearchBox"
+                <TextBox x:Uid="SearchBox" x:Name="SearchBox"
                          PlaceholderText="Search messages…"
                          Width="190"
                          TextChanged="SearchBox_TextChanged"/>
-                <Button ToolTipService.ToolTip="Clear search"
+                <Button x:Uid="ClearSearchButton" ToolTipService.ToolTip="Clear search"
                         Click="ClearSearch_Click">
                     <FontIcon Glyph="&#xE894;" FontSize="12"/>
                 </Button>
@@ -110,12 +111,12 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="{x:Bind TimeText}" Opacity="0.5"
-                                   FontFamily="Consolas" FontSize="12"/>
+                                   FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"/>
                         <TextBlock Grid.Column="1" Text="{x:Bind LevelLabel}"
                                    Foreground="{Binding LevelColor, Converter={StaticResource HexColorConverter}}"
-                                   FontFamily="Consolas" FontSize="12" FontWeight="SemiBold"/>
+                                   FontFamily="Consolas" FontSize="12" FontWeight="SemiBold" FlowDirection="LeftToRight"/>
                         <TextBlock Grid.Column="2" Text="{x:Bind SourceIpText}"
-                                   Opacity="0.55" FontFamily="Consolas" FontSize="11"
+                                   Opacity="0.55" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"
                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                    ToolTipService.ToolTip="{x:Bind SourceIpText}"/>
                         <TextBlock Grid.Column="3" Text="{x:Bind Message}"

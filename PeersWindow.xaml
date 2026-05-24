@@ -6,6 +6,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:PigeonPost.Models"
+    x:Uid="PeersWindow"
     Title="Peers — PigeonPost">
 
     <Window.SystemBackdrop>
@@ -23,10 +24,13 @@
             <StackPanel Spacing="4">
 
                 <!-- Discovered on network -->
-                <Expander Header="Discovered on network"
-                          IsExpanded="False"
+                <Expander IsExpanded="False"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock x:Uid="DiscoveredHeaderText" Text="Discovered on network"
+                                   FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
                     <ListView x:Name="DiscoveredList"
                               ItemsSource="{x:Bind ViewModel.DiscoveredPeers}"
                               SelectionMode="None"
@@ -61,14 +65,17 @@
 
                 <!-- Saved peers -->
                 <Expander x:Name="SavedPeersExpander"
-                          Header="Saved peers"
                           IsExpanded="False"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock x:Uid="SavedPeersHeaderText" Text="Saved peers"
+                                   FontWeight="SemiBold" FontSize="13"/>
+                    </Expander.Header>
                     <StackPanel>
                         <!-- Toolbar: broadcast + group filter + send to group -->
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,4">
-                            <Button x:Name="BroadcastButton"
+                            <Button x:Uid="BroadcastButton" x:Name="BroadcastButton"
                                     Content="Send Clipboard to All"
                                     Click="BroadcastButton_Click"
                                     ToolTipService.ToolTip="Send the current clipboard to every saved peer"
@@ -79,7 +86,7 @@
                                       MinWidth="100"
                                       ToolTipService.ToolTip="Filter peers by group — groups are set when adding or editing a peer"
                                       Margin="0,0,8,0"/>
-                            <Button Content="Send to Group"
+                            <Button x:Uid="SendToGroupButton" Content="Send to Group"
                                     Click="SendToGroupButton_Click"
                                     ToolTipService.ToolTip="Send the current clipboard to all peers in the selected group"
                                     Margin="0,0,8,0"/>
@@ -94,7 +101,7 @@
                                     <Grid ColumnSpacing="8" Padding="0,4">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="Auto" MaxWidth="100"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
@@ -240,11 +247,11 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="80"/>
                             </Grid.ColumnDefinitions>
-                            <TextBox Grid.Column="0" x:Name="AddNameBox"
+                            <TextBox Grid.Column="0" x:Name="AddNameBox" x:Uid="AddNameBox"
                                      PlaceholderText="Display name (optional)"/>
-                            <TextBox Grid.Column="1" x:Name="AddHostBox"
+                            <TextBox Grid.Column="1" x:Name="AddHostBox" x:Uid="AddHostBox"
                                      PlaceholderText="Host / IP address"/>
-                            <NumberBox Grid.Column="2" x:Name="AddPortBox"
+                            <NumberBox Grid.Column="2" x:Name="AddPortBox" x:Uid="AddPortBox"
                                        PlaceholderText="Port"
                                        Minimum="1" Maximum="65535"
                                        Value="2560"
@@ -257,22 +264,22 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <PasswordBox Grid.Column="0" x:Name="AddTokenBox"
+                            <PasswordBox Grid.Column="0" x:Name="AddTokenBox" x:Uid="AddTokenBox"
                                          PlaceholderText="Bearer token (optional)"/>
-                            <TextBox Grid.Column="1" x:Name="GroupBox"
+                            <TextBox Grid.Column="1" x:Name="GroupBox" x:Uid="GroupBox"
                                      PlaceholderText="Group (optional)"/>
                             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
-                                <Button x:Name="AddPeerButton"
+                                <Button x:Uid="AddPeerButton" x:Name="AddPeerButton"
                                         Content="Add"
                                         Click="AddPeerButton_Click"
                                     ToolTipService.ToolTip="Add this peer to your list"/>
-                                <Button x:Name="SaveEditButton"
+                                <Button x:Uid="SaveEditButton" x:Name="SaveEditButton"
                                         Content="Save"
                                         Click="SaveEditButton_Click"
                                         Style="{ThemeResource AccentButtonStyle}"
                                         Visibility="Collapsed"
                                     ToolTipService.ToolTip="Save changes to this peer"/>
-                                <Button x:Name="CancelEditButton"
+                                <Button x:Uid="CancelEditButton" x:Name="CancelEditButton"
                                         Content="Cancel"
                                         Click="CancelEditButton_Click"
                                         Visibility="Collapsed"

@@ -148,6 +148,12 @@ public class AppSettings
 
     /// <summary>When <c>true</c> the Uptime stat card is visible in the main window.</summary>
     public bool ShowUptimeCard { get; set; } = true;
+
+    /// <summary>
+    /// Preferred display language for the UI.  An empty string means "follow Windows".
+    /// Changes take effect after a full application restart.
+    /// </summary>
+    public string Language { get; set; } = string.Empty;
 }
 
 /// <summary>

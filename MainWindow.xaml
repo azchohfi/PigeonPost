@@ -96,7 +96,7 @@
                         <Run Text=" · Notifications suppressed"/>
                     </TextBlock>
                 </StackPanel>
-                <Button HorizontalAlignment="Right"
+                <Button x:Uid="StopDemoModeButton" HorizontalAlignment="Right"
                         Command="{x:Bind ViewModel.StopDemoModeCommand}"
                         Background="Transparent" Foreground="White"
                         ToolTipService.ToolTip="Stop Demo Mode">
@@ -116,7 +116,7 @@
             <Grid>
                 <TextBlock Text="{x:Bind ViewModel.UpdateVersionText, Mode=OneWay}"
                            VerticalAlignment="Center" Foreground="White" FontSize="13"/>
-                <Button Content="Install &amp; Restart"
+                <Button x:Uid="InstallUpdateButton" Content="Install &amp; Restart"
                         HorizontalAlignment="Right"
                         Command="{x:Bind ViewModel.InstallUpdateCommand}"
                         Background="{ThemeResource AccentFillColorSecondaryBrush}" Foreground="White"
@@ -151,11 +151,11 @@
                 <Grid Grid.Row="0"
                       ToolTipService.ToolTip="Your primary local network address. Wi-Fi is preferred over Ethernet when both are active. Shows 127.0.0.1 (loopback) when offline.">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <TextBlock Text="Listening on" Opacity="0.6" VerticalAlignment="Center"/>
-                        <TextBlock Text="{x:Bind ViewModel.ListenAddress, Mode=OneWay}"
-                                   FontFamily="Consolas" FontWeight="SemiBold"
-                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Uid="ListeningOnLabel" Text="Listening on" Opacity="0.6" VerticalAlignment="Center"/>
+                         <TextBlock Text="{x:Bind ViewModel.ListenAddress, Mode=OneWay}"
+                                    FontFamily="Consolas" FontWeight="SemiBold" FlowDirection="LeftToRight"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    VerticalAlignment="Center"/>
                         <TextBlock Text="{x:Bind ViewModel.InterfaceKindLabel, Mode=OneWay}"
                                    Opacity="0.55" FontSize="12"
                                    VerticalAlignment="Center"/>
@@ -185,9 +185,9 @@
                 <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"
                             Visibility="{x:Bind ViewModel.TailscaleAddressVisibility, Mode=OneWay}"
                             ToolTipService.ToolTip="Tailscale overlay address (100.x.x.x range). Shown only when Tailscale is connected. Use this URL to reach PigeonPost from any device on your Tailscale network.">
-                    <TextBlock Text="Tailscale" Opacity="0.6" VerticalAlignment="Center"/>
+                    <TextBlock x:Uid="TailscaleLabel" Text="Tailscale" Opacity="0.6" VerticalAlignment="Center"/>
                     <TextBlock Text="{x:Bind ViewModel.TailscaleAddress, Mode=OneWay}"
-                               FontFamily="Consolas" FontWeight="SemiBold"
+                               FontFamily="Consolas" FontWeight="SemiBold" FlowDirection="LeftToRight"
                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
@@ -218,7 +218,7 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource StatValueStyle}"
                                Text="{x:Bind ViewModel.FilesReceived, Mode=OneWay}"/>
-                    <TextBlock Style="{StaticResource StatLabelStyle}" Text="Files received"/>
+                    <TextBlock x:Uid="FilesReceivedLabel" Style="{StaticResource StatLabelStyle}" Text="Files received"/>
                 </StackPanel>
             </Border>
 
@@ -226,7 +226,7 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource StatValueStyle}"
                                Text="{x:Bind ViewModel.ClipboardSends, Mode=OneWay}"/>
-                    <TextBlock Style="{StaticResource StatLabelStyle}" Text="Clipboard sends"/>
+                    <TextBlock x:Uid="ClipboardSendsLabel" Style="{StaticResource StatLabelStyle}" Text="Clipboard sends"/>
                 </StackPanel>
             </Border>
 
@@ -234,7 +234,7 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource StatValueStyle}"
                                Text="{x:Bind ViewModel.ClipboardReceives, Mode=OneWay}"/>
-                    <TextBlock Style="{StaticResource StatLabelStyle}" Text="Clipboard reads"/>
+                    <TextBlock x:Uid="ClipboardReadsLabel" Style="{StaticResource StatLabelStyle}" Text="Clipboard reads"/>
                 </StackPanel>
             </Border>
 
@@ -243,8 +243,9 @@
                     <TextBlock Style="{StaticResource StatValueStyle}"
                                Text="{x:Bind ViewModel.UptimeText, Mode=OneWay}"
                                FontFamily="Consolas"
-                               FontSize="17"/>
-                    <TextBlock Style="{StaticResource StatLabelStyle}" Text="Uptime"/>
+                               FontSize="17"
+                               FlowDirection="LeftToRight"/>
+                    <TextBlock x:Uid="UptimeLabel" Style="{StaticResource StatLabelStyle}" Text="Uptime"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -255,7 +256,7 @@
                 <Button Content="{x:Bind ViewModel.PauseButtonText, Mode=OneWay}"
                         Command="{x:Bind ViewModel.TogglePauseCommand}"
                         ToolTipService.ToolTip="Pause or resume accepting incoming clipboard and file transfers"/>
-                <Button Content="Open Downloads"
+                <Button x:Uid="OpenDownloadsButton" Content="Open Downloads"
                         Command="{x:Bind ViewModel.OpenDownloadsCommand}"
                         ToolTipService.ToolTip="Open the downloads folder where received files are saved"/>
             </StackPanel>
@@ -263,26 +264,26 @@
             <StackPanel Orientation="Horizontal" Spacing="8"
                         HorizontalAlignment="Right" VerticalAlignment="Center">
                 <!-- 📋 opens the standalone Activity Log window -->
-                <Button x:Name="ActivityLogButton" Click="ActivityLogButton_Click"
+                <Button x:Uid="ActivityLogButton" x:Name="ActivityLogButton" Click="ActivityLogButton_Click"
                         ToolTipService.ToolTip="Activity Log">
                     <FontIcon Glyph="&#xE9F9;" FontSize="16"/>
                 </Button>
                 <!-- 🖧 opens the Peers window -->
-                <Button x:Name="PeersButton" Click="PeersButton_Click"
+                <Button x:Uid="PeersButton" x:Name="PeersButton" Click="PeersButton_Click"
                         ToolTipService.ToolTip="Peers (clipboard &amp; file sharing)">
                     <FontIcon Glyph="&#xE779;" FontSize="16"/>
                 </Button>
                 <!-- ❓ opens the GitHub repository in the default browser -->
-                <Button x:Name="HelpButton" Click="HelpButton_Click"
+                <Button x:Uid="HelpButton" x:Name="HelpButton" Click="HelpButton_Click"
                         ToolTipService.ToolTip="Help / Documentation">
                     <FontIcon Glyph="&#xE897;" FontSize="16"/>
                 </Button>
                 <!-- ⚙️ opens the standalone Settings window -->
-                <Button x:Name="SettingsButton" Click="SettingsButton_Click"
+                <Button x:Uid="SettingsButton" x:Name="SettingsButton" Click="SettingsButton_Click"
                         ToolTipService.ToolTip="Settings">
                     <FontIcon Glyph="&#xE713;" FontSize="16"/>
                 </Button>
-                <Button Content="Hide to tray"
+                <Button x:Uid="HideToTrayButton" Content="Hide to tray"
                         Command="{x:Bind ViewModel.HideToTrayCommand}"
                         ToolTipService.ToolTip="Minimize PigeonPost to the system tray — it keeps running in the background"/>
             </StackPanel>
@@ -301,9 +302,9 @@
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                            <TextBlock Text="Clipboard history" FontWeight="SemiBold" FontSize="13"
+                            <TextBlock x:Uid="ClipboardHistoryHeader" Text="Clipboard history" FontWeight="SemiBold" FontSize="13"
                                        VerticalAlignment="Center"/>
-                            <Button x:Name="ClearClipboardHistoryButton"
+                            <Button x:Uid="ClearClipboardHistoryButton" x:Name="ClearClipboardHistoryButton"
                                     Content="Clear"
                                     FontSize="11"
                                     Padding="8,2"
@@ -325,7 +326,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0"
                                                Text="{Binding TimeText}"
-                                               FontFamily="Consolas" FontSize="12"
+                                               FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"
                                                Opacity="0.6"
                                                VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1"
@@ -351,9 +352,9 @@
                           HorizontalContentAlignment="Stretch">
                     <Expander.Header>
                         <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                            <TextBlock Text="File transfer history" FontWeight="SemiBold" FontSize="13"
+                            <TextBlock x:Uid="FileTransferHistoryHeader" Text="File transfer history" FontWeight="SemiBold" FontSize="13"
                                        VerticalAlignment="Center"/>
-                            <Button x:Name="ClearFileHistoryButton"
+                            <Button x:Uid="ClearFileHistoryButton" x:Name="ClearFileHistoryButton"
                                     Content="Clear"
                                     FontSize="11"
                                     Padding="8,2"
@@ -377,7 +378,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0"
                                                Text="{Binding TimeText}"
-                                               FontFamily="Consolas" FontSize="12"
+                                               FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"
                                                Opacity="0.6"
                                                VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1"

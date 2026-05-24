@@ -4,6 +4,8 @@
 using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using PigeonPost.Services;
+using Windows.Globalization;
 #if !STORE_BUILD
 using Velopack;
 #endif
@@ -40,6 +42,11 @@ public static class Program
         // creation, and passes control back here immediately during normal startup.
         VelopackApp.Build().Run();
 #endif
+
+        // ── Apply language override (must happen before WinUI starts) ─────────
+        var savedLang = SettingsService.Current.Language;
+        if (!string.IsNullOrEmpty(savedLang))
+            ApplicationLanguages.PrimaryLanguageOverride = savedLang;
 
         // ── WinUI 3 startup (mirrors the SDK-generated main) ─────────────────
         ComWrappersSupport.InitializeComWrappers();

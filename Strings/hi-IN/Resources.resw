@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ── MainWindow ── -->
+  <data name="StopDemoModeButton.ToolTipService.ToolTip" xml:space="preserve"><value>डेमो मोड बंद करें</value></data>
+  <data name="InstallUpdateButton.Content" xml:space="preserve"><value>इंस्टॉल करें और पुनः आरंभ करें</value></data>
+  <data name="InstallUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>अपडेट इंस्टॉल करें और PigeonPost को पुनः आरंभ करें</value></data>
+  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>सुन रहा है</value></data>
+  <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
+  <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>प्राप्त फ़ाइलें</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>क्लिपबोर्ड भेजे</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>क्लिपबोर्ड पढ़े</value></data>
+  <data name="UptimeLabel.Text" xml:space="preserve"><value>अपटाइम</value></data>
+  <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>डाउनलोड खोलें</value></data>
+  <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>वह फ़ोल्डर खोलें जहाँ प्राप्त फ़ाइलें सहेजी जाती हैं</value></data>
+  <data name="ActivityLogButton.ToolTipService.ToolTip" xml:space="preserve"><value>गतिविधि लॉग</value></data>
+  <data name="PeersButton.ToolTipService.ToolTip" xml:space="preserve"><value>पीयर (क्लिपबोर्ड और फ़ाइल साझाकरण)</value></data>
+  <data name="HelpButton.ToolTipService.ToolTip" xml:space="preserve"><value>सहायता / दस्तावेज़ीकरण</value></data>
+  <data name="SettingsButton.ToolTipService.ToolTip" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="HideToTrayButton.Content" xml:space="preserve"><value>ट्रे में छुपाएं</value></data>
+  <data name="HideToTrayButton.ToolTipService.ToolTip" xml:space="preserve"><value>PigeonPost को सिस्टम ट्रे में छोटा करें — यह पृष्ठभूमि में चलता रहता है</value></data>
+  <data name="ClipboardHistoryHeaderText.Text" xml:space="preserve"><value>क्लिपबोर्ड इतिहास</value></data>
+  <data name="ClearClipboardHistoryButton.Content" xml:space="preserve"><value>साफ करें</value></data>
+  <data name="FileTransferHistoryHeaderText.Text" xml:space="preserve"><value>फ़ाइल स्थानांतरण इतिहास</value></data>
+  <data name="ClearFileHistoryButton.Content" xml:space="preserve"><value>साफ करें</value></data>
+
+  <!-- ── SettingsWindow ── -->
+  <data name="SettingsWindow.[Title]" xml:space="preserve"><value>सेटिंग्स — PigeonPost</value></data>
+  <data name="ShowAdvancedSwitch.Header" xml:space="preserve"><value>उन्नत सेटिंग्स दिखाएं</value></data>
+  <data name="GeneralHeaderText.Text" xml:space="preserve"><value>सामान्य</value></data>
+  <data name="AutostartSwitch.Header" xml:space="preserve"><value>Windows के साथ प्रारंभ करें</value></data>
+  <data name="NotifyOnReceiveSwitch.Header" xml:space="preserve"><value>प्राप्ति पर सूचना दिखाएं</value></data>
+  <data name="NotifyOnReceiveDescription.Text" xml:space="preserve"><value>जब भी किसी पीयर से क्लिपबोर्ड आइटम या फ़ाइल प्राप्त होती है, तो Windows टोस्ट सूचना दिखाता है।</value></data>
+  <data name="FilesHeaderText.Text" xml:space="preserve"><value>फ़ाइलें</value></data>
+  <data name="SaveFilesLabel.Text" xml:space="preserve"><value>प्राप्त फ़ाइलें यहाँ सहेजें</value></data>
+  <data name="BrowseButton.Content" xml:space="preserve"><value>ब्राउज़ करें</value></data>
+  <data name="BrowseButton.ToolTipService.ToolTip" xml:space="preserve"><value>डाउनलोड फ़ोल्डर खोजें</value></data>
+  <data name="MaxFileSizeLabel.Text" xml:space="preserve"><value>अधिकतम फ़ाइल आकार (MB, 0 = असीमित)</value></data>
+  <data name="MaxFileSizeDescription.Text" xml:space="preserve"><value>इस सीमा से बड़ी फ़ाइलें HTTP 413 से अस्वीकृत की जाती हैं। किसी भी आकार की फ़ाइल स्वीकार करने के लिए 0 सेट करें।</value></data>
+  <data name="AppearanceHeaderText.Text" xml:space="preserve"><value>रूप-रंग</value></data>
+  <data name="ThemeRadiosHeader.Text" xml:space="preserve"><value>थीम</value></data>
+  <data name="ThemeLightRadio.Content" xml:space="preserve"><value>हल्का</value></data>
+  <data name="ThemeDarkRadio.Content" xml:space="preserve"><value>गहरा</value></data>
+  <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Windows का अनुसरण करें</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>भाषा</value></data>
+  <data name="LanguageDescription.Text" xml:space="preserve"><value>अपनी पसंदीदा भाषा चुनें। परिवर्तन लागू करने के लिए पुनः आरंभ आवश्यक है।</value></data>
+  <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>भाषा परिवर्तन PigeonPost को पुनः आरंभ करने के बाद प्रभावी होगा।</value></data>
+  <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>सुविधाएं</value></data>
+  <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>पीयर मेनू दिखाएं</value></data>
+  <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>कनेक्टेड डिवाइस प्रबंधन के लिए मुख्य विंडो में पीयर बटन दिखाता है।</value></data>
+  <data name="ShowClipboardHistorySwitch.Header" xml:space="preserve"><value>क्लिपबोर्ड इतिहास दिखाएं</value></data>
+  <data name="ShowClipboardHistoryDescription.Text" xml:space="preserve"><value>मुख्य विंडो में प्राप्त क्लिपबोर्ड आइटम का इतिहास प्रदर्शित करता है।</value></data>
+  <data name="ShowFileTransferHistorySwitch.Header" xml:space="preserve"><value>फ़ाइल स्थानांतरण इतिहास दिखाएं</value></data>
+  <data name="ShowFileTransferHistoryDescription.Text" xml:space="preserve"><value>मुख्य विंडो में प्राप्त फ़ाइल स्थानांतरण का इतिहास प्रदर्शित करता है।</value></data>
+  <data name="StatCardsLabel.Text" xml:space="preserve"><value>आँकड़ा कार्ड</value></data>
+  <data name="ShowFilesReceivedCardSwitch.Header" xml:space="preserve"><value>प्राप्त फ़ाइलें कार्ड दिखाएं</value></data>
+  <data name="ShowClipboardSendsCardSwitch.Header" xml:space="preserve"><value>क्लिपबोर्ड भेजे कार्ड दिखाएं</value></data>
+  <data name="ShowClipboardReadsCardSwitch.Header" xml:space="preserve"><value>क्लिपबोर्ड पढ़े कार्ड दिखाएं</value></data>
+  <data name="ShowUptimeCardSwitch.Header" xml:space="preserve"><value>अपटाइम कार्ड दिखाएं</value></data>
+  <data name="StatCardsDescription.Text" xml:space="preserve"><value>मुख्य विंडो से अलग-अलग आँकड़ा कार्ड छुपाता है। सभी चार बंद होने पर संपूर्ण कार्ड पंक्ति हटा दी जाती है।</value></data>
+  <data name="UpdatesHeaderText.Text" xml:space="preserve"><value>अपडेट</value></data>
+  <data name="IncludeBetaSwitch.Header" xml:space="preserve"><value>बीटा रिलीज़ शामिल करें</value></data>
+  <data name="CheckUpdateButton.Content" xml:space="preserve"><value>अपडेट जांचें</value></data>
+  <data name="CheckUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>PigeonPost का नया संस्करण जांचें</value></data>
+  <data name="SecurityHeaderText.Text" xml:space="preserve"><value>सुरक्षा</value></data>
+  <data name="RequireAuthSwitch.Header" xml:space="preserve"><value>बेयरर टोकन प्रमाणीकरण आवश्यक करें</value></data>
+  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>बेयरर टोकन (Authorization हेडर में भेजें)</value></data>
+  <data name="RevealTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>टोकन दिखाएं / छुपाएं</value></data>
+  <data name="CopyTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>क्लिपबोर्ड पर टोकन कॉपी करें</value></data>
+  <data name="RegenerateTokenButton.Content" xml:space="preserve"><value>पुनर्जनित करें</value></data>
+  <data name="RegenerateTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>नया बेयरर टोकन बनाएं</value></data>
+  <data name="IpAllowlistLabel.Text" xml:space="preserve"><value>IP अनुमति सूची (सटीक IP या CIDR रेंज, प्रति पंक्ति एक; खाली = सभी की अनुमति)</value></data>
+  <data name="IpAllowlistDescription.Text" xml:space="preserve"><value>किसी भी स्रोत IP से अनुरोध स्वीकार करने के लिए खाली छोड़ें।</value></data>
+  <data name="TokenRotationLabel.Text" xml:space="preserve"><value>सर्वर टोकन रोटेशन रिमाइंडर (दिन; 0 = अक्षम)</value></data>
+  <data name="TokenRotationDescription.Text" xml:space="preserve"><value>जब सर्वर टोकन इस अंतराल में पुनर्जनित नहीं किया गया हो तो चेतावनी लॉग की जाती है। अक्षम करने के लिए 0 सेट करें।</value></data>
+  <data name="KeepAwakeHeaderText.Text" xml:space="preserve"><value>जागते रहो</value></data>
+  <data name="AllowKeepAwakeSwitch.Header" xml:space="preserve"><value>पीयर को इस PC को जगाए रखने दें</value></data>
+  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>सक्षम होने पर, नीचे सूचीबद्ध पीयर ही स्क्रीनसेवर और डिस्प्ले-ऑफ रोकने के लिए पिंग भेज सकते हैं। 90 सेकंड में कोई पिंग नहीं आने पर सामान्य स्लीप व्यवहार स्वतः बहाल हो जाता है।</value></data>
+  <data name="KeepAwakeSendersLabel.Text" xml:space="preserve"><value>अनुमत प्रेषक (प्रति पंक्ति एक मशीन नाम)</value></data>
+  <data name="KeepAwakeSendersDescription.Text" xml:space="preserve"><value>सभी keep-awake अनुरोधों को ब्लॉक करने के लिए खाली छोड़ें, भले ही ऊपर टॉगल चालू हो।</value></data>
+  <data name="KeepAwakeScheduleLabel.Text" xml:space="preserve"><value>निर्धारित keep-awake विंडो (जैसे Mon-Fri 09:00-18:00, प्रति पंक्ति एक)</value></data>
+  <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>प्रारूप: [दिन] [शुरू]-[अंत]। दिन: Mon Tue Wed Thu Fri Sat Sun या Mon-Fri जैसी रेंज। स्वचालित keep-awake अक्षम करने के लिए खाली छोड़ें।</value></data>
+  <data name="NetworkHeaderText.Text" xml:space="preserve"><value>नेटवर्क</value></data>
+  <data name="ExcludeVirtualAdaptersSwitch.Header" xml:space="preserve"><value>वर्चुअल नेटवर्क एडेप्टर बाहर करें</value></data>
+  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>सक्षम होने पर, Hyper-V, VMware और VirtualBox वर्चुअल स्विच एडेप्टर सुनने के पते चुनते समय और HTTP सर्वर बाइंड करते समय अनदेखा किए जाते हैं।</value></data>
+  <data name="PortLabel.Text" xml:space="preserve"><value>सुनने का पोर्ट (1024 – 65535)</value></data>
+  <data name="PortDescription.Text" xml:space="preserve"><value>डिफ़ॉल्ट: 2560। परिवर्तन प्रभावी होने के लिए लिस्नर को पुनः आरंभ करना होगा (सेव पर स्वतः लागू)।</value></data>
+  <data name="WebhookHeaderText.Text" xml:space="preserve"><value>वेबहुक</value></data>
+  <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>वेबहुक सूचनाएं सक्षम करें</value></data>
+  <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>वेबहुक URL</value></data>
+  <data name="WebhookClipboardPreviewSwitch.Header" xml:space="preserve"><value>पेलोड में क्लिपबोर्ड टेक्स्ट प्रीव्यू शामिल करें</value></data>
+  <data name="WebhookClipboardPreviewDescription.Text" xml:space="preserve"><value>सक्षम होने पर, प्राप्त क्लिपबोर्ड टेक्स्ट के पहले 200 वर्ण वेबहुक JSON पेलोड में शामिल किए जाते हैं।</value></data>
+  <data name="TestWebhookButton.Content" xml:space="preserve"><value>परीक्षण</value></data>
+  <data name="TestWebhookButton.ToolTipService.ToolTip" xml:space="preserve"><value>परीक्षण वेबहुक अनुरोध भेजें</value></data>
+  <data name="CancelButton.Content" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="CancelButton.ToolTipService.ToolTip" xml:space="preserve"><value>परिवर्तन छोड़ें और बंद करें</value></data>
+  <data name="SaveButton.Content" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="SaveButton.ToolTipService.ToolTip" xml:space="preserve"><value>सभी सेटिंग्स सहेजें</value></data>
+
+  <!-- ── ActivityLogWindow ── -->
+  <data name="ActivityLogWindow.[Title]" xml:space="preserve"><value>गतिविधि लॉग — PigeonPost</value></data>
+  <data name="ActivityLogTitle.Text" xml:space="preserve"><value>गतिविधि लॉग</value></data>
+  <data name="ClearLogButton.Content" xml:space="preserve"><value>साफ करें</value></data>
+  <data name="ClearLogButton.ToolTipService.ToolTip" xml:space="preserve"><value>गतिविधि लॉग साफ करें</value></data>
+  <data name="FilterInfo.ToolTipService.ToolTip" xml:space="preserve"><value>सूचनात्मक प्रविष्टियां दिखाएं</value></data>
+  <data name="FilterSuccess.ToolTipService.ToolTip" xml:space="preserve"><value>सफलता प्रविष्टियां दिखाएं</value></data>
+  <data name="FilterWarn.ToolTipService.ToolTip" xml:space="preserve"><value>चेतावनी प्रविष्टियां दिखाएं</value></data>
+  <data name="FilterError.ToolTipService.ToolTip" xml:space="preserve"><value>त्रुटि प्रविष्टियां दिखाएं</value></data>
+  <data name="FilterFile.ToolTipService.ToolTip" xml:space="preserve"><value>फ़ाइल स्थानांतरण प्रविष्टियां दिखाएं</value></data>
+  <data name="FilterClipboard.ToolTipService.ToolTip" xml:space="preserve"><value>क्लिपबोर्ड सिंक प्रविष्टियां दिखाएं</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>संदेश खोजें…</value></data>
+  <data name="ClearSearchButton.ToolTipService.ToolTip" xml:space="preserve"><value>खोज साफ करें</value></data>
+
+  <!-- ── PeersWindow ── -->
+  <data name="PeersWindow.[Title]" xml:space="preserve"><value>पीयर — PigeonPost</value></data>
+  <data name="DiscoveredHeaderText.Text" xml:space="preserve"><value>नेटवर्क पर खोजे गए</value></data>
+  <data name="SavedPeersHeaderText.Text" xml:space="preserve"><value>सहेजे गए पीयर</value></data>
+  <data name="BroadcastButton.Content" xml:space="preserve"><value>सभी को क्लिपबोर्ड भेजें</value></data>
+  <data name="BroadcastButton.ToolTipService.ToolTip" xml:space="preserve"><value>वर्तमान क्लिपबोर्ड हर सहेजे गए पीयर को भेजें</value></data>
+  <data name="GroupFilterCombo.ToolTipService.ToolTip" xml:space="preserve"><value>समूह द्वारा पीयर फ़िल्टर करें — समूह पीयर जोड़ते या संपादित करते समय सेट किए जाते हैं</value></data>
+  <data name="SendToGroupButton.Content" xml:space="preserve"><value>समूह को भेजें</value></data>
+  <data name="SendToGroupButton.ToolTipService.ToolTip" xml:space="preserve"><value>चयनित समूह के सभी पीयर को वर्तमान क्लिपबोर्ड भेजें</value></data>
+  <data name="FormHeaderText.Text" xml:space="preserve"><value>पीयर जोड़ें</value></data>
+  <data name="AddNameBox.PlaceholderText" xml:space="preserve"><value>प्रदर्शन नाम (वैकल्पिक)</value></data>
+  <data name="AddHostBox.PlaceholderText" xml:space="preserve"><value>होस्ट / IP पता</value></data>
+  <data name="AddTokenBox.PlaceholderText" xml:space="preserve"><value>बेयरर टोकन (वैकल्पिक)</value></data>
+  <data name="GroupBox.PlaceholderText" xml:space="preserve"><value>समूह (वैकल्पिक)</value></data>
+  <data name="AddPeerButton.Content" xml:space="preserve"><value>जोड़ें</value></data>
+  <data name="AddPeerButton.ToolTipService.ToolTip" xml:space="preserve"><value>इस पीयर को अपनी सूची में जोड़ें</value></data>
+  <data name="SaveEditButton.Content" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="SaveEditButton.ToolTipService.ToolTip" xml:space="preserve"><value>इस पीयर में परिवर्तन सहेजें</value></data>
+  <data name="CancelEditButton.Content" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="CancelEditButton.ToolTipService.ToolTip" xml:space="preserve"><value>संपादन रद्द करें</value></data>
+
+  <!-- ── DemoSenderWindow ── -->
+  <data name="DemoScriptSenderTitle.Text" xml:space="preserve"><value>डेमो स्क्रिप्ट प्रेषक</value></data>
+  <data name="LoadFileButton.ToolTipService.ToolTip" xml:space="preserve"><value>.txt स्क्रिप्ट फ़ाइल लोड करें (प्रति पंक्ति एक भेजना)</value></data>
+  <data name="LoadFileButtonLabel.Text" xml:space="preserve"><value>स्क्रिप्ट लोड करें…</value></data>
+  <data name="ContextPrevLabel.Text" xml:space="preserve"><value>पिछला</value></data>
+  <data name="ContextCurrentLabel.Text" xml:space="preserve"><value>अभी</value></data>
+  <data name="ContextCurrentText.Text" xml:space="preserve"><value>(कोई स्क्रिप्ट नहीं)</value></data>
+  <data name="ContextNextLabel.Text" xml:space="preserve"><value>अगला</value></data>
+  <data name="PositionLabel.Text" xml:space="preserve"><value>कोई स्क्रिप्ट लोड नहीं</value></data>
+  <data name="PrevButton.ToolTipService.ToolTip" xml:space="preserve"><value>पिछली पंक्ति (Ctrl+Shift+Left भी)</value></data>
+  <data name="PrevButtonLabel.Text" xml:space="preserve"><value>पिछला</value></data>
+  <data name="ResendButton.ToolTipService.ToolTip" xml:space="preserve"><value>वर्तमान पंक्ति पुनः भेजें (Ctrl+Shift+R)</value></data>
+  <data name="ResendButtonLabel.Text" xml:space="preserve"><value>पुनः भेजें</value></data>
+  <data name="NextButton.ToolTipService.ToolTip" xml:space="preserve"><value>अगली पंक्ति (Ctrl+Shift+Right)</value></data>
+  <data name="NextButtonLabel.Text" xml:space="preserve"><value>अगला</value></data>
+
+  <!-- ── DemoReceiverWindow ── -->
+  <data name="DemoHeaderLabel.Text" xml:space="preserve"><value>डेमो — वर्तमान क्लिप</value></data>
+  <data name="CurrentLineText.Text" xml:space="preserve"><value>(प्रतीक्षा में…)</value></data>
+  <data name="PreviewLabel.Text" xml:space="preserve"><value>अगला →</value></data>
+  <data name="PreviewLineText.Text" xml:space="preserve"><value>(स्क्रिप्ट समाप्त)</value></data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>पिछली पंक्ति (Ctrl+Shift+←)</value></data>
+  <data name="BackButtonLabel.Text" xml:space="preserve"><value>वापस</value></data>
+
+  <!-- ── Code-behind strings ── -->
+  <data name="StatusRunning" xml:space="preserve"><value>चल रहा है</value></data>
+  <data name="StatusPaused" xml:space="preserve"><value>रुका हुआ</value></data>
+  <data name="PauseButton" xml:space="preserve"><value>रोकें</value></data>
+  <data name="ResumeButton" xml:space="preserve"><value>जारी रखें</value></data>
+  <data name="DownloadsLineFormat" xml:space="preserve"><value>फ़ाइलें यहाँ सहेजी गईं:  {0}</value></data>
+</root>

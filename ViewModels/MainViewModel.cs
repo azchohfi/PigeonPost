@@ -56,15 +56,15 @@ public partial class MainViewModel : ObservableObject
     // Field-based [ObservableProperty] is fully functional for this unpackaged desktop app.
 #pragma warning disable MVVMTK0045
     /// <summary>Static caption shown below the listening address. Refreshed when the downloads folder changes.</summary>
-    [ObservableProperty] private string _downloadsLine = $"Files saved to:  {SettingsService.Current.DownloadsFolder}";
+    [ObservableProperty] private string _downloadsLine = string.Format(LocalizationService.Get("DownloadsLineFormat"), SettingsService.Current.DownloadsFolder);
 
-    [ObservableProperty] private string _statusText   = "Running";
+    [ObservableProperty] private string _statusText   = LocalizationService.Get("StatusRunning");
     [ObservableProperty] private Brush  _statusBrush  = new SolidColorBrush(MUC.SeaGreen);
 
     /// <summary>Colour forwarded to <c>MainWindow</c> so it can redraw the tray icon.</summary>
     [ObservableProperty] private Color  _trayIconColor = MUC.SeaGreen;
 
-    [ObservableProperty] private string _pauseButtonText = "Pause";
+    [ObservableProperty] private string _pauseButtonText = LocalizationService.Get("PauseButton");
     [ObservableProperty] private bool   _isPaused;
 
     [ObservableProperty] private int    _filesReceived;
@@ -316,14 +316,14 @@ public partial class MainViewModel : ObservableObject
 
         if (_state.Paused)
         {
-            StatusText      = "Paused";
-            PauseButtonText = "Resume";
+            StatusText      = LocalizationService.Get("StatusPaused");
+            PauseButtonText = LocalizationService.Get("ResumeButton");
             _state.Emit(LogLevel.Warn, "Server paused — incoming requests will be rejected");
         }
         else
         {
-            StatusText      = "Running";
-            PauseButtonText = "Pause";
+            StatusText      = LocalizationService.Get("StatusRunning");
+            PauseButtonText = LocalizationService.Get("PauseButton");
             _state.Emit(LogLevel.Success, "Server resumed");
         }
 

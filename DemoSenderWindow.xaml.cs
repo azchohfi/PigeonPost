@@ -26,6 +26,7 @@ public sealed partial class DemoSenderWindow : Window
     public DemoSenderWindow(PeerEntry peer)
     {
         InitializeComponent();
+        Services.LocalizationService.ApplyFlowDirection(RootGrid);
 
         Title = "Demo Script — PigeonPost";
         PeerNameLabel.Text = $"→ {peer.Name}";

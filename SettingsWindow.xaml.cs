@@ -57,12 +57,13 @@ public sealed partial class SettingsWindow : Window
         _originalTheme  = SettingsService.Current.Theme;
 
         InitializeComponent();
+        Services.LocalizationService.ApplyFlowDirection(RootGrid);
 
         try
         {
             var scale = GetScaleFactor();
             AppWindow?.Resize(new Windows.Graphics.SizeInt32(
-                (int)(520 * scale), (int)(580 * scale)));
+                (int)(560 * scale), (int)(580 * scale)));
         }
         catch { /* AppWindow unavailable in some test hosts */ }
 
@@ -105,6 +106,8 @@ public sealed partial class SettingsWindow : Window
         ThemeRadios.SelectionChanged -= ThemeRadios_SelectionChanged;
         SelectThemeRadio(SettingsService.Current.Theme);
         ThemeRadios.SelectionChanged += ThemeRadios_SelectionChanged;
+
+        PopulateLanguageCombo();
 
         // Revert theme if the window is closed without saving.
         if (AppWindow != null)
@@ -189,6 +192,7 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Current.ShowClipboardSendsCard     = ShowClipboardSendsCardSwitch.IsOn;
         SettingsService.Current.ShowClipboardReadsCard     = ShowClipboardReadsCardSwitch.IsOn;
         SettingsService.Current.ShowUptimeCard             = ShowUptimeCardSwitch.IsOn;
+        SettingsService.Current.Language                   = (LanguageCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? string.Empty;
         // AuthTokenRotatedAt is written directly in RegenerateTokenButton_Click; persist it here too.
 #if !STORE_BUILD
         SettingsService.Current.IncludeBetaUpdates = IncludeBetaSwitch.IsOn;
@@ -518,4 +522,42 @@ public sealed partial class SettingsWindow : Window
         }
         return result;
     }
+
+    // ── Language ──────────────────────────────────────────────────────────────
+
+    private void PopulateLanguageCombo()
+    {
+        var items = new[]
+        {
+            new ComboBoxItem { Content = "Follow Windows (automatic)",  Tag = "" },
+            new ComboBoxItem { Content = "English (United States)",     Tag = "en-US" },
+            new ComboBoxItem { Content = "Deutsch (Deutschland)",       Tag = "de-DE" },
+            new ComboBoxItem { Content = "Français (France)",           Tag = "fr-FR" },
+            new ComboBoxItem { Content = "Español (España)",            Tag = "es-ES" },
+            new ComboBoxItem { Content = "Italiano (Italia)",           Tag = "it-IT" },
+            new ComboBoxItem { Content = "हिन्दी (भारत)",              Tag = "hi-IN" },
+            new ComboBoxItem { Content = "简体中文（中国）",              Tag = "zh-CN" },
+        };
+        foreach (var item in items)
+            LanguageCombo.Items.Add(item);
+
+        var saved = SettingsService.Current.Language;
+        LanguageCombo.SelectionChanged -= LanguageCombo_SelectionChanged;
+        LanguageCombo.SelectedItem = items.FirstOrDefault(i => (string)i.Tag! == saved) ?? items[0];
+        LanguageCombo.SelectionChanged += LanguageCombo_SelectionChanged;
+    }
+
+    private void LanguageCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        LanguageRestartInfoBar.IsOpen = true;
+    }
+#if !STORE_BUILD
+    private void RestartApp_Click(object sender, RoutedEventArgs e)
+    {
+        // Save immediately so the new language override is applied on restart.
+        SettingsService.Current.Language = (LanguageCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? string.Empty;
+        SettingsService.Save();
+        Microsoft.Windows.AppLifecycle.AppInstance.Restart(string.Empty);
+    }
+#endif
 }

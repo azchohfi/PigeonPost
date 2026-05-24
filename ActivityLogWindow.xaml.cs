@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using PigeonPost.Models;
+using PigeonPost.Services;
 using PigeonPost.ViewModels;
 
 namespace PigeonPost;
@@ -38,6 +39,7 @@ public sealed partial class ActivityLogWindow : Window
     {
         ViewModel = viewModel;
         InitializeComponent();
+        LocalizationService.ApplyFlowDirection(RootGrid);
 
         try
         {
