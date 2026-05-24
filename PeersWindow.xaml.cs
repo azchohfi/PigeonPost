@@ -30,6 +30,7 @@ public sealed partial class PeersWindow : Window
         ViewModel = new PeersViewModel(state, mdns, sender, DispatcherQueue);
         InitializeComponent();
         LocalizationService.ApplyFlowDirection(RootGrid);
+        LocalizationService.ApplyLanguage(RootGrid);
         Title = "Peers — PigeonPost";
 
         // Auto-expand "Saved peers" when peers exist, once the visual tree is ready.

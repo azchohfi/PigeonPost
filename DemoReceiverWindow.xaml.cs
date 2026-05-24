@@ -25,6 +25,7 @@ public sealed partial class DemoReceiverWindow : Window
     {
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        Services.LocalizationService.ApplyLanguage(RootGrid);
 
         _senderAddress = senderAddress;
         Title = "Demo — PigeonPost";

@@ -2,12 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
-using System.IO;
 using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using PigeonPost.Services;
-using Windows.Globalization;
 #if !STORE_BUILD
 using Velopack;
 #endif
@@ -48,27 +46,6 @@ public static class Program
         // ── WinUI 3 startup (mirrors the SDK-generated main) ─────────────────
         // InitializeComWrappers MUST come before any WinRT API call.
         ComWrappersSupport.InitializeComWrappers();
-
-        // ── Apply language override (after COM init; PrimaryLanguageOverride is WinRT) ──
-        // PrimaryLanguageOverride persists for packaged (Store) builds and sets
-        // ApplicationLanguages.Languages[0] for unpackaged builds.
-        // The MRM language qualifier is set later in App.OnLaunched() — after the XAML
-        // framework has initialised its own resources — to avoid a fail-fast crash.
-        var savedLang = SettingsService.Current.Language;
-        if (!string.IsNullOrEmpty(savedLang))
-        {
-            try { ApplicationLanguages.PrimaryLanguageOverride = savedLang; }
-            catch (Exception ex)
-            {
-                try
-                {
-                    File.AppendAllText(
-                        Path.Combine(Path.GetTempPath(), "pigeonpost-crash.txt"),
-                        $"[{DateTime.UtcNow:u}] WARNING: PrimaryLanguageOverride('{savedLang}') failed: {ex.Message}{Environment.NewLine}");
-                }
-                catch { }
-            }
-        }
 
         Application.Start(p =>
         {

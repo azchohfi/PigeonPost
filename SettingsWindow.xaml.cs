@@ -58,6 +58,7 @@ public sealed partial class SettingsWindow : Window
 
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        Services.LocalizationService.ApplyLanguage(RootGrid);
 
         try
         {

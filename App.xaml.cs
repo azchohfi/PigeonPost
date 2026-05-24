@@ -14,7 +14,6 @@ using Microsoft.Windows.AppLifecycle;
 using PigeonPost.Models;
 using PigeonPost.Services;
 using PigeonPost.ViewModels;
-using Windows.ApplicationModel.Resources.Core;
 
 namespace PigeonPost;
 
@@ -99,19 +98,6 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        // Apply the MRM language qualifier AFTER the XAML framework has initialised its own
-        // resources (which happens during Application.Start() → App() constructor), but
-        // BEFORE our app windows are created.  This ensures x:Uid lookups in MainWindow,
-        // SettingsWindow, etc. resolve strings from the user-selected locale.
-        // Calling SetGlobalQualifierValue before Application.Start() causes a fail-fast crash
-        // because the classic WinRT resource context is not yet initialised at that point.
-        var savedLang = SettingsService.Current.Language;
-        if (!string.IsNullOrEmpty(savedLang))
-        {
-            try { ResourceContext.SetGlobalQualifierValue("Language", savedLang); }
-            catch { /* continue in system language if the call fails */ }
-        }
-
 #if !STORE_BUILD
         // Keep the registry path current if the EXE was moved or updated.
         AutostartService.RefreshPathIfEnabled();

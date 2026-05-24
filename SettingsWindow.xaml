@@ -1,487 +1,243 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026 Holger Imbery. All rights reserved. -->
 <!-- Licensed under the MIT License. See LICENSE in the project root for license information. -->
-<Window
-    x:Class="PigeonPost.SettingsWindow"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Settings — PigeonPost">
-
+<Window x:Class="PigeonPost.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Settings — PigeonPost">
     <Window.SystemBackdrop>
-        <MicaBackdrop Kind="BaseAlt"/>
+        <MicaBackdrop Kind="BaseAlt" />
     </Window.SystemBackdrop>
-
     <Grid x:Name="RootGrid" Padding="24" RowSpacing="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-
         <!-- ── Scrollable settings content ── -->
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="6" Padding="0,4,0,4">
-
                 <!-- ── Advanced settings toggle ─────────────────────────── -->
-                <Border BorderThickness="0,0,0,1"
-                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                        Padding="0,0,0,10" Margin="0,0,0,2">
-                    <ToggleSwitch x:Uid="ShowAdvancedSwitch" x:Name="ShowAdvancedSwitch"
-                                  Header="Show advanced settings"
-                                  OffContent="" OnContent=""
-                                  MinWidth="0"
-                                  Toggled="ShowAdvancedSwitch_Toggled"/>
+                <Border BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" Padding="0,0,0,10" Margin="0,0,0,2">
+                    <ToggleSwitch x:Uid="ShowAdvancedSwitch" x:Name="ShowAdvancedSwitch" Header="Show advanced settings" OffContent="" OnContent="" MinWidth="0" Toggled="ShowAdvancedSwitch_Toggled" />
                 </Border>
-
                 <!-- ── General ──────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
+                <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="GeneralHeaderText" Text="General" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="GeneralHeaderText" Text="General" FontWeight="SemiBold" FontSize="13" x:Name="GeneralHeaderText" />
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="AutostartSwitch" x:Name="AutostartSwitch"
-                                      Header="Start with Windows"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <ToggleSwitch x:Uid="NotifyOnReceiveSwitch" x:Name="NotifyOnReceiveSwitch"
-                                      Header="Show notification on receive"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="NotifyOnReceiveDescription"
-                                   Text="Shows a Windows toast notification whenever a clipboard item or file is received from a peer."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <ToggleSwitch x:Uid="AutostartSwitch" x:Name="AutostartSwitch" Header="Start with Windows" OffContent="" OnContent="" MinWidth="0" />
+                        <ToggleSwitch x:Uid="NotifyOnReceiveSwitch" x:Name="NotifyOnReceiveSwitch" Header="Show notification on receive" OffContent="" OnContent="" MinWidth="0" />
+                        <TextBlock x:Uid="NotifyOnReceiveDescription" Text="Shows a Windows toast notification whenever a clipboard item or file is received from a peer." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="NotifyOnReceiveDescription" />
                     </StackPanel>
                 </Expander>
-
                 <!-- ── Files ────────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
+                <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="FilesHeaderText" Text="Files" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="FilesHeaderText" Text="Files" FontWeight="SemiBold" FontSize="13" x:Name="FilesHeaderText" />
                     </Expander.Header>
                     <StackPanel Spacing="6" Padding="4,8,4,8">
-                        <TextBlock x:Uid="SaveFilesLabel" Text="Save received files to" Opacity="0.7" FontSize="12"/>
+                        <TextBlock x:Uid="SaveFilesLabel" Text="Save received files to" Opacity="0.7" FontSize="12" x:Name="SaveFilesLabel" />
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="DownloadsFolderBox" Grid.Column="0"
-                                     IsReadOnly="True" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"/>
-                            <Button x:Uid="BrowseButton" x:Name="BrowseButton" Grid.Column="1"
-                                    Content="Browse" VerticalAlignment="Bottom"
-                                    Click="BrowseButton_Click"
-                                     ToolTipService.ToolTip="Browse for a downloads folder"/>
+                            <TextBox x:Name="DownloadsFolderBox" Grid.Column="0" IsReadOnly="True" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" />
+                            <Button x:Uid="BrowseButton" x:Name="BrowseButton" Grid.Column="1" Content="Browse" VerticalAlignment="Bottom" Click="BrowseButton_Click" ToolTipService.ToolTip="Browse for a downloads folder" />
                         </Grid>
                         <StackPanel Spacing="6" Margin="0,8,0,0">
-                            <TextBlock x:Uid="MaxFileSizeLabel" Text="Maximum file size (MB, 0 = unlimited)" Opacity="0.7" FontSize="12"/>
-                            <NumberBox x:Name="MaxFileSizeBox"
-                                       Width="120" HorizontalAlignment="Left"
-                                       Minimum="0" Maximum="10240"
-                                       SmallChange="1" LargeChange="100"
-                                       SpinButtonPlacementMode="Compact"
-                                       ValidationMode="InvalidInputOverwritten"/>
-                            <TextBlock x:Uid="MaxFileSizeDescription"
-                                       Text="Files larger than this limit are rejected with HTTP 413. Set to 0 to accept files of any size."
-                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                            <TextBlock x:Uid="MaxFileSizeLabel" Text="Maximum file size (MB, 0 = unlimited)" Opacity="0.7" FontSize="12" x:Name="MaxFileSizeLabel" />
+                            <NumberBox x:Name="MaxFileSizeBox" Width="120" HorizontalAlignment="Left" Minimum="0" Maximum="10240" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Compact" ValidationMode="InvalidInputOverwritten" />
+                            <TextBlock x:Uid="MaxFileSizeDescription" Text="Files larger than this limit are rejected with HTTP 413. Set to 0 to accept files of any size." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="MaxFileSizeDescription" />
                         </StackPanel>
                     </StackPanel>
                 </Expander>
-
                 <!-- ── Appearance ────────────────────────────────────── -->
                 <!--
                     Three theme options; selecting one applies the change immediately so the
                     user gets a live preview — Cancel reverts the theme to what it was before
                     the window was opened.
                 -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
+                <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="AppearanceHeaderText" Text="Appearance" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="AppearanceHeaderText" Text="Appearance" FontWeight="SemiBold" FontSize="13" x:Name="AppearanceHeaderText" />
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
-                        <RadioButtons x:Name="ThemeRadios"
-                                      SelectionChanged="ThemeRadios_SelectionChanged">
+                        <RadioButtons x:Name="ThemeRadios" SelectionChanged="ThemeRadios_SelectionChanged">
                             <RadioButtons.Header>
-                                <TextBlock x:Uid="ThemeRadiosHeader" Text="Theme" FontSize="12"
-                                           Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+                                <TextBlock x:Uid="ThemeRadiosHeader" Text="Theme" FontSize="12" Foreground="{ThemeResource TextFillColorPrimaryBrush}" x:Name="ThemeRadiosHeader" />
                             </RadioButtons.Header>
-                            <RadioButton x:Uid="ThemeLightRadio"  Content="Light"           Tag="Light"/>
-                            <RadioButton x:Uid="ThemeDarkRadio"   Content="Dark"            Tag="Dark"/>
-                            <RadioButton x:Uid="ThemeSystemRadio" Content="Follow Windows"  Tag="System"/>
+                            <RadioButton x:Uid="ThemeLightRadio" Content="Light" Tag="Light" x:Name="ThemeLightRadio" />
+                            <RadioButton x:Uid="ThemeDarkRadio" Content="Dark" Tag="Dark" x:Name="ThemeDarkRadio" />
+                            <RadioButton x:Uid="ThemeSystemRadio" Content="Follow Windows" Tag="System" x:Name="ThemeSystemRadio" />
                         </RadioButtons>
-
                         <!-- ── Language ── -->
-                        <TextBlock x:Uid="LanguageLabel" Text="Language" FontSize="12"
-                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
-                        <ComboBox x:Name="LanguageCombo"
-                                  MinWidth="220"
-                                  HorizontalAlignment="Left"
-                                  SelectionChanged="LanguageCombo_SelectionChanged"
-                                  ToolTipService.ToolTip="Choose the display language. Takes effect after restart."/>
-                        <TextBlock x:Uid="LanguageDescription"
-                                   Text="The language change takes effect after you restart PigeonPost."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <TextBlock x:Uid="LanguageLabel" Text="Language" FontSize="12" Foreground="{ThemeResource TextFillColorPrimaryBrush}" x:Name="LanguageLabel" />
+                        <ComboBox x:Name="LanguageCombo" MinWidth="220" HorizontalAlignment="Left" SelectionChanged="LanguageCombo_SelectionChanged" ToolTipService.ToolTip="Choose the display language. Takes effect after restart." />
+                        <TextBlock x:Uid="LanguageDescription" Text="The language change takes effect after you restart PigeonPost." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="LanguageDescription" />
                     </StackPanel>
                 </Expander>
-
                 <!-- ── Features ─────────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
+                <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="FeaturesHeaderText" Text="Features" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="FeaturesHeaderText" Text="Features" FontWeight="SemiBold" FontSize="13" x:Name="FeaturesHeaderText" />
                     </Expander.Header>
                     <StackPanel Spacing="12" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="ShowPeersMenuSwitch" x:Name="ShowPeersMenuSwitch"
-                                      Header="Show Peers menu"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="ShowPeersMenuDescription"
-                                   Text="Shows the Peers button in the main window for managing connected devices (clipboard and file sharing)."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <ToggleSwitch x:Uid="ShowClipboardHistorySwitch" x:Name="ShowClipboardHistorySwitch"
-                                      Header="Show Clipboard history"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="ShowClipboardHistoryDescription"
-                                   Text="Displays a history of received clipboard items in the main window."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <ToggleSwitch x:Uid="ShowFileTransferHistorySwitch" x:Name="ShowFileTransferHistorySwitch"
-                                      Header="Show File transfer history"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="ShowFileTransferHistoryDescription"
-                                   Text="Displays a history of received file transfers in the main window."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-
+                        <ToggleSwitch x:Uid="ShowPeersMenuSwitch" x:Name="ShowPeersMenuSwitch" Header="Show Peers menu" OffContent="" OnContent="" MinWidth="0" />
+                        <TextBlock x:Uid="ShowPeersMenuDescription" Text="Shows the Peers button in the main window for managing connected devices (clipboard and file sharing)." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="ShowPeersMenuDescription" />
+                        <ToggleSwitch x:Uid="ShowClipboardHistorySwitch" x:Name="ShowClipboardHistorySwitch" Header="Show Clipboard history" OffContent="" OnContent="" MinWidth="0" />
+                        <TextBlock x:Uid="ShowClipboardHistoryDescription" Text="Displays a history of received clipboard items in the main window." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="ShowClipboardHistoryDescription" />
+                        <ToggleSwitch x:Uid="ShowFileTransferHistorySwitch" x:Name="ShowFileTransferHistorySwitch" Header="Show File transfer history" OffContent="" OnContent="" MinWidth="0" />
+                        <TextBlock x:Uid="ShowFileTransferHistoryDescription" Text="Displays a history of received file transfers in the main window." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="ShowFileTransferHistoryDescription" />
                         <!-- ── Stat cards ── -->
-                        <TextBlock x:Uid="StatCardsLabel" Text="Stat cards" FontSize="12" FontWeight="SemiBold"
-                                   Margin="0,8,0,0"/>
-                        <ToggleSwitch x:Uid="ShowFilesReceivedCardSwitch" x:Name="ShowFilesReceivedCardSwitch"
-                                      Header="Show Files received card"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <ToggleSwitch x:Uid="ShowClipboardSendsCardSwitch" x:Name="ShowClipboardSendsCardSwitch"
-                                      Header="Show Clipboard sends card"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <ToggleSwitch x:Uid="ShowClipboardReadsCardSwitch" x:Name="ShowClipboardReadsCardSwitch"
-                                      Header="Show Clipboard reads card"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <ToggleSwitch x:Uid="ShowUptimeCardSwitch" x:Name="ShowUptimeCardSwitch"
-                                      Header="Show Uptime card"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="StatCardsDescription"
-                                   Text="Hides individual stat cards from the main window. The entire cards row is removed when all four are off."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                        <TextBlock x:Uid="StatCardsLabel" Text="Stat cards" FontSize="12" FontWeight="SemiBold" Margin="0,8,0,0" x:Name="StatCardsLabel" />
+                        <ToggleSwitch x:Uid="ShowFilesReceivedCardSwitch" x:Name="ShowFilesReceivedCardSwitch" Header="Show Files received card" OffContent="" OnContent="" MinWidth="0" />
+                        <ToggleSwitch x:Uid="ShowClipboardSendsCardSwitch" x:Name="ShowClipboardSendsCardSwitch" Header="Show Clipboard sends card" OffContent="" OnContent="" MinWidth="0" />
+                        <ToggleSwitch x:Uid="ShowClipboardReadsCardSwitch" x:Name="ShowClipboardReadsCardSwitch" Header="Show Clipboard reads card" OffContent="" OnContent="" MinWidth="0" />
+                        <ToggleSwitch x:Uid="ShowUptimeCardSwitch" x:Name="ShowUptimeCardSwitch" Header="Show Uptime card" OffContent="" OnContent="" MinWidth="0" />
+                        <TextBlock x:Uid="StatCardsDescription" Text="Hides individual stat cards from the main window. The entire cards row is removed when all four are off." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="StatCardsDescription" />
                     </StackPanel>
                 </Expander>
-
                 <!-- ── Updates ──────────────────────────────────────────── -->
                 <!--
                     UpdatesSection is hidden at runtime in the Store/MSIX build
                     (SettingsWindow.xaml.cs constructor, #if STORE_BUILD guard).
                     Updates are managed by the Microsoft Store in that channel.
                 -->
-                <Expander x:Name="UpdatesSection"
-                          IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
+                <Expander x:Name="UpdatesSection" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
-                        <TextBlock x:Uid="UpdatesHeaderText" Text="Updates" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Uid="UpdatesHeaderText" Text="Updates" FontWeight="SemiBold" FontSize="13" x:Name="UpdatesHeaderText" />
                     </Expander.Header>
                     <StackPanel Spacing="16" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="IncludeBetaSwitch" x:Name="IncludeBetaSwitch"
-                                      Header="Include beta releases"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
+                        <ToggleSwitch x:Uid="IncludeBetaSwitch" x:Name="IncludeBetaSwitch" Header="Include beta releases" OffContent="" OnContent="" MinWidth="0" />
                         <StackPanel Spacing="8">
-                            <Button x:Uid="CheckUpdateButton" x:Name="CheckUpdateButton"
-                                    Content="Check for Updates"
-                                    Click="CheckUpdateButton_Click"
-                            ToolTipService.ToolTip="Check for a newer version of PigeonPost"/>
-                            <TextBlock x:Name="UpdateStatusText"
-                                       FontSize="12" Opacity="0.8"
-                                       TextWrapping="Wrap"
-                                       Visibility="Collapsed"/>
+                            <Button x:Uid="CheckUpdateButton" x:Name="CheckUpdateButton" Content="Check for Updates" Click="CheckUpdateButton_Click" ToolTipService.ToolTip="Check for a newer version of PigeonPost" />
+                            <TextBlock x:Name="UpdateStatusText" FontSize="12" Opacity="0.8" TextWrapping="Wrap" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                 </Expander>
-
                 <!-- ── Advanced settings panel (collapsed by default) ─────── -->
                 <StackPanel x:Name="AdvancedSettingsPanel" Spacing="6" Visibility="Collapsed">
-
-                <!-- ── Security ──────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
-                    <Expander.Header>
-                        <TextBlock x:Uid="SecurityHeaderText" Text="Security" FontWeight="SemiBold" FontSize="13"/>
-                    </Expander.Header>
-                    <StackPanel Spacing="16" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="RequireAuthSwitch" x:Name="RequireAuthSwitch"
-                                      Header="Require bearer token authentication"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <StackPanel Spacing="6">
-                            <TextBlock x:Uid="BearerTokenLabel"
-                                       Text="Bearer token (send in Authorization header)"
-                                       Opacity="0.7" FontSize="12"/>
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <PasswordBox x:Name="AuthTokenBox" Grid.Column="0"
-                                             IsEnabled="False"
-                                             PasswordRevealMode="Hidden"
-                                             FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"/>
-                                <ToggleButton x:Name="RevealTokenButton" Grid.Column="1"
-                                              ToolTipService.ToolTip="Show / hide token"
-                                              VerticalAlignment="Bottom"
-                                              Checked="RevealTokenButton_Checked"
-                                              Unchecked="RevealTokenButton_Unchecked">
-                                    <FontIcon x:Name="RevealTokenIcon" Glyph="&#xE7B3;" FontSize="14"/>
-                                </ToggleButton>
-                                <Button x:Name="CopyTokenButton" Grid.Column="2"
-                                        ToolTipService.ToolTip="Copy token to clipboard"
-                                        VerticalAlignment="Bottom"
-                                        Click="CopyTokenButton_Click">
-                                    <FontIcon Glyph="&#xE8C8;" FontSize="14"/>
-                                </Button>
-                                <Button x:Uid="RegenerateTokenButton" x:Name="RegenerateTokenButton" Grid.Column="3"
-                                        Content="Regenerate" VerticalAlignment="Bottom"
-                                        Click="RegenerateTokenButton_Click"
-                                         ToolTipService.ToolTip="Generate a new bearer token"/>
-                            </Grid>
-                            <!-- Token rotation status -->
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon x:Name="TokenOverdueIcon"
-                                          Glyph="&#xE7BA;"
-                                          FontSize="13"
-                                          Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                          ToolTipService.ToolTip="Token rotation overdue — click Regenerate"
-                                          Visibility="Collapsed"/>
-                                <TextBlock x:Name="TokenRotatedAtText"
-                                           FontSize="11" Opacity="0.7" VerticalAlignment="Center"/>
+                    <!-- ── Security ──────────────────────────────────────── -->
+                    <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <TextBlock x:Uid="SecurityHeaderText" Text="Security" FontWeight="SemiBold" FontSize="13" x:Name="SecurityHeaderText" />
+                        </Expander.Header>
+                        <StackPanel Spacing="16" Padding="4,8,4,8">
+                            <ToggleSwitch x:Uid="RequireAuthSwitch" x:Name="RequireAuthSwitch" Header="Require bearer token authentication" OffContent="" OnContent="" MinWidth="0" />
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="BearerTokenLabel" Text="Bearer token (send in Authorization header)" Opacity="0.7" FontSize="12" x:Name="BearerTokenLabel" />
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <PasswordBox x:Name="AuthTokenBox" Grid.Column="0" IsEnabled="False" PasswordRevealMode="Hidden" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight" />
+                                    <ToggleButton x:Name="RevealTokenButton" Grid.Column="1" ToolTipService.ToolTip="Show / hide token" VerticalAlignment="Bottom" Checked="RevealTokenButton_Checked" Unchecked="RevealTokenButton_Unchecked">
+                                        <FontIcon x:Name="RevealTokenIcon" Glyph="" FontSize="14" />
+                                    </ToggleButton>
+                                    <Button x:Name="CopyTokenButton" Grid.Column="2" ToolTipService.ToolTip="Copy token to clipboard" VerticalAlignment="Bottom" Click="CopyTokenButton_Click">
+                                        <FontIcon Glyph="" FontSize="14" />
+                                    </Button>
+                                    <Button x:Uid="RegenerateTokenButton" x:Name="RegenerateTokenButton" Grid.Column="3" Content="Regenerate" VerticalAlignment="Bottom" Click="RegenerateTokenButton_Click" ToolTipService.ToolTip="Generate a new bearer token" />
+                                </Grid>
+                                <!-- Token rotation status -->
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon x:Name="TokenOverdueIcon" Glyph="" FontSize="13" Foreground="{ThemeResource SystemFillColorCautionBrush}" ToolTipService.ToolTip="Token rotation overdue — click Regenerate" Visibility="Collapsed" />
+                                    <TextBlock x:Name="TokenRotatedAtText" FontSize="11" Opacity="0.7" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                            <!-- IP allowlist -->
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="IpAllowlistLabel" Text="IP allowlist (exact IPs or CIDR ranges, one per line; empty = allow all)" Opacity="0.7" FontSize="12" x:Name="IpAllowlistLabel" />
+                                <TextBox x:Name="IpAllowlistBox" AcceptsReturn="True" Height="80" ScrollViewer.VerticalScrollBarVisibility="Auto" PlaceholderText="192.168.1.0/24&#xA;10.0.0.42" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" />
+                                <TextBlock x:Uid="IpAllowlistDescription" Text="Leave empty to accept requests from any source IP." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="IpAllowlistDescription" />
+                            </StackPanel>
+                            <!-- Token rotation reminder interval -->
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="TokenRotationLabel" Text="Server token rotation reminder (days; 0 = disabled)" Opacity="0.7" FontSize="12" x:Name="TokenRotationLabel" />
+                                <NumberBox x:Name="TokenRotationIntervalBox" Minimum="0" Maximum="365" SmallChange="1" LargeChange="30" SpinButtonPlacementMode="Compact" ValidationMode="InvalidInputOverwritten" Width="120" HorizontalAlignment="Left" />
+                                <TextBlock x:Uid="TokenRotationDescription" Text="A warning is logged when the server token has not been regenerated within this interval. Set 0 to disable." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="TokenRotationDescription" />
                             </StackPanel>
                         </StackPanel>
-
-                        <!-- IP allowlist -->
-                        <StackPanel Spacing="6">
-                            <TextBlock x:Uid="IpAllowlistLabel"
-                                       Text="IP allowlist (exact IPs or CIDR ranges, one per line; empty = allow all)"
-                                       Opacity="0.7" FontSize="12"/>
-                            <TextBox x:Name="IpAllowlistBox"
-                                     AcceptsReturn="True"
-                                     Height="80"
-                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                     PlaceholderText="192.168.1.0/24&#x0a;10.0.0.42"
-                                     FontFamily="Consolas"
-                                     FontSize="12"
-                                     FlowDirection="LeftToRight"/>
-                            <TextBlock x:Uid="IpAllowlistDescription"
-                                       Text="Leave empty to accept requests from any source IP."
-                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                    </Expander>
+                    <!-- ── Keep Awake ────────────────────────────────────────── -->
+                    <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <TextBlock x:Uid="KeepAwakeHeaderText" Text="Keep Awake" FontWeight="SemiBold" FontSize="13" x:Name="KeepAwakeHeaderText" />
+                        </Expander.Header>
+                        <StackPanel Spacing="12" Padding="4,8,4,8">
+                            <ToggleSwitch x:Uid="AllowKeepAwakeSwitch" x:Name="AllowKeepAwakeSwitch" Header="Allow peers to keep this PC awake" OffContent="" OnContent="" MinWidth="0" />
+                            <TextBlock x:Uid="KeepAwakeDescription" Text="When enabled, only the peers listed below can send periodic pings to prevent the screensaver and display-off on this PC. If no ping arrives within 90 seconds, normal sleep behaviour is automatically restored." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="KeepAwakeDescription" />
+                            <TextBlock x:Uid="KeepAwakeSendersLabel" Text="Allowed senders (one machine name per line)" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" x:Name="KeepAwakeSendersLabel" />
+                            <TextBox x:Name="SenderNamesBox" AcceptsReturn="True" Height="90" ScrollViewer.VerticalScrollBarVisibility="Auto" PlaceholderText="DESKTOP-ABC&#xA;LAPTOP-XYZ" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" />
+                            <TextBlock x:Uid="KeepAwakeSendersDescription" Text="Leave empty to block all keep-awake requests even when the toggle above is on." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="KeepAwakeSendersDescription" />
+                            <TextBlock x:Uid="KeepAwakeScheduleLabel" Text="Scheduled keep-awake windows (e.g. Mon-Fri 09:00-18:00, one per line)" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,8,0,0" x:Name="KeepAwakeScheduleLabel" />
+                            <TextBox x:Name="KeepAwakeScheduleBox" AcceptsReturn="True" Height="80" ScrollViewer.VerticalScrollBarVisibility="Auto" PlaceholderText="Mon-Fri 09:00-18:00&#xA;Sat 10:00-16:00" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" />
+                            <TextBlock x:Uid="KeepAwakeScheduleDescription" Text="Format: [days] [start]-[end]. Days: Mon Tue Wed Thu Fri Sat Sun or ranges like Mon-Fri. Leave empty to disable automatic scheduled keep-awake." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="KeepAwakeScheduleDescription" />
                         </StackPanel>
-
-                        <!-- Token rotation reminder interval -->
-                        <StackPanel Spacing="6">
-                            <TextBlock x:Uid="TokenRotationLabel"
-                                       Text="Server token rotation reminder (days; 0 = disabled)"
-                                       Opacity="0.7" FontSize="12"/>
-                            <NumberBox x:Name="TokenRotationIntervalBox"
-                                       Minimum="0" Maximum="365"
-                                       SmallChange="1" LargeChange="30"
-                                       SpinButtonPlacementMode="Compact"
-                                       ValidationMode="InvalidInputOverwritten"
-                                       Width="120"
-                                       HorizontalAlignment="Left"/>
-                            <TextBlock x:Uid="TokenRotationDescription"
-                                       Text="A warning is logged when the server token has not been regenerated within this interval. Set 0 to disable."
-                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                    </Expander>
+                    <!-- ── Network ───────────────────────────────────────────── -->
+                    <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <TextBlock x:Uid="NetworkHeaderText" Text="Network" FontWeight="SemiBold" FontSize="13" x:Name="NetworkHeaderText" />
+                        </Expander.Header>
+                        <StackPanel Spacing="12" Padding="4,8,4,8">
+                            <ToggleSwitch x:Uid="ExcludeVirtualAdaptersSwitch" x:Name="ExcludeVirtualAdaptersSwitch" Header="Exclude virtual network adapters" OffContent="" OnContent="" MinWidth="0" />
+                            <TextBlock x:Uid="ExcludeVirtualAdaptersDescription" Text="When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="ExcludeVirtualAdaptersDescription" />
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="PortLabel" Text="Listening port (1024 – 65535)" Opacity="0.7" FontSize="12" x:Name="PortLabel" />
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <NumberBox x:Name="PortBox" Grid.Column="0" Minimum="1024" Maximum="65535" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Compact" ValidationMode="InvalidInputOverwritten" />
+                                    <TextBlock x:Name="PortErrorText" Grid.Column="1" FontSize="11" Opacity="0.8" Foreground="{ThemeResource SystemFillColorCriticalBrush}" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" />
+                                </Grid>
+                                <TextBlock x:Uid="PortDescription" Text="Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save)." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="PortDescription" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
-                </Expander>
-
-                <!-- ── Keep Awake ────────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
-                    <Expander.Header>
-                        <TextBlock x:Uid="KeepAwakeHeaderText" Text="Keep Awake" FontWeight="SemiBold" FontSize="13"/>
-                    </Expander.Header>
-                    <StackPanel Spacing="12" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="AllowKeepAwakeSwitch" x:Name="AllowKeepAwakeSwitch"
-                                      Header="Allow peers to keep this PC awake"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="KeepAwakeDescription"
-                                   Text="When enabled, only the peers listed below can send periodic pings to prevent the screensaver and display-off on this PC. If no ping arrives within 90 seconds, normal sleep behaviour is automatically restored."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <TextBlock x:Uid="KeepAwakeSendersLabel"
-                                   Text="Allowed senders (one machine name per line)"
-                                   FontSize="12"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-                        <TextBox x:Name="SenderNamesBox"
-                                 AcceptsReturn="True"
-                                 Height="90"
-                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 PlaceholderText="DESKTOP-ABC&#x0a;LAPTOP-XYZ"
-                                 FontFamily="Consolas"
-                                 FontSize="12"
-                                 FlowDirection="LeftToRight"/>
-                        <TextBlock x:Uid="KeepAwakeSendersDescription"
-                                   Text="Leave empty to block all keep-awake requests even when the toggle above is on."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <TextBlock x:Uid="KeepAwakeScheduleLabel"
-                                   Text="Scheduled keep-awake windows (e.g. Mon-Fri 09:00-18:00, one per line)"
-                                   FontSize="12"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Margin="0,8,0,0"/>
-                        <TextBox x:Name="KeepAwakeScheduleBox"
-                                 AcceptsReturn="True"
-                                 Height="80"
-                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 PlaceholderText="Mon-Fri 09:00-18:00&#x0A;Sat 10:00-16:00"
-                                 FontFamily="Consolas"
-                                 FontSize="12"
-                                 FlowDirection="LeftToRight"/>
-                        <TextBlock x:Uid="KeepAwakeScheduleDescription"
-                                   Text="Format: [days] [start]-[end]. Days: Mon Tue Wed Thu Fri Sat Sun or ranges like Mon-Fri. Leave empty to disable automatic scheduled keep-awake."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                    </StackPanel>
-                </Expander>
-
-                <!-- ── Network ───────────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
-                    <Expander.Header>
-                        <TextBlock x:Uid="NetworkHeaderText" Text="Network" FontWeight="SemiBold" FontSize="13"/>
-                    </Expander.Header>
-                    <StackPanel Spacing="12" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="ExcludeVirtualAdaptersSwitch" x:Name="ExcludeVirtualAdaptersSwitch"
-                                      Header="Exclude virtual network adapters"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="ExcludeVirtualAdaptersDescription"
-                                   Text="When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <StackPanel Spacing="6">
-                            <TextBlock x:Uid="PortLabel" Text="Listening port (1024 – 65535)" Opacity="0.7" FontSize="12"/>
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <NumberBox x:Name="PortBox"
-                                           Grid.Column="0"
-                                           Minimum="1024" Maximum="65535"
-                                           SmallChange="1" LargeChange="100"
-                                           SpinButtonPlacementMode="Compact"
-                                           ValidationMode="InvalidInputOverwritten"/>
-                                <TextBlock x:Name="PortErrorText" Grid.Column="1"
-                                           FontSize="11" Opacity="0.8"
-                                           Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                           VerticalAlignment="Center"
-                                           TextWrapping="Wrap" Visibility="Collapsed"/>
-                            </Grid>
-                            <TextBlock x:Uid="PortDescription"
-                                       Text="Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save)."
-                                       FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+                    </Expander>
+                    <!-- ── Webhook ──────────────────────────────────────────── -->
+                    <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <TextBlock x:Uid="WebhookHeaderText" Text="Webhook" FontWeight="SemiBold" FontSize="13" x:Name="WebhookHeaderText" />
+                        </Expander.Header>
+                        <StackPanel Spacing="12" Padding="4,8,4,8">
+                            <ToggleSwitch x:Uid="WebhookEnabledSwitch" x:Name="WebhookEnabledSwitch" Header="Enable webhook notifications" OffContent="" OnContent="" MinWidth="0" />
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="WebhookUrlLabel" Text="Webhook URL" Opacity="0.7" FontSize="12" x:Name="WebhookUrlLabel" />
+                                <TextBox x:Name="WebhookUrlBox" PlaceholderText="https://hooks.example.com/pigeon" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" />
+                            </StackPanel>
+                            <ToggleSwitch x:Uid="WebhookClipboardPreviewSwitch" x:Name="WebhookClipboardPreviewSwitch" Header="Include clipboard text preview in payload" OffContent="" OnContent="" MinWidth="0" />
+                            <TextBlock x:Uid="WebhookClipboardPreviewDescription" Text="When enabled, the first 200 characters of received clipboard text are included in the webhook JSON payload." FontSize="11" Opacity="0.7" TextWrapping="Wrap" x:Name="WebhookClipboardPreviewDescription" />
+                            <StackPanel Spacing="8" Orientation="Horizontal">
+                                <Button x:Uid="TestWebhookButton" x:Name="TestWebhookButton" Content="Test" Click="TestWebhookButton_Click" ToolTipService.ToolTip="Send a test webhook request" />
+                                <TextBlock x:Name="WebhookTestStatusText" FontSize="12" Opacity="0.8" VerticalAlignment="Center" Visibility="Collapsed" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
-                </Expander>
-
-                <!-- ── Webhook ──────────────────────────────────────────── -->
-                <Expander IsExpanded="False"
-                          HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch">
-                    <Expander.Header>
-                        <TextBlock x:Uid="WebhookHeaderText" Text="Webhook" FontWeight="SemiBold" FontSize="13"/>
-                    </Expander.Header>
-                    <StackPanel Spacing="12" Padding="4,8,4,8">
-                        <ToggleSwitch x:Uid="WebhookEnabledSwitch" x:Name="WebhookEnabledSwitch"
-                                      Header="Enable webhook notifications"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <StackPanel Spacing="6">
-                            <TextBlock x:Uid="WebhookUrlLabel" Text="Webhook URL" Opacity="0.7" FontSize="12"/>
-                            <TextBox x:Name="WebhookUrlBox"
-                                     PlaceholderText="https://hooks.example.com/pigeon"
-                                     FontFamily="Consolas"
-                                     FontSize="12"
-                                     FlowDirection="LeftToRight"/>
-                        </StackPanel>
-                        <ToggleSwitch x:Uid="WebhookClipboardPreviewSwitch" x:Name="WebhookClipboardPreviewSwitch"
-                                      Header="Include clipboard text preview in payload"
-                                      OffContent="" OnContent=""
-                                      MinWidth="0"/>
-                        <TextBlock x:Uid="WebhookClipboardPreviewDescription"
-                                   Text="When enabled, the first 200 characters of received clipboard text are included in the webhook JSON payload."
-                                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
-                        <StackPanel Spacing="8" Orientation="Horizontal">
-                            <Button x:Uid="TestWebhookButton" x:Name="TestWebhookButton"
-                                    Content="Test"
-                                    Click="TestWebhookButton_Click"
-                            ToolTipService.ToolTip="Send a test webhook request"/>
-                            <TextBlock x:Name="WebhookTestStatusText"
-                                       FontSize="12" Opacity="0.8"
-                                       VerticalAlignment="Center"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Expander>
-
+                    </Expander>
                 </StackPanel>
                 <!-- ── End advanced settings panel ── -->
-
             </StackPanel>
         </ScrollViewer>
-
         <!-- ── Language restart notification (always visible, outside scroll area) ── -->
-        <InfoBar x:Name="LanguageRestartInfoBar"
-                 x:Uid="LanguageRestartInfoBar"
-                 Grid.Row="1"
-                 Title="Restart required"
-                 IsOpen="False"
-                 IsClosable="True"
-                 Severity="Informational"
-                 Message="The language change takes effect after you restart PigeonPost.">
+        <InfoBar x:Name="LanguageRestartInfoBar" x:Uid="LanguageRestartInfoBar" Grid.Row="1" Title="Restart required" IsOpen="False" IsClosable="True" Severity="Informational" Message="The language change takes effect after you restart PigeonPost.">
             <InfoBar.ActionButton>
-                <Button x:Name="RestartNowButton"
-                        x:Uid="RestartNowButton"
-                        Content="Restart Now"
-                        Click="RestartApp_Click"/>
+                <Button x:Name="RestartNowButton" x:Uid="RestartNowButton" Content="Restart Now" Click="RestartApp_Click" />
             </InfoBar.ActionButton>
         </InfoBar>
-
         <!-- ── Save / Cancel footer ── -->
         <Grid Grid.Row="2" Margin="0,4,0,0">
             <StackPanel VerticalAlignment="Center" Spacing="1">
-                <TextBlock Text="© 2026 Holger Imbery · MIT License"
-                           FontSize="11" Opacity="0.45"/>
-                <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}"
-                           FontSize="11" Opacity="0.35"/>
+                <TextBlock Text="© 2026 Holger Imbery · MIT License" FontSize="11" Opacity="0.45" />
+                <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}" FontSize="11" Opacity="0.35" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                <Button x:Uid="CancelButton" x:Name="CancelButton" Content="Cancel"
-                        Click="CancelButton_Click"
-                    ToolTipService.ToolTip="Discard changes and close"/>
-                <Button x:Uid="SaveButton" x:Name="SaveButton" Content="Save"
-                        Style="{ThemeResource AccentButtonStyle}"
-                        Click="SaveButton_Click"
-                    ToolTipService.ToolTip="Save all settings"/>
+                <Button x:Uid="CancelButton" x:Name="CancelButton" Content="Cancel" Click="CancelButton_Click" ToolTipService.ToolTip="Discard changes and close" />
+                <Button x:Uid="SaveButton" x:Name="SaveButton" Content="Save" Style="{ThemeResource AccentButtonStyle}" Click="SaveButton_Click" ToolTipService.ToolTip="Save all settings" />
             </StackPanel>
         </Grid>
     </Grid>
