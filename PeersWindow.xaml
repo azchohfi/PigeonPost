@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026 Holger Imbery. All rights reserved. -->
 <!-- Licensed under the MIT License. See LICENSE in the project root for license information. -->
 <Window
@@ -51,7 +51,8 @@
                                             Content="Add to Peers"
                                             Tag="{x:Bind}"
                                             Click="AddDiscoveredPeerButton_Click"
-                                            VerticalAlignment="Center"/>
+                                            VerticalAlignment="Center"
+                                            ToolTipService.ToolTip="Add this discovered device to your peers list"/>
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>
@@ -70,14 +71,17 @@
                             <Button x:Name="BroadcastButton"
                                     Content="Send Clipboard to All"
                                     Click="BroadcastButton_Click"
+                                    ToolTipService.ToolTip="Send the current clipboard to every saved peer"
                                     Margin="0,0,8,0"/>
                             <ComboBox x:Name="GroupFilterCombo"
                                       ItemsSource="{x:Bind ViewModel.PeerGroups}"
                                       SelectedItem="{x:Bind ViewModel.SelectedGroup, Mode=TwoWay}"
                                       MinWidth="100"
+                                      ToolTipService.ToolTip="Filter peers by group — groups are set when adding or editing a peer"
                                       Margin="0,0,8,0"/>
                             <Button Content="Send to Group"
                                     Click="SendToGroupButton_Click"
+                                    ToolTipService.ToolTip="Send the current clipboard to all peers in the selected group"
                                     Margin="0,0,8,0"/>
                         </StackPanel>
                         <ListView x:Name="SavedList"
@@ -173,7 +177,8 @@
                                                         <Button Content="Send"
                                                                 HorizontalAlignment="Right"
                                                                 Tag="{x:Bind}"
-                                                                Click="SendTextConfirm_Click"/>
+                                                                Click="SendTextConfirm_Click"
+                                                         ToolTipService.ToolTip="Send the text to this peer"/>
                                                     </StackPanel>
                                                 </Flyout>
                                             </Button.Flyout>
@@ -259,16 +264,19 @@
                             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
                                 <Button x:Name="AddPeerButton"
                                         Content="Add"
-                                        Click="AddPeerButton_Click"/>
+                                        Click="AddPeerButton_Click"
+                                    ToolTipService.ToolTip="Add this peer to your list"/>
                                 <Button x:Name="SaveEditButton"
                                         Content="Save"
                                         Click="SaveEditButton_Click"
                                         Style="{ThemeResource AccentButtonStyle}"
-                                        Visibility="Collapsed"/>
+                                        Visibility="Collapsed"
+                                    ToolTipService.ToolTip="Save changes to this peer"/>
                                 <Button x:Name="CancelEditButton"
                                         Content="Cancel"
                                         Click="CancelEditButton_Click"
-                                        Visibility="Collapsed"/>
+                                        Visibility="Collapsed"
+                                    ToolTipService.ToolTip="Cancel editing"/>
                             </StackPanel>
                         </Grid>
                     </Grid>

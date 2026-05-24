@@ -43,7 +43,8 @@
                 </Border>
             </StackPanel>
             <Button Content="Clear" HorizontalAlignment="Right"
-                    Command="{x:Bind ViewModel.ClearLogCommand}"/>
+                    Command="{x:Bind ViewModel.ClearLogCommand}"
+                    ToolTipService.ToolTip="Clear the activity log"/>
         </Grid>
 
         <!-- ── Filter bar ── -->
@@ -56,22 +57,28 @@
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                 <ToggleButton x:Name="FilterInfo"      Content="INFO"      IsChecked="True" Tag="Info"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show informational entries"/>
                 <ToggleButton x:Name="FilterSuccess"   Content="OK"        IsChecked="True" Tag="Success"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show success entries"/>
                 <ToggleButton x:Name="FilterWarn"      Content="WARN"      IsChecked="True" Tag="Warn"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show warning entries"/>
                 <ToggleButton x:Name="FilterError"     Content="ERROR"     IsChecked="True" Tag="Error"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show error entries"/>
                 <ToggleButton x:Name="FilterFile"      Content="FILE"      IsChecked="True" Tag="File"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show file transfer entries"/>
                 <ToggleButton x:Name="FilterClipboard" Content="CLIPBOARD" IsChecked="True" Tag="Clipboard"
                               Padding="8,3" FontFamily="Consolas" FontSize="11"
-                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"/>
+                              Checked="LevelToggle_Changed" Unchecked="LevelToggle_Changed"
+                              ToolTipService.ToolTip="Show clipboard sync entries"/>
             </StackPanel>
             <!-- Text search on the right -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026 Holger Imbery. All rights reserved. -->
 <!-- Licensed under the MIT License. See LICENSE in the project root for license information. -->
 <Window
@@ -119,7 +119,8 @@
                 <Button Content="Install &amp; Restart"
                         HorizontalAlignment="Right"
                         Command="{x:Bind ViewModel.InstallUpdateCommand}"
-                        Background="{ThemeResource AccentFillColorSecondaryBrush}" Foreground="White"/>
+                        Background="{ThemeResource AccentFillColorSecondaryBrush}" Foreground="White"
+                        ToolTipService.ToolTip="Install the downloaded update and restart PigeonPost"/>
             </Grid>
         </Border>
 
@@ -252,9 +253,11 @@
         <Grid Grid.Row="4">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Content="{x:Bind ViewModel.PauseButtonText, Mode=OneWay}"
-                        Command="{x:Bind ViewModel.TogglePauseCommand}"/>
+                        Command="{x:Bind ViewModel.TogglePauseCommand}"
+                        ToolTipService.ToolTip="Pause or resume accepting incoming clipboard and file transfers"/>
                 <Button Content="Open Downloads"
-                        Command="{x:Bind ViewModel.OpenDownloadsCommand}"/>
+                        Command="{x:Bind ViewModel.OpenDownloadsCommand}"
+                        ToolTipService.ToolTip="Open the downloads folder where received files are saved"/>
             </StackPanel>
             <!-- Right-side controls: help, settings gear, hide-to-tray button -->
             <StackPanel Orientation="Horizontal" Spacing="8"
@@ -280,7 +283,8 @@
                     <FontIcon Glyph="&#xE713;" FontSize="16"/>
                 </Button>
                 <Button Content="Hide to tray"
-                        Command="{x:Bind ViewModel.HideToTrayCommand}"/>
+                        Command="{x:Bind ViewModel.HideToTrayCommand}"
+                        ToolTipService.ToolTip="Minimize PigeonPost to the system tray — it keeps running in the background"/>
             </StackPanel>
         </Grid>
 
@@ -391,13 +395,15 @@
                                             Tag="{Binding}"
                                             Click="OpenFileButton_Click"
                                             FontSize="11" Padding="8,2"
-                                            VerticalAlignment="Center"/>
+                                            VerticalAlignment="Center"
+                                            ToolTipService.ToolTip="Open this file"/>
                                     <Button Grid.Column="4"
                                             Content="Folder"
                                             Tag="{Binding}"
                                             Click="OpenFolderButton_Click"
                                             FontSize="11" Padding="8,2"
-                                            VerticalAlignment="Center"/>
+                                            VerticalAlignment="Center"
+                                            ToolTipService.ToolTip="Show containing folder"/>
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) 2026 Holger Imbery. All rights reserved. -->
 <!-- Licensed under the MIT License. See LICENSE in the project root for license information. -->
 <Window
@@ -71,7 +71,8 @@
                                      IsReadOnly="True" FontFamily="Consolas" FontSize="12"/>
                             <Button x:Name="BrowseButton" Grid.Column="1"
                                     Content="Browse" VerticalAlignment="Bottom"
-                                    Click="BrowseButton_Click"/>
+                                    Click="BrowseButton_Click"
+                                     ToolTipService.ToolTip="Browse for a downloads folder"/>
                         </Grid>
                         <StackPanel Spacing="6" Margin="0,8,0,0">
                             <TextBlock Text="Maximum file size (MB, 0 = unlimited)" Opacity="0.7" FontSize="12"/>
@@ -185,7 +186,8 @@
                         <StackPanel Spacing="8">
                             <Button x:Name="CheckUpdateButton"
                                     Content="Check for Updates"
-                                    Click="CheckUpdateButton_Click"/>
+                                    Click="CheckUpdateButton_Click"
+                            ToolTipService.ToolTip="Check for a newer version of PigeonPost"/>
                             <TextBlock x:Name="UpdateStatusText"
                                        FontSize="12" Opacity="0.8"
                                        TextWrapping="Wrap"
@@ -238,7 +240,8 @@
                                 </Button>
                                  <Button x:Name="RegenerateTokenButton" Grid.Column="3"
                                         Content="Regenerate" VerticalAlignment="Bottom"
-                                        Click="RegenerateTokenButton_Click"/>
+                                        Click="RegenerateTokenButton_Click"
+                                         ToolTipService.ToolTip="Generate a new bearer token"/>
                             </Grid>
                             <!-- Token rotation status -->
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -394,7 +397,8 @@
                         <StackPanel Spacing="8" Orientation="Horizontal">
                             <Button x:Name="TestWebhookButton"
                                     Content="Test"
-                                    Click="TestWebhookButton_Click"/>
+                                    Click="TestWebhookButton_Click"
+                            ToolTipService.ToolTip="Send a test webhook request"/>
                             <TextBlock x:Name="WebhookTestStatusText"
                                        FontSize="12" Opacity="0.8"
                                        VerticalAlignment="Center"
@@ -419,10 +423,12 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                 <Button x:Name="CancelButton" Content="Cancel"
-                        Click="CancelButton_Click"/>
+                        Click="CancelButton_Click"
+                    ToolTipService.ToolTip="Discard changes and close"/>
                 <Button x:Name="SaveButton" Content="Save"
                         Style="{ThemeResource AccentButtonStyle}"
-                        Click="SaveButton_Click"/>
+                        Click="SaveButton_Click"
+                    ToolTipService.ToolTip="Save all settings"/>
             </StackPanel>
         </Grid>
     </Grid>
