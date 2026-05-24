@@ -7,6 +7,7 @@ using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using PigeonPost.Services;
+using Windows.ApplicationModel.Resources.Core;
 using Windows.Globalization;
 #if !STORE_BUILD
 using Velopack;
@@ -49,23 +50,28 @@ public static class Program
         // InitializeComWrappers MUST come before any WinRT API call.
         ComWrappersSupport.InitializeComWrappers();
 
-        // ── Apply language override (after COM init; PrimaryLanguageOverride is WinRT) ──
+        // ── Apply language override (after COM init; both APIs are WinRT) ──────
+        // ApplicationLanguages.PrimaryLanguageOverride works for packaged (Store) builds.
+        // ResourceContext.SetGlobalQualifierValue is required for unpackaged (Winget) builds —
+        // it sets the language qualifier process-wide so that x:Uid XAML injection and
+        // ResourceLoader.GetString() both resolve strings from the correct locale.
         var savedLang = SettingsService.Current.Language;
         if (!string.IsNullOrEmpty(savedLang))
         {
+            try { ApplicationLanguages.PrimaryLanguageOverride = savedLang; }
+            catch { /* packaged-only API; ignore failures in unpackaged builds */ }
+
             try
             {
-                ApplicationLanguages.PrimaryLanguageOverride = savedLang;
+                ResourceContext.SetGlobalQualifierValue("Language", savedLang);
             }
             catch (Exception ex)
             {
-                // Override failed — app will run in system language this session.
-                // The saved preference is NOT reset so the user's choice is preserved.
                 try
                 {
                     File.AppendAllText(
                         Path.Combine(Path.GetTempPath(), "pigeonpost-crash.txt"),
-                        $"[{DateTime.UtcNow:u}] WARNING: PrimaryLanguageOverride('{savedLang}') failed: {ex.Message}{Environment.NewLine}");
+                        $"[{DateTime.UtcNow:u}] WARNING: SetGlobalQualifierValue('{savedLang}') failed: {ex.Message}{Environment.NewLine}");
                 }
                 catch { }
             }
