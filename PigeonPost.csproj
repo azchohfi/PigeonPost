@@ -101,15 +101,6 @@
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\SplashScreen.png" />
   </ItemGroup>
-  <ItemGroup>
-    <!-- Localization resource files — picked up by MakePri during build. -->
-    <PRIResource Include="Strings\en-US\Resources.resw"/>
-    <PRIResource Include="Strings\de-DE\Resources.resw"/>
-    <PRIResource Include="Strings\fr-FR\Resources.resw"/>
-    <PRIResource Include="Strings\es-ES\Resources.resw"/>
-    <PRIResource Include="Strings\it-IT\Resources.resw"/>
-    <PRIResource Include="Strings\hi-IN\Resources.resw"/>
-    <PRIResource Include="Strings\zh-CN\Resources.resw"/>
-  </ItemGroup>
+
 
 </Project>
