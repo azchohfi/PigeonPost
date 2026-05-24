@@ -45,7 +45,11 @@ public static class Program
         VelopackApp.Build().Run();
 #endif
 
-        // ── Apply language override (must happen before WinUI starts) ─────────
+        // ── WinUI 3 startup (mirrors the SDK-generated main) ─────────────────
+        // InitializeComWrappers MUST come before any WinRT API call.
+        ComWrappersSupport.InitializeComWrappers();
+
+        // ── Apply language override (after COM init; PrimaryLanguageOverride is WinRT) ──
         var savedLang = SettingsService.Current.Language;
         if (!string.IsNullOrEmpty(savedLang))
         {
@@ -53,25 +57,19 @@ public static class Program
             {
                 ApplicationLanguages.PrimaryLanguageOverride = savedLang;
             }
-            catch
+            catch (Exception ex)
             {
-                // ApplicationLanguages.PrimaryLanguageOverride can throw on unpackaged
-                // builds if the underlying ApplicationData store is unavailable.
-                // Reset the saved language so we don't crash on every subsequent restart.
-                SettingsService.Current.Language = string.Empty;
-                SettingsService.Save();
+                // Override failed — app will run in system language this session.
+                // The saved preference is NOT reset so the user's choice is preserved.
                 try
                 {
                     File.AppendAllText(
                         Path.Combine(Path.GetTempPath(), "pigeonpost-crash.txt"),
-                        $"[{DateTime.UtcNow:u}] WARNING: ApplicationLanguages.PrimaryLanguageOverride('{savedLang}') failed; language reset to default.{Environment.NewLine}");
+                        $"[{DateTime.UtcNow:u}] WARNING: PrimaryLanguageOverride('{savedLang}') failed: {ex.Message}{Environment.NewLine}");
                 }
-                catch { /* logging failure is non-fatal */ }
+                catch { }
             }
         }
-
-        // ── WinUI 3 startup (mirrors the SDK-generated main) ─────────────────
-        ComWrappersSupport.InitializeComWrappers();
 
         Application.Start(p =>
         {
