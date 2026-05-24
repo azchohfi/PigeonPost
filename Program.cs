@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Holger Imbery. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
+using System;
+using System.IO;
 using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -46,7 +48,27 @@ public static class Program
         // ── Apply language override (must happen before WinUI starts) ─────────
         var savedLang = SettingsService.Current.Language;
         if (!string.IsNullOrEmpty(savedLang))
-            ApplicationLanguages.PrimaryLanguageOverride = savedLang;
+        {
+            try
+            {
+                ApplicationLanguages.PrimaryLanguageOverride = savedLang;
+            }
+            catch
+            {
+                // ApplicationLanguages.PrimaryLanguageOverride can throw on unpackaged
+                // builds if the underlying ApplicationData store is unavailable.
+                // Reset the saved language so we don't crash on every subsequent restart.
+                SettingsService.Current.Language = string.Empty;
+                SettingsService.Save();
+                try
+                {
+                    File.AppendAllText(
+                        Path.Combine(Path.GetTempPath(), "pigeonpost-crash.txt"),
+                        $"[{DateTime.UtcNow:u}] WARNING: ApplicationLanguages.PrimaryLanguageOverride('{savedLang}') failed; language reset to default.{Environment.NewLine}");
+                }
+                catch { /* logging failure is non-fatal */ }
+            }
+        }
 
         // ── WinUI 3 startup (mirrors the SDK-generated main) ─────────────────
         ComWrappersSupport.InitializeComWrappers();

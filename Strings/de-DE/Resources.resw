@@ -48,7 +48,9 @@
   <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Windows folgen</value></data>
   <data name="LanguageLabel.Text" xml:space="preserve"><value>Sprache</value></data>
   <data name="LanguageDescription.Text" xml:space="preserve"><value>Wählen Sie Ihre bevorzugte Sprache. Ein Neustart ist erforderlich, um die Änderung zu übernehmen.</value></data>
+  <data name="LanguageRestartInfoBar.Title" xml:space="preserve"><value>Neustart erforderlich</value></data>
   <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>Sprachänderung wird nach dem Neustart von PigeonPost wirksam.</value></data>
+  <data name="RestartNowButton.Content" xml:space="preserve"><value>Jetzt neu starten</value></data>
   <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>Funktionen</value></data>
   <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>Peers-Menü anzeigen</value></data>
   <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Zeigt die Peers-Schaltfläche im Hauptfenster zur Verwaltung verbundener Geräte (Zwischenablage- und Dateifreigabe).</value></data>

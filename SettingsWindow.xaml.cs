@@ -551,7 +551,7 @@ public sealed partial class SettingsWindow : Window
     {
         LanguageRestartInfoBar.IsOpen = true;
     }
-#if !STORE_BUILD
+
     private void RestartApp_Click(object sender, RoutedEventArgs e)
     {
         // Save immediately so the new language override is applied on restart.
@@ -559,5 +559,4 @@ public sealed partial class SettingsWindow : Window
         SettingsService.Save();
         Microsoft.Windows.AppLifecycle.AppInstance.Restart(string.Empty);
     }
-#endif
 }

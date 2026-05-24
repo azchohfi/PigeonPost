@@ -48,7 +48,9 @@
   <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Follow Windows</value></data>
   <data name="LanguageLabel.Text" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageDescription.Text" xml:space="preserve"><value>Select your preferred language. A restart is required to apply the change.</value></data>
+  <data name="LanguageRestartInfoBar.Title" xml:space="preserve"><value>Restart Required</value></data>
   <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>Language change will take effect after restarting PigeonPost.</value></data>
+  <data name="RestartNowButton.Content" xml:space="preserve"><value>Restart Now</value></data>
   <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>Features</value></data>
   <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>Show Peers menu</value></data>
   <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Shows the Peers button in the main window for managing connected devices (clipboard and file sharing).</value></data>

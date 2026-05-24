@@ -48,7 +48,9 @@
   <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Seguir Windows</value></data>
   <data name="LanguageLabel.Text" xml:space="preserve"><value>Idioma</value></data>
   <data name="LanguageDescription.Text" xml:space="preserve"><value>Seleccione su idioma preferido. Se necesita reiniciar para aplicar el cambio.</value></data>
+  <data name="LanguageRestartInfoBar.Title" xml:space="preserve"><value>Reinicio requerido</value></data>
   <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>El cambio de idioma tendrá efecto después de reiniciar PigeonPost.</value></data>
+  <data name="RestartNowButton.Content" xml:space="preserve"><value>Reiniciar ahora</value></data>
   <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>Funcionalidades</value></data>
   <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>Mostrar menú de pares</value></data>
   <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Muestra el botón de pares en la ventana principal para gestionar dispositivos conectados (portapapeles y compartición de archivos).</value></data>

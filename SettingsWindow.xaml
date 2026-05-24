@@ -15,20 +15,12 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- ── Scrollable settings content ── -->
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="6" Padding="0,4,0,4">
-
-                <!-- Language restart notification (shown after language change) -->
-                <InfoBar x:Name="LanguageRestartInfoBar"
-                         x:Uid="LanguageRestartInfoBar"
-                         Title="Restart required"
-                         IsOpen="False"
-                         IsClosable="True"
-                         Severity="Informational"
-                         Message="The language change takes effect after you restart PigeonPost."/>
 
                 <!-- ── Advanced settings toggle ─────────────────────────── -->
                 <Border BorderThickness="0,0,0,1"
@@ -457,8 +449,25 @@
             </StackPanel>
         </ScrollViewer>
 
+        <!-- ── Language restart notification (always visible, outside scroll area) ── -->
+        <InfoBar x:Name="LanguageRestartInfoBar"
+                 x:Uid="LanguageRestartInfoBar"
+                 Grid.Row="1"
+                 Title="Restart required"
+                 IsOpen="False"
+                 IsClosable="True"
+                 Severity="Informational"
+                 Message="The language change takes effect after you restart PigeonPost.">
+            <InfoBar.ActionButton>
+                <Button x:Name="RestartNowButton"
+                        x:Uid="RestartNowButton"
+                        Content="Restart Now"
+                        Click="RestartApp_Click"/>
+            </InfoBar.ActionButton>
+        </InfoBar>
+
         <!-- ── Save / Cancel footer ── -->
-        <Grid Grid.Row="1" Margin="0,4,0,0">
+        <Grid Grid.Row="2" Margin="0,4,0,0">
             <StackPanel VerticalAlignment="Center" Spacing="1">
                 <TextBlock Text="© 2026 Holger Imbery · MIT License"
                            FontSize="11" Opacity="0.45"/>

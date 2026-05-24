@@ -48,7 +48,9 @@
   <data name="ThemeSystemRadio.Content" xml:space="preserve"><value>Windows का अनुसरण करें</value></data>
   <data name="LanguageLabel.Text" xml:space="preserve"><value>भाषा</value></data>
   <data name="LanguageDescription.Text" xml:space="preserve"><value>अपनी पसंदीदा भाषा चुनें। परिवर्तन लागू करने के लिए पुनः आरंभ आवश्यक है।</value></data>
+  <data name="LanguageRestartInfoBar.Title" xml:space="preserve"><value>पुनः आरंभ आवश्यक</value></data>
   <data name="LanguageRestartInfoBar.Message" xml:space="preserve"><value>भाषा परिवर्तन PigeonPost को पुनः आरंभ करने के बाद प्रभावी होगा।</value></data>
+  <data name="RestartNowButton.Content" xml:space="preserve"><value>अभी पुनः आरंभ करें</value></data>
   <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>सुविधाएं</value></data>
   <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>पीयर मेनू दिखाएं</value></data>
   <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>कनेक्टेड डिवाइस प्रबंधन के लिए मुख्य विंडो में पीयर बटन दिखाता है।</value></data>
