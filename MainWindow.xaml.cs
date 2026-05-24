@@ -55,6 +55,7 @@ public sealed partial class MainWindow : Window
     private ActivityLogWindow? _activityLogWindow;
     private SettingsWindow?    _settingsWindow;
     private PeersWindow?       _peersWindow;
+    private DemoReceiverWindow? _demoReceiverWindow;
 
     // Maximum window width in logical device-independent pixels (fixed).
     private const int MaxWindowWidth = 1000;
@@ -128,6 +129,10 @@ public sealed partial class MainWindow : Window
 
         // Apply feature visibility from settings (Peers button, history panels).
         RootGrid.Loaded += (_, _) => ApplyFeatureVisibility();
+
+        // Subscribe to demo updates from the HTTP listener so we can open/update
+        // the always-on-top DemoReceiverWindow when PC 1 receives preview frames.
+        App.State.DemoUpdateReceived += OnDemoUpdateReceived;
     }
 
     // ---------------------------------------------------------------- close / hide
@@ -468,8 +473,36 @@ public sealed partial class MainWindow : Window
         };
         RootGrid.RequestedTheme = et;
         _activityLogWindow?.ApplyTheme(et);
+        _demoReceiverWindow?.ApplyTheme(et);
         // SettingsWindow applies its own theme in ThemeRadios_SelectionChanged;
         // no need to push it back here to avoid loops.
+    }
+
+    // ---------------------------------------------------------------- demo receiver
+
+    /// <summary>
+    /// Called from any thread when the HTTP listener receives a demo-preview frame.
+    /// Opens or updates the <see cref="DemoReceiverWindow"/> on the UI thread.
+    /// </summary>
+    private void OnDemoUpdateReceived(string current, string preview, string? senderAddress)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (_demoReceiverWindow == null)
+            {
+                _demoReceiverWindow = new DemoReceiverWindow(senderAddress);
+                _demoReceiverWindow.ApplyTheme(RootGrid.RequestedTheme);
+                _demoReceiverWindow.Closed += (_, _) => _demoReceiverWindow = null;
+                _demoReceiverWindow.Activate();
+            }
+            else
+            {
+                _demoReceiverWindow.UpdateSenderAddress(senderAddress);
+                _demoReceiverWindow.AppWindow?.Show();
+            }
+
+            _demoReceiverWindow.UpdateLines(current, preview);
+        });
     }
 
     // ---------------------------------------------------------------- help

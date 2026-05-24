@@ -28,6 +28,9 @@ public sealed class AppState
     // the required memory-ordering guarantee).
     private volatile bool _paused;
 
+    // Demo/Presentation Mode state — written on the UI thread, read from any thread.
+    private volatile bool _demoMode;
+
     /// <summary>
     /// When <see langword="true"/> the HTTP handler returns <c>503</c> to every request.
     /// Written on the UI thread; read on background HTTP handler threads.
@@ -37,6 +40,20 @@ public sealed class AppState
         get => _paused;
         set => _paused = value;
     }
+
+    /// <summary>
+    /// When <see langword="true"/> Demo/Presentation Mode is active.
+    /// Notifications are suppressed on this PC while demo mode is on.
+    /// Written on the UI thread; read on background HTTP handler threads.
+    /// </summary>
+    public bool DemoMode
+    {
+        get => _demoMode;
+        set => _demoMode = value;
+    }
+
+    /// <summary>The peer currently targeted by Demo Mode. Set on the UI thread.</summary>
+    public PeerEntry? DemoPeer { get; set; }
 
     /// <summary>Moment the application was launched; used to calculate uptime.</summary>
     public DateTimeOffset StartedAt { get; } = DateTimeOffset.Now;
@@ -50,7 +67,7 @@ public sealed class AppState
 
     // ---- Events raised after each state change (subscribed by the ViewModel) ----
 
-    /// <summary>Raised (from any thread) whenever a new log entry is available.</summary>
+    /// <summary>Raises <see cref="LogEntryAdded"/>.</summary>
     public event Action<LogEntry>? LogEntryAdded;
 
     /// <summary>Raised (from any thread) whenever a counter changes.</summary>
@@ -69,6 +86,35 @@ public sealed class AppState
     /// <summary>Fires <see cref="FileReceived"/> with the completed transfer entry.</summary>
     public void EmitFileReceived(FileTransferEntry entry)
         => FileReceived?.Invoke(entry);
+
+    /// <summary>
+    /// Raised (from any thread) when a demo-preview update arrives on the HTTP listener.
+    /// Parameters: currentText, previewText, senderAddress (IP:port of the sender).
+    /// </summary>
+    public event Action<string, string, string?>? DemoUpdateReceived;
+
+    /// <summary>Fires <see cref="DemoUpdateReceived"/>. Safe to call from any thread.</summary>
+    public void EmitDemoUpdate(string current, string preview, string? senderAddress)
+        => DemoUpdateReceived?.Invoke(current, preview, senderAddress);
+
+    /// <summary>
+    /// Raised (from any thread) when a demo-cmd header arrives (e.g. "resend", "previous").
+    /// </summary>
+    public event Action<string>? DemoCommandReceived;
+
+    /// <summary>Fires <see cref="DemoCommandReceived"/>. Safe to call from any thread.</summary>
+    public void EmitDemoCommand(string cmd)
+        => DemoCommandReceived?.Invoke(cmd);
+
+    /// <summary>
+    /// Atomically sets Demo Mode state and the target peer.
+    /// Use this instead of setting <see cref="DemoMode"/> and <see cref="DemoPeer"/> separately.
+    /// </summary>
+    public void SetDemoMode(bool active, PeerEntry? peer)
+    {
+        _demoMode = active;
+        DemoPeer  = peer;
+    }
 
     // ---- Counter increment helpers ----
 

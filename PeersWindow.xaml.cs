@@ -225,6 +225,46 @@ public sealed partial class PeersWindow : Window
     private async void SendToGroupButton_Click(object sender, RoutedEventArgs e)
         => await ViewModel.SendToGroupAsync();
 
+    // ---------------------------------------------------------------- demo mode handlers
+
+    private DemoSenderWindow? _demoSenderWindow;
+
+    private void DemoToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if ((sender as ToggleButton)?.Tag is not PeerEntry peer) return;
+
+        if (peer.IsInDemoMode)
+        {
+            // Enforce single-peer: disable demo mode on any other currently-active peer.
+            foreach (var other in ViewModel.SavedPeers)
+            {
+                if (!ReferenceEquals(other, peer) && other.IsInDemoMode)
+                    other.IsInDemoMode = false;
+            }
+            App.ViewModel?.StartDemo(peer);
+        }
+        else
+        {
+            App.ViewModel?.StopDemo();
+        }
+    }
+
+    private void DemoScriptButton_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Button)?.Tag is not PeerEntry peer) return;
+
+        if (_demoSenderWindow is null)
+        {
+            _demoSenderWindow = new DemoSenderWindow(peer);
+            _demoSenderWindow.Closed += (_, _) => _demoSenderWindow = null;
+            _demoSenderWindow.Activate();
+        }
+        else
+        {
+            _demoSenderWindow.Activate();
+        }
+    }
+
     // ---------------------------------------------------------------- file picker
 
     private async Task<string?> PickFileAsync()

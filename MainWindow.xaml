@@ -67,19 +67,50 @@
         </VisualStateManager.VisualStateGroups>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Row 0: update banner (collapsed when no update available) -->
+            <!-- Row 0: demo banner (amber, collapsed when demo mode is off) -->
+            <RowDefinition Height="Auto"/>
+            <!-- Row 1: update banner (collapsed when no update available) -->
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- ============ Demo / Presentation Mode banner ============ -->
+        <!--
+            Shown only while Demo/Presentation Mode is active.
+            Amber background signals to the presenter that this PC is in demo mode and
+            notifications have been suppressed. The ✕ button stops the mode and un-toggles
+            the peer toggle in PeersWindow.
+        -->
+        <Border Grid.Row="0"
+                Background="#CC7700" CornerRadius="6" Padding="12,8"
+                Visibility="{x:Bind ViewModel.DemoBannerVisibility, Mode=OneWay}">
+            <Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xE714;" FontSize="14" Foreground="White"/>
+                    <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="13"
+                               VerticalAlignment="Center">
+                        <Run Text="Demo Mode — sending to "/>
+                        <Run Text="{x:Bind ViewModel.DemoPeerName, Mode=OneWay}" FontWeight="Bold"/>
+                        <Run Text=" · Notifications suppressed"/>
+                    </TextBlock>
+                </StackPanel>
+                <Button HorizontalAlignment="Right"
+                        Command="{x:Bind ViewModel.StopDemoModeCommand}"
+                        Background="Transparent" Foreground="White"
+                        ToolTipService.ToolTip="Stop Demo Mode">
+                    <FontIcon Glyph="&#xE711;" FontSize="13" Foreground="White"/>
+                </Button>
+            </Grid>
+        </Border>
+
         <!-- ============ Update banner ============ -->
         <!--
             Shown only when UpdateAvailable=true. Uses a tinted Border rather than
             InfoBar to avoid a XAML compiler quirk with IsOpen bindings in unpackaged apps.
         -->
-        <Border Grid.Row="0"
+        <Border Grid.Row="1"
                 Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Padding="12,8"
                 Visibility="{x:Bind ViewModel.UpdateBannerVisibility, Mode=OneWay}">
             <Grid>
@@ -93,7 +124,7 @@
         </Border>
 
         <!-- ============ Address card ============ -->
-        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}">
             <!--
                 Three-row layout:
                   Row 0 — LAN/primary listen address + running status (right-aligned)
@@ -170,7 +201,7 @@
             The Grid always has 4 columns and 2 rows; VisualState Setters reposition the cards.
             Tighter padding (12,10) keeps all four cards inside the 1000 px max width.
         -->
-        <Grid x:Name="StatCardsGrid" Grid.Row="2" RowSpacing="8">
+        <Grid x:Name="StatCardsGrid" Grid.Row="3" RowSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -218,7 +249,7 @@
         </Grid>
 
         <!-- ============ Action buttons ============ -->
-        <Grid Grid.Row="3">
+        <Grid Grid.Row="4">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Content="{x:Bind ViewModel.PauseButtonText, Mode=OneWay}"
                         Command="{x:Bind ViewModel.TogglePauseCommand}"/>
@@ -258,7 +289,7 @@
             Collapsible panels showing clipboard history and file transfer history.
             DataTemplate uses {Binding} (not {x:Bind}) due to WinUI 3 Window constraint.
         -->
-        <ScrollViewer Grid.Row="4" Margin="0,4,0,0">
+        <ScrollViewer Grid.Row="5" Margin="0,4,0,0">
             <StackPanel Spacing="8">
                 <Expander x:Name="ClipboardHistoryExpander"
                           IsExpanded="False"

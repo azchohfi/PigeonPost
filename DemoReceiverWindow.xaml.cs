@@ -1,0 +1,136 @@
+// Copyright (c) 2026 Holger Imbery. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+using System;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Input;
+
+namespace PigeonPost;
+
+/// <summary>
+/// Always-on-top compact window shown on PC 1 (the presenter / projector PC).
+/// Displays the most-recently-received demo clipboard line and a preview of the next line.
+/// Allows the presenter to send navigation commands back to PC 2 without touching the keyboard.
+///
+/// Hotkeys (when this window has focus):
+///   Ctrl+Shift+Left  — previous line
+///   Ctrl+Shift+R     — resend current line
+/// </summary>
+public sealed partial class DemoReceiverWindow : Window
+{
+    private string? _senderAddress;
+
+    public DemoReceiverWindow(string? senderAddress)
+    {
+        InitializeComponent();
+
+        _senderAddress = senderAddress;
+        Title = "Demo — PigeonPost";
+
+        try
+        {
+            var scale = GetScaleFactor();
+            AppWindow?.Resize(new Windows.Graphics.SizeInt32(
+                (int)(340 * scale), (int)(260 * scale)));
+
+            // Always on top so the presenter can see the script on the projected display
+            // without switching windows.
+            if (AppWindow?.Presenter is Microsoft.UI.Windowing.OverlappedPresenter op)
+            {
+                op.IsAlwaysOnTop  = true;
+                op.IsMaximizable  = false;
+                op.IsMinimizable  = false;
+                op.IsResizable    = false;
+            }
+        }
+        catch { /* best-effort */ }
+
+        RootGrid.KeyDown += OnKeyDown;
+    }
+
+    // ----------------------------------------------------------------- theme / updates
+
+    public void ApplyTheme(ElementTheme theme) => RootGrid.RequestedTheme = theme;
+
+    /// <summary>Updates the current and preview lines shown in the window.</summary>
+    public void UpdateLines(string current, string preview)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            CurrentLineText.Text = string.IsNullOrEmpty(current) ? "(waiting…)" : current;
+            PreviewLineText.Text = string.IsNullOrEmpty(preview) ? "(end of script)" : preview;
+        });
+    }
+
+    /// <summary>Updates the sender address used for sending commands back to PC 2.</summary>
+    public void UpdateSenderAddress(string? address)
+        => _senderAddress = address;
+
+    // ----------------------------------------------------------------- command buttons
+
+    private async void BackButton_Click(object sender, RoutedEventArgs e)
+        => await SendCommandAsync("previous");
+
+    private async void ResendButton_Click(object sender, RoutedEventArgs e)
+        => await SendCommandAsync("resend");
+
+    private async System.Threading.Tasks.Task SendCommandAsync(string cmd)
+    {
+        if (App.Sender is null || string.IsNullOrEmpty(_senderAddress)) return;
+
+        try
+        {
+            // _senderAddress is "host:port" — split out the port.
+            var parts = _senderAddress.Split(':');
+            var host  = parts[0];
+            var port  = parts.Length > 1 && int.TryParse(parts[1], out var p)
+                ? p : Services.SettingsService.Current.Port;
+
+            // Use the active demo peer's bearer token if available.
+            var token = App.State.DemoPeer?.BearerToken ?? "";
+            await App.Sender.SendDemoCmdAsync(host, port, token, cmd).ConfigureAwait(false);
+        }
+        catch { /* best-effort — must not crash during a live demo */ }
+    }
+
+    // ----------------------------------------------------------------- keyboard
+
+    private async void OnKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        var ctrl  = Microsoft.UI.Input.InputKeyboardSource
+            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control)
+            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+        var shift = Microsoft.UI.Input.InputKeyboardSource
+            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift)
+            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+
+        if (!ctrl || !shift) return;
+
+        switch (e.Key)
+        {
+            case Windows.System.VirtualKey.Left:
+                e.Handled = true;
+                await SendCommandAsync("previous");
+                break;
+            case Windows.System.VirtualKey.R:
+                e.Handled = true;
+                await SendCommandAsync("resend");
+                break;
+        }
+    }
+
+    // ----------------------------------------------------------------- DPI
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern uint GetDpiForWindow(IntPtr hWnd);
+
+    private double GetScaleFactor()
+    {
+        try
+        {
+            var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            return GetDpiForWindow(hwnd) / 96.0;
+        }
+        catch { return 1.0; }
+    }
+}

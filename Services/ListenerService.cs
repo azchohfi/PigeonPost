@@ -319,6 +319,34 @@ public sealed class ListenerService : IDisposable
                 sourceIp);
 
             var clipboardAction = ctx.Request.Headers["clipboard"];
+
+            // Demo-preview: carries the current + next script lines for DemoReceiverWindow.
+            // Must be checked BEFORE the clipboard header so a combined request
+            // (clipboard: send + demo-push: true) is handled separately.
+            var demoPreview = ctx.Request.Headers["demo-preview"];
+            var demoCurrent = ctx.Request.Headers["demo-current"];
+            if (demoPreview != null || demoCurrent != null)
+            {
+                var current    = demoCurrent != null ? Uri.UnescapeDataString(demoCurrent) : "";
+                var preview    = demoPreview != null ? Uri.UnescapeDataString(demoPreview) : "";
+                var senderPort = ctx.Request.Headers["demo-sender-port"] ?? "";
+                var senderAddr = string.IsNullOrEmpty(senderPort)
+                    ? sourceIp
+                    : $"{sourceIp}:{senderPort}";
+                _state.EmitDemoUpdate(current, preview, senderAddr);
+                await WriteAsync(ctx, 200, "ok");
+                return;
+            }
+
+            // Demo-cmd: navigation command sent from the receiver back to the sender PC.
+            var demoCmd = ctx.Request.Headers["demo-cmd"];
+            if (!string.IsNullOrEmpty(demoCmd))
+            {
+                _state.EmitDemoCommand(demoCmd);
+                await WriteAsync(ctx, 200, "ok");
+                return;
+            }
+
             if (!string.IsNullOrEmpty(clipboardAction))
             {
                 await HandleClipboardAsync(ctx, clipboardAction, sourceIp);
@@ -385,10 +413,20 @@ public sealed class ListenerService : IDisposable
                 var text = ExtractText(raw);
                 await SetClipboardOnUiAsync(text);
                 _state.IncrementClipboardSends();
-                _state.EmitClipboardReceived(text, sourceIp);
-                _state.Emit(LogLevel.Clipboard,
-                    $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
-                App.Webhook?.FireClipboardAsync(text, sourceIp);
+
+                // demo-push: silent push — suppress notification and history entry so
+                // the presenter's screen stays clean during a live demo.
+                var isDemoPush = string.Equals(
+                    ctx.Request.Headers["demo-push"], "true", StringComparison.OrdinalIgnoreCase);
+
+                if (!isDemoPush)
+                {
+                    _state.EmitClipboardReceived(text, sourceIp);
+                    _state.Emit(LogLevel.Clipboard,
+                        $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
+                    App.Webhook?.FireClipboardAsync(text, sourceIp);
+                }
+
                 await WriteAsync(ctx, 200, "Data copied to clipboard");
                 break;
             }

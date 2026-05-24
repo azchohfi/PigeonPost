@@ -162,6 +162,90 @@ public sealed class PeerSendService : IDisposable
         }
     }
 
+    /// <summary>
+    /// Sends <paramref name="text"/> to the peer's clipboard silently (no toast
+    /// notification on the receiving PC). Used by Demo/Presentation Mode to push
+    /// the current script line. The receiver suppresses notifications on seeing
+    /// the <c>demo-push: true</c> header.
+    /// </summary>
+    public async Task<(bool Ok, string Error)> SendDemoClipboardAsync(PeerEntry peer, string text)
+    {
+        try
+        {
+            using var req = BuildRequest(peer);
+            req.Method  = HttpMethod.Post;
+            req.Headers.Add("clipboard",  "send");
+            req.Headers.Add("demo-push",  "true");
+            req.Content = new StringContent(text, System.Text.Encoding.UTF8, "text/plain");
+
+            using var resp = await _http.SendAsync(req).ConfigureAwait(false);
+            return resp.IsSuccessStatusCode ? (true, "") : (false, $"HTTP {(int)resp.StatusCode}");
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Sends a demo-preview update to the peer so its <c>DemoReceiverWindow</c> can
+    /// display the current and next script lines.
+    /// </summary>
+    /// <param name="currentLine">The line just pushed to the clipboard.</param>
+    /// <param name="previewLine">The next line coming up in the script.</param>
+    /// <param name="senderPort">This PC's HTTP listener port so the receiver can send commands back.</param>
+    public async Task<(bool Ok, string Error)> SendDemoPreviewAsync(
+        PeerEntry peer, string currentLine, string previewLine, int senderPort)
+    {
+        try
+        {
+            using var req = BuildRequest(peer);
+            req.Method  = HttpMethod.Post;
+            req.Headers.Add("demo-current",     Uri.EscapeDataString(currentLine));
+            req.Headers.Add("demo-preview",     Uri.EscapeDataString(previewLine));
+            req.Headers.Add("demo-sender-port", senderPort.ToString());
+            req.Content = new StringContent(string.Empty);
+
+            using var resp = await _http.SendAsync(req).ConfigureAwait(false);
+            return resp.IsSuccessStatusCode ? (true, "") : (false, $"HTTP {(int)resp.StatusCode}");
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Sends a navigation command back to the demo script sender
+    /// (e.g. <c>"resend"</c>, <c>"previous"</c>, <c>"next"</c>).
+    /// </summary>
+    public async Task<(bool Ok, string Error)> SendDemoCmdAsync(
+        string host, int port, string bearerToken, string cmd)
+    {
+        try
+        {
+            var req = new HttpRequestMessage
+            {
+                RequestUri = new Uri($"http://{host}:{port}/"),
+                Method     = HttpMethod.Post,
+            };
+
+            if (!string.IsNullOrEmpty(bearerToken))
+                req.Headers.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", bearerToken);
+
+            req.Headers.Add("demo-cmd", cmd);
+            req.Content = new StringContent(string.Empty);
+
+            using var resp = await _http.SendAsync(req).ConfigureAwait(false);
+            return resp.IsSuccessStatusCode ? (true, "") : (false, $"HTTP {(int)resp.StatusCode}");
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
+    }
+
     // ----------------------------------------------------------------- helpers
 
     /// <summary>

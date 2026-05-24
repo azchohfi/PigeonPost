@@ -127,6 +127,18 @@ public partial class MainViewModel : ObservableObject
     /// <summary>Whether a Tailscale IP was detected on the last network scan. Drives row visibility.</summary>
     [ObservableProperty] private bool _tailscaleConnected;
 
+    /// <summary>Whether Demo/Presentation Mode is currently active. Drives the amber demo banner.</summary>
+    [ObservableProperty] private bool   _demoModeActive;
+
+    /// <summary>Display name of the peer currently targeted by Demo Mode.</summary>
+    [ObservableProperty] private string _demoPeerName = "";
+
+    /// <summary>
+    /// Drives the demo-mode banner Visibility via x:Bind.
+    /// </summary>
+    public Microsoft.UI.Xaml.Visibility DemoBannerVisibility =>
+        _demoModeActive ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
+
     /// <summary>
     /// Drives the Tailscale row Visibility via x:Bind — same pattern as <see cref="UpdateBannerVisibility"/>.
     /// </summary>
@@ -402,9 +414,56 @@ public partial class MainViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Exits the application. Sets the quit flag on the host window so the
-    /// minimize-to-tray close handler lets the window actually close.
+    /// Activates Demo/Presentation Mode targeting <paramref name="peer"/>.
+    /// Updates the amber banner and starts the clipboard watcher on PC 2.
+    /// Safe to call from any thread.
     /// </summary>
+    public void StartDemo(PeerEntry peer)
+    {
+        _ui.TryEnqueue(() =>
+        {
+            _state.SetDemoMode(true, peer);
+            App.ClipboardWatcher?.Start(peer);
+            DemoModeActive = true;
+            DemoPeerName   = peer.Name;
+            OnPropertyChanged(nameof(DemoBannerVisibility));
+            _state.Emit(LogLevel.Info, $"Demo Mode activated → {peer.Name}");
+        });
+    }
+
+    /// <summary>
+    /// Deactivates Demo/Presentation Mode, stops the clipboard watcher, and
+    /// hides the amber banner.  Safe to call from any thread.
+    /// </summary>
+    public void StopDemo()
+    {
+        _ui.TryEnqueue(() =>
+        {
+            App.ClipboardWatcher?.Stop();
+            _state.SetDemoMode(false, null);
+            DemoModeActive = false;
+            DemoPeerName   = "";
+            OnPropertyChanged(nameof(DemoBannerVisibility));
+            _state.Emit(LogLevel.Info, "Demo Mode deactivated");
+        });
+    }
+
+    /// <summary>
+    /// Relay command wired to the "✕" button inside the demo banner.
+    /// Calls <see cref="StopDemo"/> and un-toggles the demo peer toggle button
+    /// via the <see cref="AppState.DemoModeStopped"/> event so PeersWindow can
+    /// reset the toggle button without a direct window reference.
+    /// </summary>
+    [RelayCommand]
+    private void StopDemoMode()
+    {
+        if (_state.DemoPeer is PeerEntry peer)
+            peer.IsInDemoMode = false;
+        StopDemo();
+    }
+
+    /// <summary>Exits the application. Sets the quit flag on the host window so the
+    /// minimize-to-tray close handler lets the window actually close.</summary>
     [RelayCommand]
     private void Quit()
     {

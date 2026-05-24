@@ -97,6 +97,10 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
+                                            <!-- Col 8: Demo Mode toggle (requires bearer token) -->
+                                            <ColumnDefinition Width="Auto"/>
+                                            <!-- Col 9: Open demo script sender window -->
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                             <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold"
@@ -169,6 +173,34 @@
                                                     </StackPanel>
                                                 </Flyout>
                                             </Button.Flyout>
+                                        </Button>
+                                        <!--
+                                            Demo Mode toggle: activates silent clipboard push to this peer.
+                                            Requires a bearer token to be set — disabled otherwise.
+                                            Only one peer can be in demo mode at a time.
+                                        -->
+                                        <ToggleButton Grid.Column="8"
+                                                      IsChecked="{x:Bind IsInDemoMode, Mode=TwoWay}"
+                                                      IsEnabled="{x:Bind HasBearerToken, Mode=OneWay}"
+                                                      Tag="{x:Bind}"
+                                                      VerticalAlignment="Center"
+                                                      Checked="DemoToggle_Changed"
+                                                      Unchecked="DemoToggle_Changed"
+                                                      ToolTipService.ToolTip="Demo / Presentation Mode — silently push clipboard to this peer (requires bearer token)">
+                                            <FontIcon Glyph="&#xE714;" FontSize="14"/>
+                                        </ToggleButton>
+                                        <!--
+                                            Demo Script button: opens the DemoSenderWindow for structured
+                                            script-line navigation. Only shown when this peer is the active
+                                            demo target.
+                                        -->
+                                        <Button Grid.Column="9"
+                                                Tag="{x:Bind}"
+                                                VerticalAlignment="Center"
+                                                IsEnabled="{x:Bind IsInDemoMode, Mode=OneWay}"
+                                                Click="DemoScriptButton_Click"
+                                                ToolTipService.ToolTip="Open demo script sender (send script lines one by one)">
+                                            <FontIcon Glyph="&#xE8A5;" FontSize="14"/>
                                         </Button>
                                     </Grid>
                                 </DataTemplate>

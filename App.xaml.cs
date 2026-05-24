@@ -61,6 +61,12 @@ public partial class App : Application
     /// <summary>Periodically pings remote peers that have <c>KeepAlive</c> enabled.</summary>
     public static PeerKeepAliveService? PeerKeepAlive { get; private set; }
 
+    /// <summary>
+    /// Watches the Windows clipboard during Demo/Presentation Mode (PC 2/sender role)
+    /// and silently pushes new text to the designated demo peer.
+    /// </summary>
+    public static ClipboardWatcherService? ClipboardWatcher { get; private set; }
+
     private MainWindow? _window;
 
     public App()
@@ -147,6 +153,10 @@ public partial class App : Application
 
         // HTTP client for pushing clipboard / files to remote PigeonPost peers.
         Sender = new PeerSendService(State);
+
+        // Clipboard watcher for Demo/Presentation Mode — started/stopped by MainViewModel.
+        if (Sender is not null)
+            ClipboardWatcher = new ClipboardWatcherService(Sender, _window.DispatcherQueue);
 
         // Webhook service: fires HTTP POST on file/clipboard receive events.
         Webhook = new WebhookService();
@@ -366,6 +376,8 @@ public partial class App : Application
     private static void OnLogEntryForNotification(LogEntry entry)
     {
         if (!SettingsService.Current.NotifyOnReceive) return;
+        // Suppress toasts while Demo Mode is active — screen is being shared/projected.
+        if (State.DemoMode) return;
         if (entry.Level is not (LogLevel.Clipboard or LogLevel.File)) return;
         ShowToast("PigeonPost — item received", entry.Message, entry.SourceIp ?? "");
     }

@@ -47,7 +47,18 @@ public sealed partial class PeerEntry : ObservableObject
     /// <see cref="Services.SettingsService.Load"/>.
     /// </summary>
     [JsonIgnore]
-    public string BearerToken { get; set; } = "";
+    [ObservableProperty]
+    private string _bearerToken = "";
+
+    /// <summary>
+    /// <c>true</c> when this peer has a bearer token configured.
+    /// Drives the Demo-Mode toggle button's <c>IsEnabled</c> state in the Peers window.
+    /// </summary>
+    [JsonIgnore]
+    public bool HasBearerToken => !string.IsNullOrEmpty(_bearerToken);
+
+    partial void OnBearerTokenChanged(string value)
+        => OnPropertyChanged(nameof(HasBearerToken));
 
     /// <summary>
     /// When <c>true</c> this PC periodically sends a <c>keepawake: ping</c> request to
@@ -72,6 +83,14 @@ public sealed partial class PeerEntry : ObservableObject
     /// </summary>
     [ObservableProperty]
     private string _group = "";
+
+    /// <summary>
+    /// <c>true</c> while this peer is the active target of Demo/Presentation Mode.
+    /// Not persisted — runtime-only UI state.
+    /// </summary>
+    [JsonIgnore]
+    [ObservableProperty]
+    private bool _isInDemoMode;
 
     /// <summary>
     /// Formatted <c>host:port</c> string for display in the UI.
