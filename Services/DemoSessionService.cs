@@ -78,28 +78,29 @@ public sealed class DemoSessionService
 
     // ----------------------------------------------------------------- navigation
 
-    /// <summary>Advances to the next line, sends it, and fires <see cref="PositionChanged"/>.</summary>
+    /// <summary>Advances to the next line, fires <see cref="PositionChanged"/> immediately, then sends.</summary>
     public async Task NextAsync()
     {
         if (_currentIndex >= _lines.Count - 1) return;
         _currentIndex++;
-        await SendCurrentAsync().ConfigureAwait(false);
         PositionChanged?.Invoke(this, EventArgs.Empty);
+        await SendCurrentAsync().ConfigureAwait(false);
     }
 
-    /// <summary>Goes back one line, sends it, and fires <see cref="PositionChanged"/>.</summary>
+    /// <summary>Goes back one line, fires <see cref="PositionChanged"/> immediately, then sends.</summary>
     public async Task PreviousAsync()
     {
         if (_currentIndex <= 0) return;
         _currentIndex--;
-        await SendCurrentAsync().ConfigureAwait(false);
         PositionChanged?.Invoke(this, EventArgs.Empty);
+        await SendCurrentAsync().ConfigureAwait(false);
     }
 
     /// <summary>Resends the current line without moving the position.</summary>
     public async Task ResendAsync()
     {
         if (_currentIndex < 0) return;
+        PositionChanged?.Invoke(this, EventArgs.Empty);
         await SendCurrentAsync().ConfigureAwait(false);
     }
 
