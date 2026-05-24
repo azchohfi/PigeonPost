@@ -38,6 +38,9 @@ public sealed class DemoSessionService
     public string CurrentLine =>
         _currentIndex >= 0 && _currentIndex < _lines.Count ? _lines[_currentIndex] : "";
 
+    public string PreviousLine =>
+        _currentIndex > 0 ? _lines[_currentIndex - 1] : "";
+
     public string PreviewLine =>
         _currentIndex + 1 < _lines.Count ? _lines[_currentIndex + 1] : "(end of script)";
 

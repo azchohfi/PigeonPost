@@ -11,8 +11,8 @@
     <!--
         Always-on-top compact window shown on PC 1 (the presenter / projector PC).
         Displays the text that was just pushed to the clipboard (current line) and a
-        preview of the next line. Two command buttons let the presenter send navigation
-        commands back to PC 2 without touching the keyboard during a live demo.
+        preview of the next line. Three command buttons let the presenter fully control
+        the demo script from PC 1 without touching PC 2.
     -->
     <Grid x:Name="RootGrid"
           Padding="12" RowSpacing="10"
@@ -62,26 +62,28 @@
         <!-- ============ Action buttons ============ -->
         <Grid Grid.Row="4">
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                <!--
-                    "← Back" sends demo-cmd: previous to PC 2.
-                    Shortcut: Ctrl+Shift+Left
-                -->
+                <!-- "← Back"   Ctrl+Shift+Left -->
                 <Button x:Name="BackButton" Click="BackButton_Click"
-                        ToolTipService.ToolTip="Ask sender to go back one line (Ctrl+Shift+Left)">
+                        ToolTipService.ToolTip="Previous line (Ctrl+Shift+←)">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <FontIcon Glyph="&#xE760;" FontSize="13"/>
                         <TextBlock Text="Back" VerticalAlignment="Center" FontSize="12"/>
                     </StackPanel>
                 </Button>
-                <!--
-                    "↺ Resend" sends demo-cmd: resend to PC 2.
-                    Shortcut: Ctrl+Shift+R
-                -->
+                <!-- "↺ Resend"  Ctrl+Shift+R -->
                 <Button x:Name="ResendButton" Click="ResendButton_Click"
-                        ToolTipService.ToolTip="Ask sender to resend current line (Ctrl+Shift+R)">
+                        ToolTipService.ToolTip="Resend current line (Ctrl+Shift+R)">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <FontIcon Glyph="&#xE72C;" FontSize="13"/>
                         <TextBlock Text="Resend" VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+                </Button>
+                <!-- "Next →"   Ctrl+Shift+Right -->
+                <Button x:Name="NextButton" Click="NextButton_Click"
+                        ToolTipService.ToolTip="Next line (Ctrl+Shift+→)">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Next" VerticalAlignment="Center" FontSize="12"/>
+                        <FontIcon Glyph="&#xE761;" FontSize="13"/>
                     </StackPanel>
                 </Button>
             </StackPanel>

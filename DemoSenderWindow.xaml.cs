@@ -142,10 +142,15 @@ public sealed partial class DemoSenderWindow : Window
         var idx       = _session.CurrentIndex;
         var total     = _session.TotalLines;
 
-        PositionLabel.Text   = hasLines ? $"Line {idx + 1} of {total}" : "No script loaded";
-        PrevButton.IsEnabled = hasLines && idx > 0;
-        NextButton.IsEnabled = hasLines && idx < total - 1;
+        PositionLabel.Text     = hasLines ? $"Line {idx + 1} of {total}" : "No script loaded";
+        PrevButton.IsEnabled   = hasLines && idx > 0;
+        NextButton.IsEnabled   = hasLines && idx < total - 1;
         ResendButton.IsEnabled = hasLines && idx >= 0;
+
+        // Update context panel
+        ContextPrevText.Text    = hasLines && idx > 0        ? _session.PreviousLine : "—";
+        ContextCurrentText.Text = hasLines && idx >= 0       ? _session.CurrentLine  : "(no script)";
+        ContextNextText.Text    = hasLines && idx < total - 1 ? _session.PreviewLine  : "(end of script)";
 
         if (hasLines && idx >= 0 && idx < _lines.Count)
             ScriptLinesList.SelectedIndex = idx;

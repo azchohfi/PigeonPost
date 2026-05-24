@@ -10,10 +10,11 @@ namespace PigeonPost;
 /// <summary>
 /// Always-on-top compact window shown on PC 1 (the presenter / projector PC).
 /// Displays the most-recently-received demo clipboard line and a preview of the next line.
-/// Allows the presenter to send navigation commands back to PC 2 without touching the keyboard.
+/// The presenter can fully control the demo script from here without touching PC 2.
 ///
 /// Hotkeys (when this window has focus):
 ///   Ctrl+Shift+Left  — previous line
+///   Ctrl+Shift+Right — next line
 ///   Ctrl+Shift+R     — resend current line
 /// </summary>
 public sealed partial class DemoReceiverWindow : Window
@@ -74,6 +75,9 @@ public sealed partial class DemoReceiverWindow : Window
     private async void ResendButton_Click(object sender, RoutedEventArgs e)
         => await SendCommandAsync("resend");
 
+    private async void NextButton_Click(object sender, RoutedEventArgs e)
+        => await SendCommandAsync("next");
+
     private async System.Threading.Tasks.Task SendCommandAsync(string cmd)
     {
         if (App.Sender is null || string.IsNullOrEmpty(_senderAddress)) return;
@@ -111,6 +115,10 @@ public sealed partial class DemoReceiverWindow : Window
             case Windows.System.VirtualKey.Left:
                 e.Handled = true;
                 await SendCommandAsync("previous");
+                break;
+            case Windows.System.VirtualKey.Right:
+                e.Handled = true;
+                await SendCommandAsync("next");
                 break;
             case Windows.System.VirtualKey.R:
                 e.Handled = true;
