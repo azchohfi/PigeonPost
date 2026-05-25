@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>When enabled, Hyper-V, VMware, and VirtualBox virtual switch adapters are ignored when choosing the listen address and binding the HTTP server. Disable only if you intentionally want PigeonPost to listen on a virtual adapter IP.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Listening port (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Default: 2560. A restart of the listener is required for the change to take effect (applied automatically on Save).</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Add Firewall Rule</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Add an inbound Windows Firewall rule for PigeonPost (requires administrator permission)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost needs an inbound Windows Firewall rule to accept connections from peers on the LAN.</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Checking firewall…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>Firewall rule is configured for port {0}</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>No firewall rule found for port {0} — peers on the LAN cannot connect</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>Adding firewall rule…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>Firewall rule was not added (administrator permission required)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Enable webhook notifications</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>Webhook URL</value></data>

@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Se abilitato, gli adattatori virtuali di Hyper-V, VMware e VirtualBox vengono ignorati nella scelta dell'indirizzo di ascolto. Disabilitare solo se si desidera che PigeonPost ascolti su un IP di adattatore virtuale.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Porta di ascolto (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Predefinita: 2560. È necessario riavviare il listener (applicato automaticamente al salvataggio).</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Aggiungi regola firewall</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Aggiungere una regola del firewall di Windows in entrata per PigeonPost (richiede autorizzazioni di amministratore)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost richiede una regola del firewall di Windows in entrata per accettare connessioni dai peer sulla rete locale.</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Verifica del firewall in corso…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>La regola del firewall è configurata per la porta {0}</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>Nessuna regola del firewall trovata per la porta {0} — i peer sulla rete locale non possono connettersi</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>Aggiunta della regola del firewall in corso…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>La regola del firewall non è stata aggiunta (sono richieste autorizzazioni di amministratore)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Abilita notifiche webhook</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>URL webhook</value></data>

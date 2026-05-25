@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Cuando está activado, los adaptadores virtuales de Hyper-V, VMware y VirtualBox se ignoran al elegir la dirección de escucha. Desactivar solo si desea que PigeonPost escuche en una IP de adaptador virtual.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Puerto de escucha (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Predeterminado: 2560. Se requiere reiniciar el listener (se aplica automáticamente al guardar).</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Agregar regla de firewall</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Agregar una regla de firewall de Windows entrante para PigeonPost (requiere permisos de administrador)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost necesita una regla de firewall de Windows entrante para aceptar conexiones de otros equipos en la red local.</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Comprobando firewall…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>La regla de firewall está configurada para el puerto {0}</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>No se encontró ninguna regla de firewall para el puerto {0} — los equipos de la red local no pueden conectarse</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>Agregando regla de firewall…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>No se agregó la regla de firewall (se requieren permisos de administrador)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Habilitar notificaciones webhook</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>URL del webhook</value></data>

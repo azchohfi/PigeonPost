@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Wenn aktiviert, werden virtuelle Adapter von Hyper-V, VMware und VirtualBox bei der Auswahl der Abhöradresse ignoriert. Nur deaktivieren, wenn PigeonPost bewusst auf einer virtuellen Adapter-IP lauschen soll.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Lauschport (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Standard: 2560. Ein Neustart des Listeners ist erforderlich (wird automatisch beim Speichern angewendet).</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Firewall-Regel hinzufügen</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Eine eingehende Windows-Firewall-Regel für PigeonPost hinzufügen (erfordert Administratorrechte)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost benötigt eine eingehende Windows-Firewall-Regel, um Verbindungen von Peers im LAN zu akzeptieren.</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Firewall wird überprüft…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>Firewall-Regel für Port {0} ist konfiguriert</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>Keine Firewall-Regel für Port {0} gefunden — Peers im LAN können keine Verbindung herstellen</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>Firewall-Regel wird hinzugefügt…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>Firewall-Regel wurde nicht hinzugefügt (Administratorrechte erforderlich)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Webhook-Benachrichtigungen aktivieren</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>Webhook-URL</value></data>

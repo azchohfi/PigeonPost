@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Quand activé, les adaptateurs virtuels Hyper-V, VMware et VirtualBox sont ignorés lors du choix de l'adresse d'écoute. Désactiver uniquement si vous souhaitez que PigeonPost écoute sur une IP d'adaptateur virtuel.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Port d'écoute (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Par défaut : 2560. Un redémarrage du listener est nécessaire (appliqué automatiquement à l'enregistrement).</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Ajouter une règle de pare-feu</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ajouter une règle de pare-feu Windows entrante pour PigeonPost (nécessite des droits d'administrateur)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost nécessite une règle de pare-feu Windows entrante pour accepter les connexions des pairs sur le réseau local.</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Vérification du pare-feu…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>La règle de pare-feu est configurée pour le port {0}</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>Aucune règle de pare-feu trouvée pour le port {0} — les pairs du réseau local ne peuvent pas se connecter</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>Ajout de la règle de pare-feu…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>La règle de pare-feu n'a pas été ajoutée (droits d'administrateur requis)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Activer les notifications webhook</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>URL du webhook</value></data>

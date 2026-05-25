@@ -6,8 +6,10 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using PigeonPost.Services;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Pickers;
@@ -58,10 +60,11 @@ public sealed partial class SettingsWindow : Window
 
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
-        RootGrid.Loaded += (_, _) =>
+        RootGrid.Loaded += async (_, _) =>
         {
             Services.LocalizationService.ApplyLanguage(RootGrid);
             Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            await CheckFirewallStatusAsync();
         };
 
         try
@@ -224,6 +227,72 @@ public sealed partial class SettingsWindow : Window
             return true;
         }
         catch { return false; }
+    }
+
+    // ── Firewall ──────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Checks whether a Windows Firewall inbound rule for the configured port exists
+    /// and updates the status icon, text, and button visibility accordingly.
+    /// </summary>
+    private async Task CheckFirewallStatusAsync()
+    {
+        var port = (int)PortBox.Value;
+
+        FirewallStatusIcon.Glyph = "\uE72C";
+        FirewallStatusIcon.ClearValue(IconElement.ForegroundProperty);
+        FirewallStatusText.Text = LocalizationService.Get("FirewallStatusChecking");
+        AddFirewallRuleButton.Visibility = Visibility.Collapsed;
+
+        bool hasRule = await FirewallService.HasRuleForPortAsync(port);
+
+        if (hasRule)
+        {
+            FirewallStatusIcon.Glyph = "\uE73E";
+            FirewallStatusIcon.Foreground =
+                Application.Current.Resources["SystemFillColorSuccessBrush"] as Brush;
+            FirewallStatusText.Text = string.Format(
+                LocalizationService.Get("FirewallStatusOk"), port);
+            AddFirewallRuleButton.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            FirewallStatusIcon.Glyph = "\uE7BA";
+            FirewallStatusIcon.Foreground =
+                Application.Current.Resources["SystemFillColorCautionBrush"] as Brush;
+            FirewallStatusText.Text = string.Format(
+                LocalizationService.Get("FirewallStatusMissing"), port);
+            AddFirewallRuleButton.Visibility = Visibility.Visible;
+        }
+    }
+
+    /// <summary>
+    /// Launches an elevated process to add the inbound firewall rule for the current port,
+    /// then re-checks the status.
+    /// </summary>
+    private async void AddFirewallRuleButton_Click(object sender, RoutedEventArgs e)
+    {
+        var port = (int)PortBox.Value;
+
+        AddFirewallRuleButton.IsEnabled = false;
+        FirewallStatusIcon.Glyph = "\uE72C";
+        FirewallStatusIcon.ClearValue(IconElement.ForegroundProperty);
+        FirewallStatusText.Text = LocalizationService.Get("FirewallStatusAdding");
+
+        bool added = await FirewallService.AddRuleElevated(port);
+        AddFirewallRuleButton.IsEnabled = true;
+
+        if (!added)
+        {
+            FirewallStatusIcon.Glyph = "\uE7BA";
+            FirewallStatusIcon.Foreground =
+                Application.Current.Resources["SystemFillColorCautionBrush"] as Brush;
+            FirewallStatusText.Text = LocalizationService.Get("FirewallStatusCancelled");
+            AddFirewallRuleButton.Visibility = Visibility.Visible;
+            return;
+        }
+
+        await CheckFirewallStatusAsync();
     }
 
     // ── Cancel ───────────────────────────────────────────────────────────────
