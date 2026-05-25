@@ -9,9 +9,9 @@ files:
     type: resx
     languages_mapping:
       locale:
-        de-DE: de-DE
-        fr-FR: fr-FR
+        de: de-DE
+        fr: fr-FR
         es-ES: es-ES
-        it-IT: it-IT
-        hi-IN: hi-IN
+        it: it-IT
+        hi: hi-IN
         zh-CN: zh-CN
