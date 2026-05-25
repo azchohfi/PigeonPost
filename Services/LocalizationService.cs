@@ -179,7 +179,7 @@ public static class LocalizationService
     {
         try
         {
-            var candidate = map.TryGetValue($"{uid}/{property}", ctx);
+            var candidate = map.TryGetValue($"{uid}/{property.Replace('.', '/')}", ctx);
             return candidate?.ValueAsString is { Length: > 0 } s ? s : null;
         }
         catch { return null; }
