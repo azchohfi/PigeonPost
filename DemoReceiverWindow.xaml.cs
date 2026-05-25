@@ -13,7 +13,7 @@ namespace PigeonPost;
 /// Displays the most-recently-received demo clipboard line and a preview of the next line.
 /// The presenter can fully control the demo script from here without touching PC 2.
 ///
-/// Hotkeys (when this window has focus):
+/// Hotkeys (window-level, no focus requirement):
 ///   Ctrl+Shift+Left  — previous line
 ///   Ctrl+Shift+Right — next line
 ///   Ctrl+Shift+R     — resend current line
@@ -75,7 +75,6 @@ public sealed partial class DemoReceiverWindow : Window
         }
         catch { /* best-effort */ }
 
-        RootGrid.KeyDown += OnKeyDown;
         RootGrid.Loaded  += (_, _) => RootGrid.Focus(FocusState.Programmatic);
     }
 
@@ -143,36 +142,6 @@ public sealed partial class DemoReceiverWindow : Window
         catch (Exception ex)
         {
             App.State.Emit(LogLevel.Error, $"Demo receiver: '{cmd}' exception — {ex.Message}");
-        }
-    }
-
-    // ----------------------------------------------------------------- keyboard
-
-    private async void OnKeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        var ctrl  = Microsoft.UI.Input.InputKeyboardSource
-            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control)
-            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
-        var shift = Microsoft.UI.Input.InputKeyboardSource
-            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift)
-            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
-
-        if (!ctrl || !shift) return;
-
-        switch (e.Key)
-        {
-            case Windows.System.VirtualKey.Left:
-                e.Handled = true;
-                await SendCommandAsync("previous");
-                break;
-            case Windows.System.VirtualKey.Right:
-                e.Handled = true;
-                await SendCommandAsync("next");
-                break;
-            case Windows.System.VirtualKey.R:
-                e.Handled = true;
-                await SendCommandAsync("resend");
-                break;
         }
     }
 
