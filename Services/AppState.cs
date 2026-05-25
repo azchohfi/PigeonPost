@@ -89,13 +89,13 @@ public sealed class AppState
 
     /// <summary>
     /// Raised (from any thread) when a demo-preview update arrives on the HTTP listener.
-    /// Parameters: currentText, previewText, senderAddress (IP:port of the sender).
+    /// Parameters: currentText, previewText, senderAddress (IP:port), senderToken (bearer token for back-channel).
     /// </summary>
-    public event Action<string, string, string?>? DemoUpdateReceived;
+    public event Action<string, string, string?, string?>? DemoUpdateReceived;
 
     /// <summary>Fires <see cref="DemoUpdateReceived"/>. Safe to call from any thread.</summary>
-    public void EmitDemoUpdate(string current, string preview, string? senderAddress)
-        => DemoUpdateReceived?.Invoke(current, preview, senderAddress);
+    public void EmitDemoUpdate(string current, string preview, string? senderAddress, string? senderToken = null)
+        => DemoUpdateReceived?.Invoke(current, preview, senderAddress, senderToken);
 
     /// <summary>
     /// Raised (from any thread) when a demo-cmd header arrives (e.g. "resend", "previous").

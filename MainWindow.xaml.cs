@@ -490,20 +490,20 @@ public sealed partial class MainWindow : Window
     /// Called from any thread when the HTTP listener receives a demo-preview frame.
     /// Opens or updates the <see cref="DemoReceiverWindow"/> on the UI thread.
     /// </summary>
-    private void OnDemoUpdateReceived(string current, string preview, string? senderAddress)
+    private void OnDemoUpdateReceived(string current, string preview, string? senderAddress, string? senderToken)
     {
         DispatcherQueue.TryEnqueue(() =>
         {
             if (_demoReceiverWindow == null)
             {
-                _demoReceiverWindow = new DemoReceiverWindow(senderAddress);
+                _demoReceiverWindow = new DemoReceiverWindow(senderAddress, senderToken);
                 _demoReceiverWindow.ApplyTheme(RootGrid.RequestedTheme);
                 _demoReceiverWindow.Closed += (_, _) => _demoReceiverWindow = null;
                 _demoReceiverWindow.Activate();
             }
             else
             {
-                _demoReceiverWindow.UpdateSenderAddress(senderAddress);
+                _demoReceiverWindow.UpdateSenderAddress(senderAddress, senderToken);
                 _demoReceiverWindow.AppWindow?.Show();
             }
 

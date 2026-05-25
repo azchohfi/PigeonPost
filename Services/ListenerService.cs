@@ -329,11 +329,12 @@ public sealed class ListenerService : IDisposable
             {
                 var current    = demoCurrent != null ? Uri.UnescapeDataString(demoCurrent) : "";
                 var preview    = demoPreview != null ? Uri.UnescapeDataString(demoPreview) : "";
-                var senderPort = ctx.Request.Headers["demo-sender-port"] ?? "";
-                var senderAddr = string.IsNullOrEmpty(senderPort)
+                var senderPort  = ctx.Request.Headers["demo-sender-port"] ?? "";
+                var senderToken = ctx.Request.Headers["demo-sender-token"] ?? "";
+                var senderAddr  = string.IsNullOrEmpty(senderPort)
                     ? sourceIp
                     : $"{sourceIp}:{senderPort}";
-                _state.EmitDemoUpdate(current, preview, senderAddr);
+                _state.EmitDemoUpdate(current, preview, senderAddr, senderToken);
                 await WriteAsync(ctx, 200, "ok");
                 return;
             }
