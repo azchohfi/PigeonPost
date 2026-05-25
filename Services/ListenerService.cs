@@ -426,6 +426,11 @@ public sealed class ListenerService : IDisposable
                         $"Received \u2192 clipboard: \"{Truncate(text, 60)}\"", sourceIp);
                     App.Webhook?.FireClipboardAsync(text, sourceIp);
                 }
+                else
+                {
+                    _state.Emit(LogLevel.Info,
+                        $"Demo \u2192 clipboard: \"{Truncate(text, 40)}\"", sourceIp);
+                }
 
                 await WriteAsync(ctx, 200, "Data copied to clipboard");
                 break;

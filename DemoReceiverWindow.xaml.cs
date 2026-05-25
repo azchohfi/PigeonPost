@@ -22,6 +22,12 @@ public sealed partial class DemoReceiverWindow : Window
 {
     private string? _senderAddress;
 
+    // Guards against ApplyLanguage (Low priority) overwriting content set by UpdateLines (Normal priority).
+    // UpdateLines stores pending content here; the Loaded callback applies it after ApplyLanguage finishes.
+    private bool    _contentReady   = false;
+    private string? _pendingCurrent;
+    private string? _pendingPreview;
+
     public DemoReceiverWindow(string? senderAddress)
     {
         InitializeComponent();
@@ -33,6 +39,16 @@ public sealed partial class DemoReceiverWindow : Window
             {
                 Services.LocalizationService.ApplyLanguage(RootGrid);
                 Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+
+                // Mark ready and flush any content that arrived before the initial translation ran.
+                _contentReady = true;
+                if (_pendingCurrent != null || _pendingPreview != null)
+                {
+                    CurrentLineText.Text = string.IsNullOrEmpty(_pendingCurrent) ? "(waiting\u2026)" : _pendingCurrent;
+                    PreviewLineText.Text = string.IsNullOrEmpty(_pendingPreview) ? "(end of script)" : _pendingPreview;
+                    _pendingCurrent = null;
+                    _pendingPreview = null;
+                }
             });
         };
 
@@ -70,7 +86,14 @@ public sealed partial class DemoReceiverWindow : Window
     {
         DispatcherQueue.TryEnqueue(() =>
         {
-            CurrentLineText.Text = string.IsNullOrEmpty(current) ? "(waiting…)" : current;
+            if (!_contentReady)
+            {
+                // ApplyLanguage hasn't run yet — store for when it does.
+                _pendingCurrent = current;
+                _pendingPreview = preview;
+                return;
+            }
+            CurrentLineText.Text = string.IsNullOrEmpty(current) ? "(waiting\u2026)" : current;
             PreviewLineText.Text = string.IsNullOrEmpty(preview) ? "(end of script)" : preview;
         });
     }

@@ -1,0 +1,104 @@
+name: Improve Translations
+
+# Manually triggered from the Actions tab.
+# Can also be wired up to run automatically on push to main when
+# Strings/en-US/Resources.resw changes (uncomment the push trigger below).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: |
+          Translation mode:
+            all  — re-translate EVERY key (improves existing translations)
+            new  — only fill keys that are missing in the target file
+        required: true
+        default: new
+        type: choice
+        options:
+          - new
+          - all
+      languages:
+        description: |
+          Comma-separated language tags to process, e.g. "de-DE,fr-FR".
+          Leave blank to process ALL target languages.
+        required: false
+        default: ""
+
+  # Uncomment to auto-run on every push that touches the source strings:
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "Strings/en-US/Resources.resw"
+
+jobs:
+  translate:
+    name: Translate .resw files
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openai
+
+      - name: Run translation script
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL:   gpt-4o-mini
+        run: |
+          python tools/translate_resw.py \
+            --mode "${{ github.event.inputs.mode || 'new' }}" \
+            --lang "${{ github.event.inputs.languages }}"
+
+      - name: Check for changes
+        id: diff
+        run: |
+          git diff --quiet Strings/ && echo "changed=false" >> "$GITHUB_OUTPUT" \
+                                     || echo "changed=true"  >> "$GITHUB_OUTPUT"
+
+      - name: Create pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: "chore/ai-translations-${{ github.run_id }}"
+          commit-message: "chore(i18n): AI-assisted translation update (${{ github.event.inputs.mode || 'new' }} mode)"
+          title: "chore(i18n): AI translation update — ${{ github.event.inputs.mode || 'new' }} mode"
+          body: |
+            ## AI-assisted translation update
+
+            **Mode:** `${{ github.event.inputs.mode || 'new' }}`
+            **Languages:** `${{ github.event.inputs.languages || 'all' }}`
+            **Model:** `gpt-4o-mini`
+
+            ### What this PR contains
+            - In **`all` mode**: every existing string was re-translated for improved quality
+            - In **`new` mode**: only strings missing from target language files were added
+
+            ### Review checklist
+            Please have a native speaker review each language before merging:
+            - [ ] de-DE (German)
+            - [ ] fr-FR (French)
+            - [ ] es-ES (Spanish)
+            - [ ] it-IT (Italian)
+            - [ ] zh-CN (Simplified Chinese)
+            - [ ] hi-IN (Hindi)
+
+            > Machine translations are a starting point. Native-speaker review is recommended
+            > before merging, especially for `all` mode which replaces existing strings.
+          labels: "i18n,translations"
+          draft: true
+
+      - name: No changes detected
+        if: steps.diff.outputs.changed == 'false'
+        run: echo "All translations are already up to date — no PR needed."
