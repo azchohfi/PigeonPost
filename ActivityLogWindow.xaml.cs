@@ -40,7 +40,7 @@ public sealed partial class ActivityLogWindow : Window
         ViewModel = viewModel;
         InitializeComponent();
         LocalizationService.ApplyFlowDirection(RootGrid);
-        LocalizationService.ApplyLanguage(RootGrid);
+        RootGrid.Loaded += (_, _) => LocalizationService.ApplyLanguage(RootGrid);
 
         try
         {

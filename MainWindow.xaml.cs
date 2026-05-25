@@ -69,7 +69,7 @@ public sealed partial class MainWindow : Window
         ViewModel = new MainViewModel(state, DispatcherQueue);
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
-        Services.LocalizationService.ApplyLanguage(RootGrid);
+        RootGrid.Loaded += (_, _) => Services.LocalizationService.ApplyLanguage(RootGrid);
 
         ViewModel.HostWindow = this;
         Title = "PigeonPost";
