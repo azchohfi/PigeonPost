@@ -82,18 +82,27 @@
         <Grid Grid.Row="4">
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
                 <Button x:Uid="PrevButton" x:Name="PrevButton" Click="PrevButton_Click" IsEnabled="False" ToolTipService.ToolTip="Previous line (also: Ctrl+Shift+Left)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Control,Shift" Key="Left" />
+                    </Button.KeyboardAccelerators>
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <FontIcon Glyph="" FontSize="14" />
                         <TextBlock x:Uid="PrevButtonLabel" Text="Prev" VerticalAlignment="Center" x:Name="PrevButtonLabel" />
                     </StackPanel>
                 </Button>
                 <Button x:Uid="ResendButton" x:Name="ResendButton" Click="ResendButton_Click" IsEnabled="False" ToolTipService.ToolTip="Resend current line (also: Ctrl+Shift+R)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Control,Shift" Key="R" />
+                    </Button.KeyboardAccelerators>
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <FontIcon Glyph="" FontSize="14" />
                         <TextBlock x:Uid="ResendButtonLabel" Text="Resend" VerticalAlignment="Center" x:Name="ResendButtonLabel" />
                     </StackPanel>
                 </Button>
                 <Button x:Uid="NextButton" x:Name="NextButton" Click="NextButton_Click" IsEnabled="False" Style="{ThemeResource AccentButtonStyle}" ToolTipService.ToolTip="Next line (also: Ctrl+Shift+Right)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Modifiers="Control,Shift" Key="Right" />
+                    </Button.KeyboardAccelerators>
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <TextBlock x:Uid="NextButtonLabel" Text="Next" VerticalAlignment="Center" x:Name="NextButtonLabel" />
                         <FontIcon Glyph="" FontSize="14" />

@@ -75,6 +75,8 @@ or any other platform.
 - **Keep Awake** — allow trusted peer PCs to prevent sleep / screensaver via `keepawake: ping`; configurable whitelist in **Settings → Keep-awake**; supports **scheduled keep-awake windows** so the PC stays awake automatically during configured time windows (e.g. `Mon-Fri 09:00-18:00`)
 - **Webhook on receive** (Settings → Webhook) — fire a JSON POST to a configured URL on every file or clipboard receive; fire-and-forget so webhook failures never delay the operation; includes a **Test webhook** button
 - **Auto-update** — checks GitHub Releases on startup and every 24 hours; shows an in-app banner when a new version is available; one click installs and restarts
+- **Multi-language UI** — fully localised in 7 languages: English (en-US), German (de-DE), French (fr-FR), Spanish (es-ES), Italian (it-IT), Hindi (hi-IN), and Simplified Chinese (zh-CN); auto-detects Windows display language or lets you choose a different language manually in **Settings → Appearance → Language**; restart required to apply
+- **Demo / Presentation Mode** — two-PC presentation tool; the sender PC loads a `.txt` script and pushes each line to the receiver's clipboard one by one; the receiver shows an always-on-top overlay with the current and next line; navigation via buttons or `Ctrl+Shift+←/→/R` on both windows
 
 ---
 
@@ -99,6 +101,50 @@ Full setup and usage details are in the [PC-to-PC Peers wiki page](https://githu
 PigeonPost includes optional **bearer token authentication** — disabled by default.
 Full details (setup, client usage, curl examples, status codes) are in the
 [HTTP API Reference → Authentication](https://github.com/holgerimbery/PigeonPost/wiki/HTTP-API-Reference#authentication) wiki page.
+
+---
+
+## Localization
+
+PigeonPost is fully localised. Every label, tooltip, and message is available in
+7 languages:
+
+| Language | Locale |
+|---|---|
+| English | `en-US` |
+| German | `de-DE` |
+| French | `fr-FR` |
+| Spanish | `es-ES` |
+| Italian | `it-IT` |
+| Hindi | `hi-IN` |
+| Simplified Chinese | `zh-CN` |
+
+Go to **Settings → Appearance → Language** to switch. Choose **Auto-detect** (follows
+your Windows display language) or select a language manually. A restart is required
+to apply the change.
+
+Want to contribute a translation? See the
+[Adding a New Language](https://github.com/holgerimbery/PigeonPost/wiki/Adding-a-New-Language)
+wiki page. All translations are `.resw` resource files — no coding required.
+
+---
+
+## Demo / Presentation Mode
+
+Demo Mode turns two PigeonPost PCs into a **presentation script runner**:
+
+- **Sender PC (PC 2)** — loads a `.txt` file (one line per slide/clip), then sends
+  each line to the receiver's clipboard on demand.
+- **Receiver PC (PC 1)** — an always-on-top overlay shows the current clipboard
+  content and a preview of the next line.
+
+Navigation works via buttons in either window or with keyboard shortcuts —
+`Ctrl+Shift+→` (next), `Ctrl+Shift+←` (back), `Ctrl+Shift+R` (resend) — on both
+the sender and receiver.
+
+Full setup and usage details are in the
+[Demo / Presentation Mode](https://github.com/holgerimbery/PigeonPost/wiki/Demo-Presentation-Mode)
+wiki page.
 
 ---
 
@@ -130,6 +176,8 @@ winget upgrade HolgerImbery.PigeonPost
 
 Download the installer for your architecture from the [latest GitHub Release](https://github.com/holgerimbery/PigeonPost/releases/latest) and run it.
 
+> ⚠️ **Beta releases** (versions with a `-beta.*` suffix) are development and testing builds published for early feedback. They may contain bugs, incomplete features, or breaking changes. For production use, always install the latest **stable** release. Beta builds are clearly marked on the Releases page.
+
 | Architecture | Installer |
 |---|---|
 | **Intel / AMD 64-bit** (most PCs) | `PigeonPost-win-x64-Setup.exe` |
@@ -154,9 +202,12 @@ Full documentation is in the [project wiki](https://github.com/holgerimbery/Pige
 | [HTTP API Reference](https://github.com/holgerimbery/PigeonPost/wiki/HTTP-API-Reference) | Clipboard operations (including images), file transfer with subfolder routing, IP allowlist, bearer authentication, status codes, and curl examples |
 | [iOS Shortcuts](https://github.com/holgerimbery/PigeonPost/wiki/iOS-Shortcuts) | Step-by-step Shortcuts setup for iPhone / iPad (English + German) |
 | [Remote Access](https://github.com/holgerimbery/PigeonPost/wiki/Remote-Access) | Tailscale setup (Windows 11 + iOS), creating a tailnet, enabling HTTPS |
+| [Localization](https://github.com/holgerimbery/PigeonPost/wiki/Localization) | Supported languages, language picker, auto-detect vs manual, contributing translations |
+| [Demo / Presentation Mode](https://github.com/holgerimbery/PigeonPost/wiki/Demo-Presentation-Mode) | Two-PC presentation tool: sender loads a script, receiver gets each line on the clipboard; navigation buttons and keyboard shortcuts |
 | [Build from Source](https://github.com/holgerimbery/PigeonPost/wiki/Build-from-Source) | Prerequisites, build & run, Velopack publish, project layout |
 | [How It Works](https://github.com/holgerimbery/PigeonPost/wiki/How-It-Works) | HTTP listener binding, bearer auth, IP allowlist, clipboard/file history, webhook, mDNS, network change handling, scheduled keep-awake, dark / light mode |
 | [PC-to-PC Peers](https://github.com/holgerimbery/PigeonPost/wiki/PC-to-PC-Peers) | Discover, save, and push clipboard / files to other PigeonPost PCs; broadcast to all peers; peer groups; scheduled keep-awake |
+| [Adding a New Language](https://github.com/holgerimbery/PigeonPost/wiki/Adding-a-New-Language) | Step-by-step guide to contribute a new locale: resource file, project entry, language picker, RTL support |
 | [Troubleshooting](https://github.com/holgerimbery/PigeonPost/wiki/Troubleshooting) | Common issues, fixes, security notes, and 401 errors |
 
 ---

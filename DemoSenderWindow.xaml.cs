@@ -54,8 +54,7 @@ public sealed partial class DemoSenderWindow : Window
         }
         catch { /* best-effort */ }
 
-        // Register keyboard shortcuts.
-        RootGrid.KeyDown += OnKeyDown;
+        // Keyboard shortcuts via KeyboardAccelerator in XAML (window-scoped).
         RootGrid.Loaded  += (_, _) => RootGrid.Focus(FocusState.Programmatic);
 
         Closed += (_, _) => _session.Detach();
@@ -106,36 +105,6 @@ public sealed partial class DemoSenderWindow : Window
 
     private async void ResendButton_Click(object sender, RoutedEventArgs e)
         => await _session.ResendAsync();
-
-    // ----------------------------------------------------------------- keyboard
-
-    private async void OnKeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        var ctrl  = Microsoft.UI.Input.InputKeyboardSource
-            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control)
-            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
-        var shift = Microsoft.UI.Input.InputKeyboardSource
-            .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift)
-            .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
-
-        if (!ctrl || !shift) return;
-
-        switch (e.Key)
-        {
-            case Windows.System.VirtualKey.Right:
-                e.Handled = true;
-                await _session.NextAsync();
-                break;
-            case Windows.System.VirtualKey.Left:
-                e.Handled = true;
-                await _session.PreviousAsync();
-                break;
-            case Windows.System.VirtualKey.R:
-                e.Handled = true;
-                await _session.ResendAsync();
-                break;
-        }
-    }
 
     // ----------------------------------------------------------------- position sync
 

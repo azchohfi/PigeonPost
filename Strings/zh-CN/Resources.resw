@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>启用后，选择监听地址和绑定 HTTP 服务器时将忽略 Hyper-V、VMware 和 VirtualBox 虚拟交换机适配器。</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>监听端口（1024 – 65535）</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>默认：2560。更改生效需要重启监听器（保存时自动应用）。</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>添加防火墙规则</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>为 PigeonPost 添加 Windows 防火墙入站规则（需要管理员权限）</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost 需要 Windows 防火墙入站规则才能接受局域网中对等设备的连接。</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>正在检查防火墙…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>端口 {0} 的防火墙规则已配置</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>未找到端口 {0} 的防火墙规则 — 局域网中的对等设备无法连接</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>正在添加防火墙规则…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>防火墙规则未添加（需要管理员权限）</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>Webhook</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>启用 Webhook 通知</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>Webhook URL</value></data>

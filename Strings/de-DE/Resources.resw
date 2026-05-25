@@ -12,8 +12,8 @@
   <data name="ListeningOnLabel.Text" xml:space="preserve"><value>Empfängt auf</value></data>
   <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
   <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Dateien empfangen</value></data>
-  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Zwischenablage-Sendungen</value></data>
-  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Zwischenablage-Lesungen</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Gesendete Clips</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Zwischenablage-Abrufe</value></data>
   <data name="UptimeLabel.Text" xml:space="preserve"><value>Betriebszeit</value></data>
   <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>Downloads öffnen</value></data>
   <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Den Downloads-Ordner öffnen, in dem empfangene Dateien gespeichert werden</value></data>
@@ -85,10 +85,10 @@
   <data name="KeepAwakeSendersLabel.Text" xml:space="preserve"><value>Erlaubte Absender (ein Gerätename pro Zeile)</value></data>
   <data name="KeepAwakeSendersDescription.Text" xml:space="preserve"><value>Leer lassen, um alle Keep-Awake-Anfragen zu blockieren, auch wenn der Schalter oben aktiviert ist.</value></data>
   <data name="KeepAwakeScheduleLabel.Text" xml:space="preserve"><value>Geplante Wachhalte-Fenster (z. B. Mo-Fr 09:00-18:00, eines pro Zeile)</value></data>
-  <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>Format: [Tage] [Start]-[Ende]. Tage: Mon Die Mit Don Fre Sam Son oder Bereiche wie Mo-Fr. Leer lassen, um automatisches geplantes Wachhalten zu deaktivieren.</value></data>
+  <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>Format: [Tage] [Start]-[Ende]. Tage: Mo Di Mi Do Fr Sa So oder Bereiche wie Mo-Fr. Leer lassen, um automatisches geplantes Wachhalten zu deaktivieren.</value></data>
   <data name="NetworkHeaderText.Text" xml:space="preserve"><value>Netzwerk</value></data>
   <data name="ExcludeVirtualAdaptersSwitch.Header" xml:space="preserve"><value>Virtuelle Netzwerkadapter ausschließen</value></data>
-  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Wenn aktiviert, werden virtuelle Adapter von Hyper-V, VMware und VirtualBox bei der Auswahl der Abhöradresse ignoriert. Nur deaktivieren, wenn PigeonPost bewusst auf einer virtuellen Adapter-IP lauschen soll.</value></data>
+  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Wenn aktiviert, werden virtuelle Adapter von Hyper-V, VMware und VirtualBox bei der Auswahl der Abhöradresse und dem Binden des HTTP-Servers ignoriert. Nur deaktivieren, wenn PigeonPost bewusst auf einer virtuellen Adapter-IP lauschen soll.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Lauschport (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Standard: 2560. Ein Neustart des Listeners ist erforderlich (wird automatisch beim Speichern angewendet).</value></data>
   <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Firewall-Regel hinzufügen</value></data>
@@ -147,7 +147,7 @@
   <data name="CancelEditButton.ToolTipService.ToolTip" xml:space="preserve"><value>Bearbeitung abbrechen</value></data>
 
   <!-- ── DemoSenderWindow ── -->
-  <data name="DemoScriptSenderTitle.Text" xml:space="preserve"><value>Demo-Skript-Absender</value></data>
+  <data name="DemoScriptSenderTitle.Text" xml:space="preserve"><value>Demo-Skript-Sender</value></data>
   <data name="LoadFileButton.ToolTipService.ToolTip" xml:space="preserve"><value>Eine .txt-Skriptdatei laden (eine Zeile pro Sendung)</value></data>
   <data name="LoadFileButtonLabel.Text" xml:space="preserve"><value>Skript laden…</value></data>
   <data name="ContextPrevLabel.Text" xml:space="preserve"><value>Vorher</value></data>

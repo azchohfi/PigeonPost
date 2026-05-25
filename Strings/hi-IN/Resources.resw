@@ -91,6 +91,14 @@
   <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>सक्षम होने पर, Hyper-V, VMware और VirtualBox वर्चुअल स्विच एडेप्टर सुनने के पते चुनते समय और HTTP सर्वर बाइंड करते समय अनदेखा किए जाते हैं।</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>सुनने का पोर्ट (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>डिफ़ॉल्ट: 2560। परिवर्तन प्रभावी होने के लिए लिस्नर को पुनः आरंभ करना होगा (सेव पर स्वतः लागू)।</value></data>
+  <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>फ़ायरवॉल नियम जोड़ें</value></data>
+  <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>PigeonPost के लिए इनबाउंड Windows फ़ायरवॉल नियम जोड़ें (व्यवस्थापक अनुमति आवश्यक)</value></data>
+  <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost को LAN पर पीयर से कनेक्शन स्वीकार करने के लिए इनबाउंड Windows फ़ायरवॉल नियम की आवश्यकता है।</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>फ़ायरवॉल जाँचा जा रहा है…</value></data>
+  <data name="FirewallStatusOk" xml:space="preserve"><value>पोर्ट {0} के लिए फ़ायरवॉल नियम कॉन्फ़िगर किया गया है</value></data>
+  <data name="FirewallStatusMissing" xml:space="preserve"><value>पोर्ट {0} के लिए कोई फ़ायरवॉल नियम नहीं मिला — LAN पर पीयर कनेक्ट नहीं हो सकते</value></data>
+  <data name="FirewallStatusAdding" xml:space="preserve"><value>फ़ायरवॉल नियम जोड़ा जा रहा है…</value></data>
+  <data name="FirewallStatusCancelled" xml:space="preserve"><value>फ़ायरवॉल नियम नहीं जोड़ा गया (व्यवस्थापक अनुमति आवश्यक)</value></data>
   <data name="WebhookHeaderText.Text" xml:space="preserve"><value>वेबहुक</value></data>
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>वेबहुक सूचनाएं सक्षम करें</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>वेबहुक URL</value></data>
