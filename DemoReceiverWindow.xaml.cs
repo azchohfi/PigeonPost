@@ -33,6 +33,7 @@ public sealed partial class DemoReceiverWindow : Window
     {
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        RootGrid.Opacity = 0;
         RootGrid.Loaded += (_, _) =>
         {
             // Defer one frame so Button templates are fully materialized before walking the visual tree.
@@ -40,6 +41,7 @@ public sealed partial class DemoReceiverWindow : Window
             {
                 Services.LocalizationService.ApplyLanguage(RootGrid);
                 Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+                RootGrid.Opacity = 1;
 
                 // Mark ready and flush any content that arrived before the initial translation ran.
                 _contentReady = true;

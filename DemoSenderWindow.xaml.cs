@@ -27,10 +27,12 @@ public sealed partial class DemoSenderWindow : Window
     {
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        RootGrid.Opacity = 0;
         RootGrid.Loaded += (_, _) =>
         {
             Services.LocalizationService.ApplyLanguage(RootGrid);
             Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            RootGrid.Opacity = 1;
         };
 
         Title = "Demo Script — PigeonPost";

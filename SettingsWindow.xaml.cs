@@ -60,10 +60,12 @@ public sealed partial class SettingsWindow : Window
 
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        RootGrid.Opacity = 0;
         RootGrid.Loaded += async (_, _) =>
         {
             Services.LocalizationService.ApplyLanguage(RootGrid);
             Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            RootGrid.Opacity = 1;
             await CheckFirewallStatusAsync();
         };
 

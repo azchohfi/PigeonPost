@@ -69,10 +69,12 @@ public sealed partial class MainWindow : Window
         ViewModel = new MainViewModel(state, DispatcherQueue);
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
+        RootGrid.Opacity = 0;
         RootGrid.Loaded += (_, _) =>
         {
             Services.LocalizationService.ApplyLanguage(RootGrid);
             Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            RootGrid.Opacity = 1;
         };
 
         ViewModel.HostWindow = this;
