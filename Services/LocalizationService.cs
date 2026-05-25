@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Holger Imbery. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -182,5 +183,44 @@ public static class LocalizationService
             return candidate?.ValueAsString is { Length: > 0 } s ? s : null;
         }
         catch { return null; }
+    }
+
+    // ── Expander lazy-content support ─────────────────────────────────────────
+
+    // Tracks expanders already subscribed so we never double-hook.
+    private static readonly HashSet<Expander> _hookedExpanders = [];
+
+    /// <summary>
+    /// Subscribes to <see cref="Expander.Expanding"/> for every <see cref="Expander"/>
+    /// currently in <paramref name="root"/>'s visual tree.  When an expander opens its
+    /// lazily-created content, <see cref="ApplyLanguage"/> is re-run on the next frame
+    /// so the newly visible elements are translated.  Also re-hooks to catch nested
+    /// expanders that become accessible after an outer one opens.
+    ///
+    /// Call this once from the <c>Loaded</c> handler, right after
+    /// <see cref="ApplyLanguage"/>.  Does nothing when no language override is saved.
+    /// </summary>
+    public static void HookExpanders(FrameworkElement root, DispatcherQueue dq)
+    {
+        if (string.IsNullOrEmpty(SettingsService.Current.Language)) return;
+        FindAndHookExpanders(root, root, dq);
+    }
+
+    private static void FindAndHookExpanders(DependencyObject node, FrameworkElement root, DispatcherQueue dq)
+    {
+        if (node is Expander exp && _hookedExpanders.Add(exp))
+        {
+            exp.Expanding += (_, _) => dq.TryEnqueue(
+                DispatcherQueuePriority.Low,
+                () =>
+                {
+                    ApplyLanguage(root);
+                    FindAndHookExpanders(root, root, dq); // pick up nested expanders now in tree
+                });
+        }
+
+        int count = VisualTreeHelper.GetChildrenCount(node);
+        for (int i = 0; i < count; i++)
+            FindAndHookExpanders(VisualTreeHelper.GetChild(node, i), root, dq);
     }
 }

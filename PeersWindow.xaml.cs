@@ -36,6 +36,7 @@ public sealed partial class PeersWindow : Window
         RootGrid.Loaded += (_, _) =>
         {
             LocalizationService.ApplyLanguage(RootGrid);
+            LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
             if (ViewModel.SavedPeers.Count > 0)
                 SavedPeersExpander.IsExpanded = true;
         };
