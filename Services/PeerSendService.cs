@@ -204,6 +204,10 @@ public sealed class PeerSendService : IDisposable
             req.Headers.Add("demo-current",     Uri.EscapeDataString(currentLine));
             req.Headers.Add("demo-preview",     Uri.EscapeDataString(previewLine));
             req.Headers.Add("demo-sender-port", senderPort.ToString());
+            // Send our own auth token so the receiver can authenticate its back-channel demo-cmd requests.
+            var senderToken = SettingsService.Current.AuthEnabled ? SettingsService.Current.AuthToken : "";
+            if (!string.IsNullOrEmpty(senderToken))
+                req.Headers.Add("demo-sender-token", senderToken);
             req.Content = new StringContent(string.Empty);
 
             using var resp = await _http.SendAsync(req).ConfigureAwait(false);
