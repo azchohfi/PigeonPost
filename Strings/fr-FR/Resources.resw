@@ -9,11 +9,11 @@
   <data name="StopDemoModeButton.ToolTipService.ToolTip" xml:space="preserve"><value>Arrêter le mode démo</value></data>
   <data name="InstallUpdateButton.Content" xml:space="preserve"><value>Installer &amp; Redémarrer</value></data>
   <data name="InstallUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Installer la mise à jour téléchargée et redémarrer PigeonPost</value></data>
-  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>À l'écoute sur</value></data>
+  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>En écoute sur</value></data>
   <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
   <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Fichiers reçus</value></data>
-  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Envois presse-papier</value></data>
-  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Lectures presse-papier</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Envois du presse-papiers</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Lectures du presse-papiers</value></data>
   <data name="UptimeLabel.Text" xml:space="preserve"><value>Durée de fonctionnement</value></data>
   <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>Ouvrir Téléchargements</value></data>
   <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir le dossier de téléchargements où les fichiers reçus sont enregistrés</value></data>
@@ -21,8 +21,8 @@
   <data name="PeersButton.ToolTipService.ToolTip" xml:space="preserve"><value>Pairs (presse-papier &amp; partage de fichiers)</value></data>
   <data name="HelpButton.ToolTipService.ToolTip" xml:space="preserve"><value>Aide / Documentation</value></data>
   <data name="SettingsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Paramètres</value></data>
-  <data name="HideToTrayButton.Content" xml:space="preserve"><value>Masquer dans la barre des tâches</value></data>
-  <data name="HideToTrayButton.ToolTipService.ToolTip" xml:space="preserve"><value>Réduire PigeonPost dans la barre des tâches — il continue de fonctionner en arrière-plan</value></data>
+  <data name="HideToTrayButton.Content" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
+  <data name="HideToTrayButton.ToolTipService.ToolTip" xml:space="preserve"><value>Réduire PigeonPost dans la zone de notification — il continue de fonctionner en arrière-plan</value></data>
   <data name="ClipboardHistoryHeaderText.Text" xml:space="preserve"><value>Historique presse-papier</value></data>
   <data name="ClearClipboardHistoryButton.Content" xml:space="preserve"><value>Effacer</value></data>
   <data name="FileTransferHistoryHeaderText.Text" xml:space="preserve"><value>Historique des transferts</value></data>
@@ -34,7 +34,7 @@
   <data name="GeneralHeaderText.Text" xml:space="preserve"><value>Général</value></data>
   <data name="AutostartSwitch.Header" xml:space="preserve"><value>Démarrer avec Windows</value></data>
   <data name="NotifyOnReceiveSwitch.Header" xml:space="preserve"><value>Afficher une notification à la réception</value></data>
-  <data name="NotifyOnReceiveDescription.Text" xml:space="preserve"><value>Affiche une notification toast Windows chaque fois qu'un élément du presse-papier ou un fichier est reçu d'un pair.</value></data>
+  <data name="NotifyOnReceiveDescription.Text" xml:space="preserve"><value>Affiche une notification Windows chaque fois qu’un élément du presse-papiers ou un fichier est reçu d’un pair.</value></data>
   <data name="FilesHeaderText.Text" xml:space="preserve"><value>Fichiers</value></data>
   <data name="SaveFilesLabel.Text" xml:space="preserve"><value>Enregistrer les fichiers reçus dans</value></data>
   <data name="BrowseButton.Content" xml:space="preserve"><value>Parcourir</value></data>
@@ -70,7 +70,7 @@
   <data name="CheckUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Vérifier s'il existe une version plus récente de PigeonPost</value></data>
   <data name="SecurityHeaderText.Text" xml:space="preserve"><value>Sécurité</value></data>
   <data name="RequireAuthSwitch.Header" xml:space="preserve"><value>Exiger l'authentification par jeton</value></data>
-  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>Jeton (envoyer dans l'en-tête Authorization)</value></data>
+  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>Jeton Bearer (à envoyer dans l’en-tête Authorization)</value></data>
   <data name="RevealTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Afficher / masquer le jeton</value></data>
   <data name="CopyTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Copier le jeton dans le presse-papier</value></data>
   <data name="RegenerateTokenButton.Content" xml:space="preserve"><value>Régénérer</value></data>
@@ -81,16 +81,16 @@
   <data name="TokenRotationDescription.Text" xml:space="preserve"><value>Un avertissement est enregistré si le jeton n'a pas été renouvelé dans cet intervalle. Mettre 0 pour désactiver.</value></data>
   <data name="KeepAwakeHeaderText.Text" xml:space="preserve"><value>Maintien en éveil</value></data>
   <data name="AllowKeepAwakeSwitch.Header" xml:space="preserve"><value>Autoriser les pairs à maintenir ce PC en éveil</value></data>
-  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>Quand activé, seuls les pairs listés ci-dessous peuvent envoyer des pings périodiques pour empêcher l'économiseur d'écran. Si aucun ping n'arrive dans les 90 secondes, le comportement de veille normal est automatiquement restauré.</value></data>
+  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>Quand cette option est activée, seuls les pairs listés ci-dessous peuvent envoyer des pings périodiques pour empêcher l’économiseur d’écran et l’extinction de l’écran sur ce PC. Si aucun ping n’arrive dans les 90 secondes, le comportement de veille normal est automatiquement restauré.</value></data>
   <data name="KeepAwakeSendersLabel.Text" xml:space="preserve"><value>Expéditeurs autorisés (un nom de machine par ligne)</value></data>
   <data name="KeepAwakeSendersDescription.Text" xml:space="preserve"><value>Laisser vide pour bloquer toutes les requêtes de maintien en éveil même si le bouton ci-dessus est activé.</value></data>
   <data name="KeepAwakeScheduleLabel.Text" xml:space="preserve"><value>Plages horaires planifiées (ex. Lun-Ven 09:00-18:00, une par ligne)</value></data>
   <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>Format : [jours] [début]-[fin]. Jours : Lun Mar Mer Jeu Ven Sam Dim ou plages comme Lun-Ven. Laisser vide pour désactiver le maintien en éveil planifié.</value></data>
   <data name="NetworkHeaderText.Text" xml:space="preserve"><value>Réseau</value></data>
   <data name="ExcludeVirtualAdaptersSwitch.Header" xml:space="preserve"><value>Exclure les adaptateurs réseau virtuels</value></data>
-  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Quand activé, les adaptateurs virtuels Hyper-V, VMware et VirtualBox sont ignorés lors du choix de l'adresse d'écoute. Désactiver uniquement si vous souhaitez que PigeonPost écoute sur une IP d'adaptateur virtuel.</value></data>
+  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Quand cette option est activée, les adaptateurs virtuels Hyper-V, VMware et VirtualBox sont ignorés lors du choix de l’adresse d’écoute et de la liaison du serveur HTTP. Désactivez cette option uniquement si vous voulez que PigeonPost écoute sur l’IP d’un adaptateur virtuel.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Port d'écoute (1024 – 65535)</value></data>
-  <data name="PortDescription.Text" xml:space="preserve"><value>Par défaut : 2560. Un redémarrage du listener est nécessaire (appliqué automatiquement à l'enregistrement).</value></data>
+  <data name="PortDescription.Text" xml:space="preserve"><value>Par défaut : 2560. Un redémarrage du service d’écoute est nécessaire pour appliquer le changement (fait automatiquement lors de l’enregistrement).</value></data>
   <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Ajouter une règle de pare-feu</value></data>
   <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ajouter une règle de pare-feu Windows entrante pour PigeonPost (nécessite des droits d'administrateur)</value></data>
   <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost nécessite une règle de pare-feu Windows entrante pour accepter les connexions des pairs sur le réseau local.</value></data>
@@ -107,7 +107,7 @@
   <data name="TestWebhookButton.Content" xml:space="preserve"><value>Tester</value></data>
   <data name="TestWebhookButton.ToolTipService.ToolTip" xml:space="preserve"><value>Envoyer une requête webhook de test</value></data>
   <data name="CancelButton.Content" xml:space="preserve"><value>Annuler</value></data>
-  <data name="CancelButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ignorer les modifications et fermer</value></data>
+  <data name="CancelButton.ToolTipService.ToolTip" xml:space="preserve"><value>Annuler les modifications et fermer</value></data>
   <data name="SaveButton.Content" xml:space="preserve"><value>Enregistrer</value></data>
   <data name="SaveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Enregistrer tous les paramètres</value></data>
 
@@ -168,6 +168,8 @@
   <data name="PreviewLabel.Text" xml:space="preserve"><value>Suivant →</value></data>
   <data name="PreviewLineText.Text" xml:space="preserve"><value>(fin du script)</value></data>
   <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ligne précédente (Ctrl+Maj+←)</value></data>
+  <data name="LanguageCombo.ToolTipService.ToolTip" xml:space="preserve"><value>Choisir la langue d’affichage. Prend effet après un redémarrage.</value></data>
+  <data name="TokenOverdueIcon.ToolTipService.ToolTip" xml:space="preserve"><value>Rotation du jeton en retard — cliquez sur « Régénérer »</value></data>
   <data name="BackButtonLabel.Text" xml:space="preserve"><value>Préc.</value></data>
 
   <!-- ── Code-behind strings ── -->
@@ -176,4 +178,23 @@
   <data name="PauseButton" xml:space="preserve"><value>Mettre en pause</value></data>
   <data name="ResumeButton" xml:space="preserve"><value>Reprendre</value></data>
   <data name="DownloadsLineFormat" xml:space="preserve"><value>Fichiers sauvegardés dans :  {0}</value></data>
+  <!-- ── SettingsWindow / PeersWindow code-behind strings ── -->
+  <data name="UpdateChecking" xml:space="preserve"><value>Vérification…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>✅  Vous utilisez la dernière version.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>🆕  Mise à jour disponible : v{0}</value></data>
+  <data name="UpdateDownloadInstall" xml:space="preserve"><value>Télécharger et installer</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Téléchargement en cours…</value></data>
+  <data name="UpdateDownloadingPct" xml:space="preserve"><value>Téléchargement… {0} %</value></data>
+  <data name="UpdateDownloadingMessage" xml:space="preserve"><value>Téléchargement de la mise à jour — l’application redémarrera lorsqu’elle sera prête.</value></data>
+  <data name="TokenLastRotated" xml:space="preserve"><value>Dernière rotation : {0}</value></data>
+  <data name="TokenNeverRotated" xml:space="preserve"><value>Jamais régénéré manuellement — cliquez sur « Régénérer » pour enregistrer une date.</value></data>
+  <data name="WebhookEnterUrl" xml:space="preserve"><value>⚠ Veuillez d’abord entrer une URL.</value></data>
+  <data name="WebhookSending" xml:space="preserve"><value>Envoi du test…</value></data>
+  <data name="WebhookSuccess" xml:space="preserve"><value>✅ Le webhook a accepté la requête de test.</value></data>
+  <data name="WebhookFailed" xml:space="preserve"><value>❌ La requête de test a échoué ou a été rejetée.</value></data>
+  <data name="PeerHostRequired" xml:space="preserve"><value>L’hôte / l’adresse IP est obligatoire.</value></data>
+  <data name="PeerEditHeader" xml:space="preserve"><value>Modifier le pair : {0}</value></data>
+  <data name="PeerEditStatus" xml:space="preserve"><value>Modification de {0} — mettez à jour les champs et cliquez sur « Enregistrer ».</value></data>
+  <data name="PeerAddHeader" xml:space="preserve"><value>Ajouter un pair</value></data>
+  <data name="PeerReviewStatus" xml:space="preserve"><value>Vérifiez les détails de {0}, puis cliquez sur « Ajouter ».</value></data>
 </root>

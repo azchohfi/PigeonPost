@@ -12,13 +12,13 @@
   <data name="ListeningOnLabel.Text" xml:space="preserve"><value>Escuchando en</value></data>
   <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
   <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Archivos recibidos</value></data>
-  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Envíos portapapeles</value></data>
-  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Lecturas portapapeles</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Envíos del portapapeles</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Lecturas del portapapeles</value></data>
   <data name="UptimeLabel.Text" xml:space="preserve"><value>Tiempo de actividad</value></data>
   <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>Abrir Descargas</value></data>
   <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Abrir la carpeta de descargas donde se guardan los archivos recibidos</value></data>
   <data name="ActivityLogButton.ToolTipService.ToolTip" xml:space="preserve"><value>Registro de actividad</value></data>
-  <data name="PeersButton.ToolTipService.ToolTip" xml:space="preserve"><value>Pares (portapapeles &amp; compartición de archivos)</value></data>
+  <data name="PeersButton.ToolTipService.ToolTip" xml:space="preserve"><value>Pares (portapapeles y uso compartido de archivos)</value></data>
   <data name="HelpButton.ToolTipService.ToolTip" xml:space="preserve"><value>Ayuda / Documentación</value></data>
   <data name="SettingsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Configuración</value></data>
   <data name="HideToTrayButton.Content" xml:space="preserve"><value>Ocultar en bandeja</value></data>
@@ -53,7 +53,7 @@
   <data name="RestartNowButton.Content" xml:space="preserve"><value>Reiniciar ahora</value></data>
   <data name="FeaturesHeaderText.Text" xml:space="preserve"><value>Funcionalidades</value></data>
   <data name="ShowPeersMenuSwitch.Header" xml:space="preserve"><value>Mostrar menú de pares</value></data>
-  <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Muestra el botón de pares en la ventana principal para gestionar dispositivos conectados (portapapeles y compartición de archivos).</value></data>
+  <data name="ShowPeersMenuDescription.Text" xml:space="preserve"><value>Muestra el botón Pares en la ventana principal para gestionar los dispositivos conectados (portapapeles y uso compartido de archivos).</value></data>
   <data name="ShowClipboardHistorySwitch.Header" xml:space="preserve"><value>Mostrar historial del portapapeles</value></data>
   <data name="ShowClipboardHistoryDescription.Text" xml:space="preserve"><value>Muestra un historial de elementos del portapapeles recibidos en la ventana principal.</value></data>
   <data name="ShowFileTransferHistorySwitch.Header" xml:space="preserve"><value>Mostrar historial de transferencias</value></data>
@@ -70,7 +70,7 @@
   <data name="CheckUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Buscar una versión más reciente de PigeonPost</value></data>
   <data name="SecurityHeaderText.Text" xml:space="preserve"><value>Seguridad</value></data>
   <data name="RequireAuthSwitch.Header" xml:space="preserve"><value>Requerir autenticación por token</value></data>
-  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>Token (enviar en el encabezado Authorization)</value></data>
+  <data name="BearerTokenLabel.Text" xml:space="preserve"><value>Token bearer (enviar en el encabezado Authorization)</value></data>
   <data name="RevealTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Mostrar / ocultar token</value></data>
   <data name="CopyTokenButton.ToolTipService.ToolTip" xml:space="preserve"><value>Copiar token al portapapeles</value></data>
   <data name="RegenerateTokenButton.Content" xml:space="preserve"><value>Regenerar</value></data>
@@ -78,23 +78,23 @@
   <data name="IpAllowlistLabel.Text" xml:space="preserve"><value>Lista blanca IP (IPs exactas o rangos CIDR, uno por línea; vacío = permitir todo)</value></data>
   <data name="IpAllowlistDescription.Text" xml:space="preserve"><value>Dejar vacío para aceptar solicitudes de cualquier IP de origen.</value></data>
   <data name="TokenRotationLabel.Text" xml:space="preserve"><value>Recordatorio de rotación del token (días; 0 = desactivado)</value></data>
-  <data name="TokenRotationDescription.Text" xml:space="preserve"><value>Se registra una advertencia si el token no se ha regenerado en este intervalo. Poner 0 para desactivar.</value></data>
+  <data name="TokenRotationDescription.Text" xml:space="preserve"><value>Se registra una advertencia si el token no se ha regenerado dentro de este intervalo. Establezca 0 para desactivar.</value></data>
   <data name="KeepAwakeHeaderText.Text" xml:space="preserve"><value>Mantener activo</value></data>
   <data name="AllowKeepAwakeSwitch.Header" xml:space="preserve"><value>Permitir que los pares mantengan este PC activo</value></data>
-  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>Cuando está activado, solo los pares listados a continuación pueden enviar pings periódicos para impedir el salvapantallas. Si no llega ningún ping en 90 segundos, el comportamiento de suspensión normal se restaura automáticamente.</value></data>
+  <data name="KeepAwakeDescription.Text" xml:space="preserve"><value>Cuando está activado, solo los pares que aparecen a continuación pueden enviar pings periódicos para impedir el salvapantallas y el apagado de la pantalla de este PC. Si no llega ningún ping en 90 segundos, el comportamiento normal de suspensión se restablece automáticamente.</value></data>
   <data name="KeepAwakeSendersLabel.Text" xml:space="preserve"><value>Remitentes permitidos (un nombre de equipo por línea)</value></data>
   <data name="KeepAwakeSendersDescription.Text" xml:space="preserve"><value>Dejar vacío para bloquear todas las solicitudes aunque el interruptor esté activado.</value></data>
   <data name="KeepAwakeScheduleLabel.Text" xml:space="preserve"><value>Ventanas programadas (ej. Lun-Vie 09:00-18:00, una por línea)</value></data>
   <data name="KeepAwakeScheduleDescription.Text" xml:space="preserve"><value>Formato: [días] [inicio]-[fin]. Días: Lun Mar Mié Jue Vie Sáb Dom o rangos como Lun-Vie. Dejar vacío para desactivar la activación programada.</value></data>
   <data name="NetworkHeaderText.Text" xml:space="preserve"><value>Red</value></data>
   <data name="ExcludeVirtualAdaptersSwitch.Header" xml:space="preserve"><value>Excluir adaptadores de red virtuales</value></data>
-  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Cuando está activado, los adaptadores virtuales de Hyper-V, VMware y VirtualBox se ignoran al elegir la dirección de escucha. Desactivar solo si desea que PigeonPost escuche en una IP de adaptador virtual.</value></data>
+  <data name="ExcludeVirtualAdaptersDescription.Text" xml:space="preserve"><value>Cuando está activado, los adaptadores virtuales de Hyper-V, VMware y VirtualBox se ignoran al elegir la dirección de escucha y al enlazar el servidor HTTP. Desactívelo solo si desea que PigeonPost escuche en la IP de un adaptador virtual.</value></data>
   <data name="PortLabel.Text" xml:space="preserve"><value>Puerto de escucha (1024 – 65535)</value></data>
   <data name="PortDescription.Text" xml:space="preserve"><value>Predeterminado: 2560. Se requiere reiniciar el listener (se aplica automáticamente al guardar).</value></data>
   <data name="AddFirewallRuleButton.Content" xml:space="preserve"><value>Agregar regla de firewall</value></data>
   <data name="AddFirewallRuleButton.ToolTipService.ToolTip" xml:space="preserve"><value>Agregar una regla de firewall de Windows entrante para PigeonPost (requiere permisos de administrador)</value></data>
   <data name="FirewallRuleDescription.Text" xml:space="preserve"><value>PigeonPost necesita una regla de firewall de Windows entrante para aceptar conexiones de otros equipos en la red local.</value></data>
-  <data name="FirewallStatusChecking" xml:space="preserve"><value>Comprobando firewall…</value></data>
+  <data name="FirewallStatusChecking" xml:space="preserve"><value>Comprobando el firewall…</value></data>
   <data name="FirewallStatusOk" xml:space="preserve"><value>La regla de firewall está configurada para el puerto {0}</value></data>
   <data name="FirewallStatusMissing" xml:space="preserve"><value>No se encontró ninguna regla de firewall para el puerto {0} — los equipos de la red local no pueden conectarse</value></data>
   <data name="FirewallStatusAdding" xml:space="preserve"><value>Agregando regla de firewall…</value></data>
@@ -168,6 +168,8 @@
   <data name="PreviewLabel.Text" xml:space="preserve"><value>Siguiente →</value></data>
   <data name="PreviewLineText.Text" xml:space="preserve"><value>(fin del script)</value></data>
   <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>Línea anterior (Ctrl+Mayús+←)</value></data>
+  <data name="LanguageCombo.ToolTipService.ToolTip" xml:space="preserve"><value>Elegir el idioma de visualización. Tiene efecto tras reiniciar.</value></data>
+  <data name="TokenOverdueIcon.ToolTipService.ToolTip" xml:space="preserve"><value>Rotación del token vencida — haga clic en Regenerar</value></data>
   <data name="BackButtonLabel.Text" xml:space="preserve"><value>Ant.</value></data>
 
   <!-- ── Code-behind strings ── -->
@@ -176,4 +178,23 @@
   <data name="PauseButton" xml:space="preserve"><value>Pausar</value></data>
   <data name="ResumeButton" xml:space="preserve"><value>Reanudar</value></data>
   <data name="DownloadsLineFormat" xml:space="preserve"><value>Archivos guardados en:  {0}</value></data>
+  <!-- ── SettingsWindow / PeersWindow code-behind strings ── -->
+  <data name="UpdateChecking" xml:space="preserve"><value>Comprobando…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>✅  Está utilizando la versión más reciente.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>🆕  Actualización disponible: v{0}</value></data>
+  <data name="UpdateDownloadInstall" xml:space="preserve"><value>Descargar e instalar</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Descargando…</value></data>
+  <data name="UpdateDownloadingPct" xml:space="preserve"><value>Descargando… {0} %</value></data>
+  <data name="UpdateDownloadingMessage" xml:space="preserve"><value>Descargando la actualización — la aplicación se reiniciará cuando esté lista.</value></data>
+  <data name="TokenLastRotated" xml:space="preserve"><value>Última rotación: {0}</value></data>
+  <data name="TokenNeverRotated" xml:space="preserve"><value>Nunca se ha regenerado manualmente — haga clic en «Regenerar» para registrar una fecha.</value></data>
+  <data name="WebhookEnterUrl" xml:space="preserve"><value>⚠ Introduzca primero una URL.</value></data>
+  <data name="WebhookSending" xml:space="preserve"><value>Enviando prueba…</value></data>
+  <data name="WebhookSuccess" xml:space="preserve"><value>✅ El webhook aceptó la solicitud de prueba.</value></data>
+  <data name="WebhookFailed" xml:space="preserve"><value>❌ La solicitud de prueba falló o fue rechazada.</value></data>
+  <data name="PeerHostRequired" xml:space="preserve"><value>El host / la dirección IP es obligatorio.</value></data>
+  <data name="PeerEditHeader" xml:space="preserve"><value>Editar par: {0}</value></data>
+  <data name="PeerEditStatus" xml:space="preserve"><value>Editando {0} — actualice los campos y haga clic en «Guardar».</value></data>
+  <data name="PeerAddHeader" xml:space="preserve"><value>Añadir par</value></data>
+  <data name="PeerReviewStatus" xml:space="preserve"><value>Revise los detalles de {0} y haga clic en «Añadir».</value></data>
 </root>

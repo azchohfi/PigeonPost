@@ -198,7 +198,7 @@
         <!-- ============ Action buttons ============ -->
         <Grid Grid.Row="4">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="{x:Bind ViewModel.PauseButtonText, Mode=OneWay}" Command="{x:Bind ViewModel.TogglePauseCommand}" ToolTipService.ToolTip="Pause or resume accepting incoming clipboard and file transfers" />
+                <Button x:Uid="PauseButton" Content="{x:Bind ViewModel.PauseButtonText, Mode=OneWay}" Command="{x:Bind ViewModel.TogglePauseCommand}" ToolTipService.ToolTip="Pause or resume accepting incoming clipboard and file transfers" />
                 <Button x:Uid="OpenDownloadsButton" Content="Open Downloads" Command="{x:Bind ViewModel.OpenDownloadsCommand}" ToolTipService.ToolTip="Open the downloads folder where received files are saved" x:Name="OpenDownloadsButton" />
             </StackPanel>
             <!-- Right-side controls: help, settings gear, hide-to-tray button -->

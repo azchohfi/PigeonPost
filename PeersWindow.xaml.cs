@@ -130,7 +130,7 @@ public sealed partial class PeersWindow : Window
 
         if (string.IsNullOrWhiteSpace(host))
         {
-            ViewModel.StatusMessage = "Host / IP address is required.";
+            ViewModel.StatusMessage = LocalizationService.Get("PeerHostRequired");
             return;
         }
 
@@ -154,14 +154,14 @@ public sealed partial class PeersWindow : Window
         AddTokenBox.Password = peer.BearerToken;
         GroupBox.Text        = peer.Group;
 
-        FormHeaderText.Text          = $"Edit peer: {peer.Name}";
+        FormHeaderText.Text          = string.Format(LocalizationService.Get("PeerEditHeader"), peer.Name);
         AddPeerButton.Visibility     = Visibility.Collapsed;
         SaveEditButton.Visibility    = Visibility.Visible;
         CancelEditButton.Visibility  = Visibility.Visible;
         AddPeerExpander.IsExpanded   = true;
 
         AddNameBox.Focus(FocusState.Programmatic);
-        ViewModel.StatusMessage = $"Editing {peer.Name} — update fields and click Save.";
+        ViewModel.StatusMessage = string.Format(LocalizationService.Get("PeerEditStatus"), peer.Name);
     }
 
     private void ExitEditMode()
@@ -174,7 +174,7 @@ public sealed partial class PeersWindow : Window
         AddTokenBox.Password = "";
         GroupBox.Text        = "";
 
-        FormHeaderText.Text          = "Add peer";
+        FormHeaderText.Text          = LocalizationService.Get("PeerAddHeader");
         AddPeerButton.Visibility     = Visibility.Visible;
         SaveEditButton.Visibility    = Visibility.Collapsed;
         CancelEditButton.Visibility  = Visibility.Collapsed;
@@ -199,7 +199,7 @@ public sealed partial class PeersWindow : Window
         AddPeerExpander.IsExpanded = true;
         AddTokenBox.Focus(FocusState.Programmatic);
 
-        ViewModel.StatusMessage = $"Review details for {peer.Name}, then click Add.";
+        ViewModel.StatusMessage = string.Format(LocalizationService.Get("PeerReviewStatus"), peer.Name);
     }
 
     private void AddPeerButton_Click(object sender, RoutedEventArgs e)
@@ -211,13 +211,11 @@ public sealed partial class PeersWindow : Window
 
         if (string.IsNullOrWhiteSpace(host))
         {
-            ViewModel.StatusMessage = "Host / IP address is required.";
+            ViewModel.StatusMessage = LocalizationService.Get("PeerHostRequired");
             return;
         }
 
         ViewModel.AddPeer(name, host, port, token, GroupBox.Text);
-
-        // Clear form.
         AddNameBox.Text      = "";
         AddHostBox.Text      = "";
         AddPortBox.Value     = Constants.Port;

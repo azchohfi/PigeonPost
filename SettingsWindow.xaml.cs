@@ -352,24 +352,24 @@ public sealed partial class SettingsWindow : Window
         if (CheckUpdateButton.Tag as string != "update-ready")
         {
             CheckUpdateButton.IsEnabled = false;
-            CheckUpdateButton.Content   = "Checking…";
+            CheckUpdateButton.Content   = LocalizationService.Get("UpdateChecking");
             UpdateStatusText.Visibility = Visibility.Collapsed;
 
             var update = await UpdateService.CheckForUpdatesAsync(IncludeBetaSwitch.IsOn);
 
             if (update is null)
             {
-                UpdateStatusText.Text       = "✅  You're up to date.";
+                UpdateStatusText.Text       = LocalizationService.Get("UpdateUpToDate");
                 UpdateStatusText.Visibility = Visibility.Visible;
-                CheckUpdateButton.Content   = "Check for Updates";
+                CheckUpdateButton.Content   = LocalizationService.Get("CheckUpdateButton.Content");
                 CheckUpdateButton.IsEnabled = true;
             }
             else
             {
                 var newVer = update.TargetFullRelease?.Version?.ToString() ?? "newer version";
-                UpdateStatusText.Text       = $"🆕  Update available: v{newVer}";
+                UpdateStatusText.Text       = string.Format(LocalizationService.Get("UpdateAvailable"), newVer);
                 UpdateStatusText.Visibility = Visibility.Visible;
-                CheckUpdateButton.Content   = "Download & Install";
+                CheckUpdateButton.Content   = LocalizationService.Get("UpdateDownloadInstall");
                 CheckUpdateButton.Tag       = "update-ready";
                 CheckUpdateButton.IsEnabled = true;
                 CheckUpdateButton.DataContext = update;
@@ -381,12 +381,12 @@ public sealed partial class SettingsWindow : Window
         if (CheckUpdateButton.DataContext is not Velopack.UpdateInfo pendingUpdate) return;
 
         CheckUpdateButton.IsEnabled = false;
-        CheckUpdateButton.Content   = "Downloading…";
-        UpdateStatusText.Text       = "Downloading update — the app will restart when ready.";
+        CheckUpdateButton.Content   = LocalizationService.Get("UpdateDownloading");
+        UpdateStatusText.Text       = LocalizationService.Get("UpdateDownloadingMessage");
 
         await UpdateService.DownloadAndApplyAsync(pendingUpdate, pct =>
             DispatcherQueue.TryEnqueue(() =>
-                CheckUpdateButton.Content = $"Downloading… {pct}%"));
+                CheckUpdateButton.Content = string.Format(LocalizationService.Get("UpdateDownloadingPct"), pct)));
 #endif
     }
 
@@ -429,14 +429,14 @@ public sealed partial class SettingsWindow : Window
 
         if (rotatedAt.HasValue)
         {
-            TokenRotatedAtText.Text = $"Last rotated: {rotatedAt.Value.ToLocalTime():yyyy-MM-dd}";
+            TokenRotatedAtText.Text = string.Format(LocalizationService.Get("TokenLastRotated"), rotatedAt.Value.ToLocalTime().ToString("yyyy-MM-dd"));
             var overdue = intervalDays > 0 &&
                           (DateTimeOffset.UtcNow - rotatedAt.Value).TotalDays >= intervalDays;
             TokenOverdueIcon.Visibility = overdue ? Visibility.Visible : Visibility.Collapsed;
         }
         else
         {
-            TokenRotatedAtText.Text = "Never explicitly rotated — click Regenerate to stamp a date.";
+            TokenRotatedAtText.Text = LocalizationService.Get("TokenNeverRotated");
             TokenOverdueIcon.Visibility = intervalDays > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
     }
@@ -506,13 +506,13 @@ public sealed partial class SettingsWindow : Window
         var url = WebhookUrlBox.Text.Trim();
         if (string.IsNullOrEmpty(url))
         {
-            WebhookTestStatusText.Text       = "⚠ Enter a URL first.";
+            WebhookTestStatusText.Text       = LocalizationService.Get("WebhookEnterUrl");
             WebhookTestStatusText.Visibility = Visibility.Visible;
             return;
         }
 
         TestWebhookButton.IsEnabled      = false;
-        WebhookTestStatusText.Text       = "Sending test…";
+        WebhookTestStatusText.Text       = LocalizationService.Get("WebhookSending");
         WebhookTestStatusText.Visibility = Visibility.Visible;
 
         var svc = new Services.WebhookService();
@@ -520,7 +520,7 @@ public sealed partial class SettingsWindow : Window
 
         DispatcherQueue.TryEnqueue(() =>
         {
-            WebhookTestStatusText.Text  = ok ? "✅ Webhook accepted the test POST." : "❌ Test POST failed or was rejected.";
+            WebhookTestStatusText.Text  = ok ? LocalizationService.Get("WebhookSuccess") : LocalizationService.Get("WebhookFailed");
             TestWebhookButton.IsEnabled = true;
         });
     }

@@ -168,6 +168,8 @@
   <data name="PreviewLabel.Text" xml:space="preserve"><value>下一条 →</value></data>
   <data name="PreviewLineText.Text" xml:space="preserve"><value>（脚本结束）</value></data>
   <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>上一行（Ctrl+Shift+←）</value></data>
+  <data name="LanguageCombo.ToolTipService.ToolTip" xml:space="preserve"><value>选择显示语言，重启后生效。</value></data>
+  <data name="TokenOverdueIcon.ToolTipService.ToolTip" xml:space="preserve"><value>令牌轮换已逾期，请点击“重新生成”</value></data>
   <data name="BackButtonLabel.Text" xml:space="preserve"><value>返回</value></data>
 
   <!-- ── Code-behind strings ── -->
@@ -176,4 +178,23 @@
   <data name="PauseButton" xml:space="preserve"><value>暂停</value></data>
   <data name="ResumeButton" xml:space="preserve"><value>继续</value></data>
   <data name="DownloadsLineFormat" xml:space="preserve"><value>文件保存位置：  {0}</value></data>
+  <!-- ── SettingsWindow / PeersWindow code-behind strings ── -->
+  <data name="UpdateChecking" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>✅  您正在使用最新版本。</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>🆕  有可用更新：v{0}</value></data>
+  <data name="UpdateDownloadInstall" xml:space="preserve"><value>下载并安装</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>正在下载…</value></data>
+  <data name="UpdateDownloadingPct" xml:space="preserve"><value>正在下载… {0}%</value></data>
+  <data name="UpdateDownloadingMessage" xml:space="preserve"><value>正在下载更新 — 准备就绪后应用将自动重启。</value></data>
+  <data name="TokenLastRotated" xml:space="preserve"><value>上次轮换：{0}</value></data>
+  <data name="TokenNeverRotated" xml:space="preserve"><value>从未显式轮换 — 点击「重新生成」以记录日期。</value></data>
+  <data name="WebhookEnterUrl" xml:space="preserve"><value>⚠ 请先输入 URL。</value></data>
+  <data name="WebhookSending" xml:space="preserve"><value>正在发送测试…</value></data>
+  <data name="WebhookSuccess" xml:space="preserve"><value>✅ Webhook 已接受测试请求。</value></data>
+  <data name="WebhookFailed" xml:space="preserve"><value>❌ 测试请求失败或被拒绝。</value></data>
+  <data name="PeerHostRequired" xml:space="preserve"><value>主机 / IP 地址为必填项。</value></data>
+  <data name="PeerEditHeader" xml:space="preserve"><value>编辑节点：{0}</value></data>
+  <data name="PeerEditStatus" xml:space="preserve"><value>正在编辑 {0} — 更新字段后点击「保存」。</value></data>
+  <data name="PeerAddHeader" xml:space="preserve"><value>添加节点</value></data>
+  <data name="PeerReviewStatus" xml:space="preserve"><value>请核实 {0} 的详细信息，然后点击「添加」。</value></data>
 </root>

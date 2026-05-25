@@ -45,7 +45,7 @@
                         <!-- Toolbar: broadcast + group filter + send to group -->
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,4">
                             <Button x:Uid="BroadcastButton" x:Name="BroadcastButton" Content="Send Clipboard to All" Click="BroadcastButton_Click" ToolTipService.ToolTip="Send the current clipboard to every saved peer" Margin="0,0,8,0" />
-                            <ComboBox x:Name="GroupFilterCombo" ItemsSource="{x:Bind ViewModel.PeerGroups}" SelectedItem="{x:Bind ViewModel.SelectedGroup, Mode=TwoWay}" MinWidth="100" ToolTipService.ToolTip="Filter peers by group — groups are set when adding or editing a peer" Margin="0,0,8,0" />
+                            <ComboBox x:Uid="GroupFilterCombo" x:Name="GroupFilterCombo" ItemsSource="{x:Bind ViewModel.PeerGroups}" SelectedItem="{x:Bind ViewModel.SelectedGroup, Mode=TwoWay}" MinWidth="100" Margin="0,0,8,0" />
                             <Button x:Uid="SendToGroupButton" Content="Send to Group" Click="SendToGroupButton_Click" ToolTipService.ToolTip="Send the current clipboard to all peers in the selected group" Margin="0,0,8,0" x:Name="SendToGroupButton" />
                         </StackPanel>
                         <ListView x:Name="SavedList" ItemsSource="{x:Bind ViewModel.FilteredSavedPeers, Mode=OneWay}" SelectionMode="None" MaxHeight="300" Margin="0,4,0,0">

@@ -168,6 +168,8 @@
   <data name="PreviewLabel.Text" xml:space="preserve"><value>Next →</value></data>
   <data name="PreviewLineText.Text" xml:space="preserve"><value>(end of script)</value></data>
   <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>Previous line (Ctrl+Shift+←)</value></data>
+  <data name="LanguageCombo.ToolTipService.ToolTip" xml:space="preserve"><value>Choose the display language. Takes effect after restart.</value></data>
+  <data name="TokenOverdueIcon.ToolTipService.ToolTip" xml:space="preserve"><value>Token rotation overdue — click Regenerate</value></data>
   <data name="BackButtonLabel.Text" xml:space="preserve"><value>Back</value></data>
 
   <!-- ── Code-behind strings (accessed via LocalizationService.Get()) ── -->
@@ -176,4 +178,23 @@
   <data name="PauseButton" xml:space="preserve"><value>Pause</value></data>
   <data name="ResumeButton" xml:space="preserve"><value>Resume</value></data>
   <data name="DownloadsLineFormat" xml:space="preserve"><value>Files saved to:  {0}</value></data>
+  <!-- ── SettingsWindow / PeersWindow code-behind strings ── -->
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>✅  You’re up to date.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>🆕  Update available: v{0}</value></data>
+  <data name="UpdateDownloadInstall" xml:space="preserve"><value>Download &amp; Install</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="UpdateDownloadingPct" xml:space="preserve"><value>Downloading… {0}%</value></data>
+  <data name="UpdateDownloadingMessage" xml:space="preserve"><value>Downloading update — the app will restart when ready.</value></data>
+  <data name="TokenLastRotated" xml:space="preserve"><value>Last rotated: {0}</value></data>
+  <data name="TokenNeverRotated" xml:space="preserve"><value>Never explicitly rotated — click Regenerate to stamp a date.</value></data>
+  <data name="WebhookEnterUrl" xml:space="preserve"><value>⚠ Enter a URL first.</value></data>
+  <data name="WebhookSending" xml:space="preserve"><value>Sending test…</value></data>
+  <data name="WebhookSuccess" xml:space="preserve"><value>✅ Webhook accepted the test POST.</value></data>
+  <data name="WebhookFailed" xml:space="preserve"><value>❌ Test POST failed or was rejected.</value></data>
+  <data name="PeerHostRequired" xml:space="preserve"><value>Host / IP address is required.</value></data>
+  <data name="PeerEditHeader" xml:space="preserve"><value>Edit peer: {0}</value></data>
+  <data name="PeerEditStatus" xml:space="preserve"><value>Editing {0} — update fields and click Save.</value></data>
+  <data name="PeerAddHeader" xml:space="preserve"><value>Add peer</value></data>
+  <data name="PeerReviewStatus" xml:space="preserve"><value>Review details for {0}, then click Add.</value></data>
 </root>

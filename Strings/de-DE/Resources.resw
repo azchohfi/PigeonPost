@@ -9,11 +9,11 @@
   <data name="StopDemoModeButton.ToolTipService.ToolTip" xml:space="preserve"><value>Demo-Modus beenden</value></data>
   <data name="InstallUpdateButton.Content" xml:space="preserve"><value>Installieren &amp; Neu starten</value></data>
   <data name="InstallUpdateButton.ToolTipService.ToolTip" xml:space="preserve"><value>Das heruntergeladene Update installieren und PigeonPost neu starten</value></data>
-  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>Empfängt auf</value></data>
+  <data name="ListeningOnLabel.Text" xml:space="preserve"><value>Lauscht auf</value></data>
   <data name="TailscaleLabel.Text" xml:space="preserve"><value>Tailscale</value></data>
-  <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Dateien empfangen</value></data>
-  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Gesendete Clips</value></data>
-  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Zwischenablage-Abrufe</value></data>
+  <data name="FilesReceivedLabel.Text" xml:space="preserve"><value>Empfangene Dateien</value></data>
+  <data name="ClipboardSendsLabel.Text" xml:space="preserve"><value>Zwischenablage-Sendungen</value></data>
+  <data name="ClipboardReadsLabel.Text" xml:space="preserve"><value>Zwischenablagezugriffe</value></data>
   <data name="UptimeLabel.Text" xml:space="preserve"><value>Betriebszeit</value></data>
   <data name="OpenDownloadsButton.Content" xml:space="preserve"><value>Downloads öffnen</value></data>
   <data name="OpenDownloadsButton.ToolTipService.ToolTip" xml:space="preserve"><value>Den Downloads-Ordner öffnen, in dem empfangene Dateien gespeichert werden</value></data>
@@ -59,10 +59,10 @@
   <data name="ShowFileTransferHistorySwitch.Header" xml:space="preserve"><value>Dateiübertragungsverlauf anzeigen</value></data>
   <data name="ShowFileTransferHistoryDescription.Text" xml:space="preserve"><value>Zeigt einen Verlauf empfangener Dateiübertragungen im Hauptfenster an.</value></data>
   <data name="StatCardsLabel.Text" xml:space="preserve"><value>Statistikkarten</value></data>
-  <data name="ShowFilesReceivedCardSwitch.Header" xml:space="preserve"><value>Karte „Dateien empfangen" anzeigen</value></data>
-  <data name="ShowClipboardSendsCardSwitch.Header" xml:space="preserve"><value>Karte „Zwischenablage-Sendungen" anzeigen</value></data>
-  <data name="ShowClipboardReadsCardSwitch.Header" xml:space="preserve"><value>Karte „Zwischenablage-Lesungen" anzeigen</value></data>
-  <data name="ShowUptimeCardSwitch.Header" xml:space="preserve"><value>Karte „Betriebszeit" anzeigen</value></data>
+  <data name="ShowFilesReceivedCardSwitch.Header" xml:space="preserve"><value>Karte „Empfangene Dateien“ anzeigen</value></data>
+  <data name="ShowClipboardSendsCardSwitch.Header" xml:space="preserve"><value>Karte „Zwischenablage-Sendungen“ anzeigen</value></data>
+  <data name="ShowClipboardReadsCardSwitch.Header" xml:space="preserve"><value>Karte „Zwischenablagezugriffe“ anzeigen</value></data>
+  <data name="ShowUptimeCardSwitch.Header" xml:space="preserve"><value>Karte „Betriebszeit“ anzeigen</value></data>
   <data name="StatCardsDescription.Text" xml:space="preserve"><value>Blendet einzelne Statistikkarten aus dem Hauptfenster aus. Die gesamte Kartenzeile wird entfernt, wenn alle vier deaktiviert sind.</value></data>
   <data name="UpdatesHeaderText.Text" xml:space="preserve"><value>Updates</value></data>
   <data name="IncludeBetaSwitch.Header" xml:space="preserve"><value>Beta-Versionen einschließen</value></data>
@@ -103,7 +103,7 @@
   <data name="WebhookEnabledSwitch.Header" xml:space="preserve"><value>Webhook-Benachrichtigungen aktivieren</value></data>
   <data name="WebhookUrlLabel.Text" xml:space="preserve"><value>Webhook-URL</value></data>
   <data name="WebhookClipboardPreviewSwitch.Header" xml:space="preserve"><value>Zwischenablage-Textvorschau in Payload einbeziehen</value></data>
-  <data name="WebhookClipboardPreviewDescription.Text" xml:space="preserve"><value>Wenn aktiviert, werden die ersten 200 Zeichen des empfangenen Zwischenablage-Textes in den Webhook-JSON-Payload einbezogen.</value></data>
+  <data name="WebhookClipboardPreviewDescription.Text" xml:space="preserve"><value>Wenn aktiviert, werden die ersten 200 Zeichen des empfangenen Zwischenablage-Textes in die JSON-Nutzlast des Webhooks aufgenommen.</value></data>
   <data name="TestWebhookButton.Content" xml:space="preserve"><value>Testen</value></data>
   <data name="TestWebhookButton.ToolTipService.ToolTip" xml:space="preserve"><value>Eine Test-Webhook-Anfrage senden</value></data>
   <data name="CancelButton.Content" xml:space="preserve"><value>Abbrechen</value></data>
@@ -168,6 +168,8 @@
   <data name="PreviewLabel.Text" xml:space="preserve"><value>Nächste →</value></data>
   <data name="PreviewLineText.Text" xml:space="preserve"><value>(Ende des Skripts)</value></data>
   <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve"><value>Vorherige Zeile (Strg+Umschalt+←)</value></data>
+  <data name="LanguageCombo.ToolTipService.ToolTip" xml:space="preserve"><value>Anzeigesprache wählen. Tritt nach einem Neustart in Kraft.</value></data>
+  <data name="TokenOverdueIcon.ToolTipService.ToolTip" xml:space="preserve"><value>Token-Rotation überfällig — auf „Neu generieren“ klicken</value></data>
   <data name="BackButtonLabel.Text" xml:space="preserve"><value>Zurück</value></data>
 
   <!-- ── Code-behind strings ── -->
@@ -176,4 +178,23 @@
   <data name="PauseButton" xml:space="preserve"><value>Pausieren</value></data>
   <data name="ResumeButton" xml:space="preserve"><value>Fortsetzen</value></data>
   <data name="DownloadsLineFormat" xml:space="preserve"><value>Dateien gespeichert in:  {0}</value></data>
+  <!-- ── SettingsWindow / PeersWindow code-behind strings ── -->
+  <data name="UpdateChecking" xml:space="preserve"><value>Wird geprüft…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>✅  Sie verwenden die aktuelle Version.</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>🆕  Update verfügbar: v{0}</value></data>
+  <data name="UpdateDownloadInstall" xml:space="preserve"><value>Herunterladen &amp; Installieren</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Wird heruntergeladen…</value></data>
+  <data name="UpdateDownloadingPct" xml:space="preserve"><value>Wird heruntergeladen… {0} %</value></data>
+  <data name="UpdateDownloadingMessage" xml:space="preserve"><value>Update wird heruntergeladen – die App startet nach Abschluss neu.</value></data>
+  <data name="TokenLastRotated" xml:space="preserve"><value>Zuletzt erneuert: {0}</value></data>
+  <data name="TokenNeverRotated" xml:space="preserve"><value>Noch nie manuell erneuert – klicken Sie auf „Neu generieren“, um ein Datum zu setzen.</value></data>
+  <data name="WebhookEnterUrl" xml:space="preserve"><value>⚠ Bitte zuerst eine URL eingeben.</value></data>
+  <data name="WebhookSending" xml:space="preserve"><value>Test wird gesendet…</value></data>
+  <data name="WebhookSuccess" xml:space="preserve"><value>✅ Webhook hat die Test-Anfrage akzeptiert.</value></data>
+  <data name="WebhookFailed" xml:space="preserve"><value>❌ Test-Anfrage fehlgeschlagen oder abgewiesen.</value></data>
+  <data name="PeerHostRequired" xml:space="preserve"><value>Host / IP-Adresse ist erforderlich.</value></data>
+  <data name="PeerEditHeader" xml:space="preserve"><value>Peer bearbeiten: {0}</value></data>
+  <data name="PeerEditStatus" xml:space="preserve"><value>{0} wird bearbeitet – Felder aktualisieren und auf „Speichern“ klicken.</value></data>
+  <data name="PeerAddHeader" xml:space="preserve"><value>Peer hinzufügen</value></data>
+  <data name="PeerReviewStatus" xml:space="preserve"><value>Details für {0} prüfen, dann auf „Hinzufügen“ klicken.</value></data>
 </root>
