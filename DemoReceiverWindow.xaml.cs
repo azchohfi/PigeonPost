@@ -4,6 +4,7 @@
 using System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
+using PigeonPost.Models;
 
 namespace PigeonPost;
 
@@ -27,8 +28,12 @@ public sealed partial class DemoReceiverWindow : Window
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
         RootGrid.Loaded += (_, _) =>
         {
-            Services.LocalizationService.ApplyLanguage(RootGrid);
-            Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            // Defer one frame so Button templates are fully materialized before walking the visual tree.
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                Services.LocalizationService.ApplyLanguage(RootGrid);
+                Services.LocalizationService.HookExpanders(RootGrid, DispatcherQueue);
+            });
         };
 
         _senderAddress = senderAddress;
@@ -53,6 +58,7 @@ public sealed partial class DemoReceiverWindow : Window
         catch { /* best-effort */ }
 
         RootGrid.KeyDown += OnKeyDown;
+        RootGrid.Loaded  += (_, _) => RootGrid.Focus(FocusState.Programmatic);
     }
 
     // ----------------------------------------------------------------- theme / updates
@@ -86,7 +92,11 @@ public sealed partial class DemoReceiverWindow : Window
 
     private async System.Threading.Tasks.Task SendCommandAsync(string cmd)
     {
-        if (App.Sender is null || string.IsNullOrEmpty(_senderAddress)) return;
+        if (App.Sender is null || string.IsNullOrEmpty(_senderAddress))
+        {
+            App.State.Emit(LogLevel.Warn, $"Demo receiver: cannot send '{cmd}' — sender address not known yet");
+            return;
+        }
 
         try
         {
@@ -98,9 +108,14 @@ public sealed partial class DemoReceiverWindow : Window
 
             // Use the active demo peer's bearer token if available.
             var token = App.State.DemoPeer?.BearerToken ?? "";
-            await App.Sender.SendDemoCmdAsync(host, port, token, cmd).ConfigureAwait(false);
+            var (ok, error) = await App.Sender.SendDemoCmdAsync(host, port, token, cmd).ConfigureAwait(false);
+            if (!ok)
+                App.State.Emit(LogLevel.Warn, $"Demo receiver: '{cmd}' failed — {error}", host);
         }
-        catch { /* best-effort — must not crash during a live demo */ }
+        catch (Exception ex)
+        {
+            App.State.Emit(LogLevel.Error, $"Demo receiver: '{cmd}' exception — {ex.Message}");
+        }
     }
 
     // ----------------------------------------------------------------- keyboard
