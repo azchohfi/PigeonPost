@@ -21,6 +21,7 @@ namespace PigeonPost;
 public sealed partial class DemoReceiverWindow : Window
 {
     private string? _senderAddress;
+    private string? _senderToken;
 
     // Guards against ApplyLanguage (Low priority) overwriting content set by UpdateLines (Normal priority).
     // UpdateLines stores pending content here; the Loaded callback applies it after ApplyLanguage finishes.
@@ -28,7 +29,7 @@ public sealed partial class DemoReceiverWindow : Window
     private string? _pendingCurrent;
     private string? _pendingPreview;
 
-    public DemoReceiverWindow(string? senderAddress)
+    public DemoReceiverWindow(string? senderAddress, string? senderToken = null)
     {
         InitializeComponent();
         Services.LocalizationService.ApplyFlowDirection(RootGrid);
@@ -53,6 +54,7 @@ public sealed partial class DemoReceiverWindow : Window
         };
 
         _senderAddress = senderAddress;
+        _senderToken   = senderToken;
         Title = "Demo — PigeonPost";
 
         try
@@ -98,9 +100,12 @@ public sealed partial class DemoReceiverWindow : Window
         });
     }
 
-    /// <summary>Updates the sender address used for sending commands back to PC 2.</summary>
-    public void UpdateSenderAddress(string? address)
-        => _senderAddress = address;
+    /// <summary>Updates the sender address and token used for sending commands back to PC 2.</summary>
+    public void UpdateSenderAddress(string? address, string? token = null)
+    {
+        _senderAddress = address;
+        if (token != null) _senderToken = token;
+    }
 
     // ----------------------------------------------------------------- command buttons
 
@@ -129,8 +134,8 @@ public sealed partial class DemoReceiverWindow : Window
             var port  = parts.Length > 1 && int.TryParse(parts[1], out var p)
                 ? p : Services.SettingsService.Current.Port;
 
-            // Use the active demo peer's bearer token if available.
-            var token = App.State.DemoPeer?.BearerToken ?? "";
+            // Use the token the sender delivered in its demo-preview frame.
+            var token = _senderToken ?? "";
             var (ok, error) = await App.Sender.SendDemoCmdAsync(host, port, token, cmd).ConfigureAwait(false);
             if (!ok)
                 App.State.Emit(LogLevel.Warn, $"Demo receiver: '{cmd}' failed — {error}", host);
