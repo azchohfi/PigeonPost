@@ -34,7 +34,7 @@
 #
 #   store-submit  (needs store-bundle, gated on STORE_SUBMIT_ENABLED)
 #     • Downloads the .msixbundle artifact
-#     • Uses microsoft/store-submission-action to submit to Partner Center
+#     • Uses the MSStore CLI (microsoft/microsoft-store-apppublisher) to submit to Partner Center
 #
 # ── How to release ────────────────────────────────────────────────────────────
 #   git tag v1.5.0 -m "Release 1.5.0"
@@ -243,11 +243,26 @@ jobs:
           $f = Get-ChildItem submit-input -Filter "*.msixbundle" | Select-Object -First 1
           echo "path=$($f.FullName)" >> $env:GITHUB_OUTPUT
 
+      - name: Set up MSStore CLI
+        uses: microsoft/microsoft-store-apppublisher@v1.4
+
+      - name: Configure Store credentials
+        shell: bash
+        env:
+          STORE_SELLER_ID: ${{ secrets.STORE_SELLER_ID }}
+          STORE_TENANT_ID: ${{ secrets.STORE_TENANT_ID }}
+          STORE_CLIENT_ID: ${{ secrets.STORE_CLIENT_ID }}
+          STORE_CLIENT_SECRET: ${{ secrets.STORE_CLIENT_SECRET }}
+        run: >-
+          msstore reconfigure
+          --tenantId "$STORE_TENANT_ID"
+          --sellerId "$STORE_SELLER_ID"
+          --clientId "$STORE_CLIENT_ID"
+          --clientSecret "$STORE_CLIENT_SECRET"
+
       - name: Submit to Microsoft Store
-        uses: microsoft/store-submission-action@v1
-        with:
-          app-id:        ${{ secrets.STORE_APP_ID }}
-          tenant-id:     ${{ secrets.STORE_TENANT_ID }}
-          client-id:     ${{ secrets.STORE_CLIENT_ID }}
-          client-secret: ${{ secrets.STORE_CLIENT_SECRET }}
-          package-path:  ${{ steps.bundle.outputs.path }}
+        shell: bash
+        env:
+          STORE_APP_ID: ${{ secrets.STORE_APP_ID }}
+          PACKAGE_PATH: ${{ steps.bundle.outputs.path }}
+        run: msstore publish "$PACKAGE_PATH" --appId "$STORE_APP_ID"
